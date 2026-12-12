@@ -100,6 +100,58 @@ public final class FixtureExpectations {
         return page;
     }
 
+    /** Every project in sortOrder, as ProjectSummary. */
+    public static JsonNode projects(Lang lang) {
+        ArrayNode out = JSON.createArrayNode();
+        list(read("projects")).stream().sorted(BY_SORT_ORDER).forEach(p -> out.add(summary(p, lang)));
+        return out;
+    }
+
+    public static List<String> projectSlugs() {
+        return list(read("projects")).stream().map(p -> p.get("slug").asString()).toList();
+    }
+
+    /** One project as ProjectDetail. */
+    public static JsonNode project(String slug, Lang lang) {
+        JsonNode p = list(read("projects")).stream()
+                .filter(x -> x.get("slug").asString().equals(slug))
+                .findFirst()
+                .orElseThrow();
+        ObjectNode o = summary(p, lang);
+        o.put("role", loc(p.get("role"), lang));
+        o.put("context", loc(p.get("context"), lang));
+        ArrayNode sections = o.putArray("sections");
+        p.get("sections").values().forEach(s -> {
+            ObjectNode so = sections.addObject();
+            so.put("heading", loc(s.get("heading"), lang));
+            so.set("paragraphs", locAll(s.get("paragraphs"), lang));
+        });
+        ArrayNode metrics = o.putArray("metrics");
+        p.get("metrics").values().forEach(m -> {
+            ObjectNode mo = metrics.addObject();
+            mo.put("label", loc(m.get("label"), lang));
+            mo.put("value", loc(m.get("value"), lang));
+        });
+        o.set("repoUrl", p.get("repoUrl"));
+        o.set("team", p.get("team"));
+        o.set("confidential", p.get("confidential"));
+        return o;
+    }
+
+    private static ObjectNode summary(JsonNode p, Lang lang) {
+        ObjectNode o = JSON.createObjectNode();
+        o.put("slug", p.get("slug").asString());
+        o.put("title", loc(p.get("title"), lang));
+        o.put("tagline", loc(p.get("tagline"), lang));
+        o.put("period", loc(p.get("period"), lang));
+        o.set("categories", p.get("categories"));
+        o.set("tags", p.get("tags"));
+        o.set("kind", p.get("kind"));
+        o.set("featured", p.get("featured"));
+        o.set("demoUrl", p.get("demoUrl"));
+        return o;
+    }
+
     private static ObjectNode profile(Lang lang) {
         JsonNode p = read("profile");
         ObjectNode o = JSON.createObjectNode();
