@@ -32,8 +32,14 @@ html {
   text-rendering: optimizeLegibility;
 }
 
-:lang(zh-Hans) {
-  line-height: 1.75;
+/*
+ * Chinese reads better with more leading. Set it once on the root, in the
+ * base layer, so any `leading-*` utility on a smaller element still wins.
+ */
+@layer base {
+  html:lang(zh-Hans) {
+    line-height: 1.75;
+  }
 }
 
 a {

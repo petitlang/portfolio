@@ -1,5 +1,6 @@
 import type { Metadata, MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
+import { getContentSource } from "@/lib/content";
 import type { Locale, Profile } from "@/lib/content/types";
 
 export const SITE_URL = "https://petitlang.fyi";
@@ -38,7 +39,10 @@ export function personJsonLd(profile: Profile, locale: Locale) {
   };
 }
 
-const SITE_NAME = "Mouzheng LI";
+/** The site is named after its owner, as the content source spells it. */
+export async function siteName(): Promise<string> {
+  return (await getContentSource().getProfile("en")).fullName;
+}
 
 const OG_LOCALE = {
   fr: "fr_FR",
@@ -47,7 +51,7 @@ const OG_LOCALE = {
 } as const satisfies Record<Locale, string>;
 
 /** Title, description, canonical, hreflang and Open Graph for one page. */
-export function pageMetadata({
+export async function pageMetadata({
   title,
   absoluteTitle = false,
   description,
@@ -59,17 +63,18 @@ export function pageMetadata({
   description: string;
   path: string;
   locale: Locale;
-}): Metadata {
+}): Promise<Metadata> {
+  const name = await siteName();
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: alternates(path, locale),
     openGraph: {
       type: "website",
-      title: absoluteTitle ? title : `${title} · ${SITE_NAME}`,
+      title: absoluteTitle ? title : `${title} · ${name}`,
       description,
       url: localeUrl(path, locale),
-      siteName: SITE_NAME,
+      siteName: name,
       locale: OG_LOCALE[locale],
       images: [{ url: "/og.png", width: 1200, height: 630 }],
     },

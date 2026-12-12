@@ -1,12 +1,20 @@
 "use client";
 
+import { useSelectedLayoutSegment } from "next/navigation";
 import { useLocale } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { LOCALE_NAMES, routing } from "@/i18n/routing";
 
-/** Switches language and stays on the same page. */
+/**
+ * Switches language and stays on the same page. The missing-page answer is
+ * served at whatever address was asked for, so from there each language leads
+ * to its home page instead (the route segment says which page this is; the
+ * address does not).
+ */
 export function LanguageSwitcher({ label }: { label: string }) {
-  const pathname = usePathname();
+  const onMissingPage = useSelectedLayoutSegment() === "404";
+  const currentPath = usePathname();
+  const pathname = onMissingPage ? "/" : currentPath;
   const current = useLocale();
 
   return (
