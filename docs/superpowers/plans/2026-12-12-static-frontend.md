@@ -30,6 +30,21 @@
 4. 手机窄屏加长法语或中文文本：不能出现横向滚动。Task 8 的 e2e 测试在 375 px 宽度下检查每种语言的首页和一个项目页。
 5. GOGODGO 页面误放仓库链接：Task 2 测试要求 `confidential: true` 的项目没有 `repoUrl`，Task 8 的 e2e 测试检查 GOGODGO 页面没有指向 `github.com` 的链接。
 
+## 测试与开发流程（按本人的 TDD/BDD 仓库和 Playwright 教程）
+
+- 提交分阶段，照 `petitlang/isep-lab4-mouzheng-yuefan`：`RED:` 只加失败的测试；`GREEN:` 让它通过的最少代码；`BLUE:` 重构（有东西可整理时才有）。验收行为先写成 Gherkin 场景，提交为 `BDD:`，再写 GREEN。每个阶段单独提交。从 Task 3 起执行（Task 1、2 已是单个提交，不改历史）。
+- 单元测试：Vitest，放 `tests/unit/`。
+- 端到端（照 Playwright 教程和 `testautomation` 仓库的做法，换成 TypeScript）：
+  - `.feature` 文件放 `tests/e2e/features/`，用 `playwright-bdd` 转成 Playwright 测试；步骤定义放 `tests/e2e/steps/`，只调用页面对象。
+  - 页面对象放 `tests/e2e/pages/`（同 battle-arena 的 `SetupPage`、`BattlePage`）：构造时定义定位器，动作方法返回下一个页面对象。
+  - 共用的 fixture 等于教程的 `UiTestBase`：每个测试新的 browser context；每个测试都保存 trace（通过和失败都存），目录 `test-results/`；`HEADLESS=false`、`SLOWMO=500` 环境变量切到有界面的慢速模式，不改代码。
+  - 测试自己起站点：Playwright 的 `webServer` 先用静态服务器起 `out/`，随机空闲端口，不依赖手动启动。
+  - 定位器优先级：用户可见的角色和文字（`getByRole`、`getByLabel`），其次 `data-testid`，再次 id，最后短 CSS；不用依赖布局的长选择器。
+  - 只用 web-first 断言（`expect(locator).toHaveText` 等会重试的断言），不用固定等待。最能说明规则的断言放第一条。
+  - 期望值先从规格写出来，不从页面上抄。同一流程的多组数据写成 Scenario Outline 的 Examples 表，不复制场景。
+  - 每个新场景先把期望值故意改错跑一次，确认它会失败、报错信息看得懂，再改回。
+- 后端（之后的阶段）直接用 lab4 的组合：JUnit 5 + Cucumber（`cucumber-junit-platform-engine`），UI 测试同样一测试一 context、一测试一 trace。
+
 ---
 
 ## 文件结构
@@ -234,22 +249,22 @@ export function localize(text: I18nText, locale: Locale): string;
 ### Task 8: 端到端测试、部署配置和 CI
 
 **Files:**
-- Create: `playwright.config.ts`、`tests/e2e/site.spec.ts`、`wrangler.jsonc`、`.github/workflows/frontend.yml`
+- Create: `playwright.config.ts`、`tests/e2e/features/site.feature`、`tests/e2e/steps/*.ts`、`tests/e2e/pages/*.ts`、`tests/e2e/fixtures.ts`、`wrangler.jsonc`、`.github/workflows/frontend.yml`
 - Modify: `README.md`
 
 **Interfaces:**
 - Consumes: 全部页面。
 - Produces: `wrangler.jsonc`：`name: "petitlang-portfolio"`，`assets: { directory: "./out", not_found_handling: "404-page", html_handling: "auto-trailing-slash" }`。CI 在 `frontend/**` 变动时跑 lint、typecheck、unit、build、e2e；main 分支上有 `CLOUDFLARE_API_TOKEN` 时再 `wrangler deploy`。
 
-- [ ] **Step 1: 写 e2e 测试** `site.spec.ts`（Playwright 的 webServer 用静态服务器起 `out/`）：
-  - `home renders in each locale`：`/fr/`、`/en/`、`/zh/` 都显示 “Mouzheng LI”，`html[lang]` 分别为 `fr`、`en`、`zh-Hans`。
-  - `hreflang links are present`：首页有 `link[rel=alternate][hreflang=en]` 等 4 条。
-  - `root sends visitors to French`：`/` 最终到 `/fr/`。
-  - `language switch keeps the page`：在 `/fr/projects/gogodgo/` 点 “EN”，到 `/en/projects/gogodgo/`。
-  - `unknown project shows 404`：`/fr/projects/does-not-exist/` 返回 404 且显示 404 页文字。
-  - `no horizontal scroll on mobile`：视口 375×812，三种语言的首页和 `/projects/agendax/`，`scrollWidth <= 375`。
-  - `gogodgo has no repository link`：`/en/projects/gogodgo/` 上 `a[href*="github.com"]` 只有页脚里的个人主页链接，没有仓库链接。
-- [ ] **Step 2:** 运行 `pnpm build && pnpm test:e2e`，修到全部通过。
+- [ ] **Step 1: 写场景**（`BDD:` 提交）`site.feature`，用 Given/When/Then：
+  - 首页在每种语言下显示（Scenario Outline：`/fr/`、`/en/`、`/zh/` 显示 “Mouzheng LI”，`html[lang]` 分别为 `fr`、`en`、`zh-Hans`）。
+  - 首页有 4 条 hreflang 链接（fr、en、zh、x-default）。
+  - 访问 `/` 最终到 `/fr/`。
+  - 在 `/fr/projects/gogodgo/` 点 “English”，到 `/en/projects/gogodgo/`。
+  - `/fr/projects/does-not-exist/` 返回 404，显示 404 页文字和导航。
+  - 375×812 视口下，三种语言的首页和 `/projects/agendax/` 都没有横向滚动（`scrollWidth <= 375`）。
+  - `/en/projects/gogodgo/` 的正文（`main`）里没有指向 `github.com` 的链接。
+- [ ] **Step 2:** 写页面对象、fixture 和步骤，先跑一次确认失败（`RED:`），再修到全部通过（`GREEN:`）。命令 `pnpm build && pnpm test:e2e`（`bddgen && playwright test`）。
 - [ ] **Step 3:** 写 `wrangler.jsonc` 和 `frontend.yml`（Node 26、pnpm、缓存依赖；部署步骤只在 main 且令牌存在时执行）。
 - [ ] **Step 4:** 用 Chrome 跑 Lighthouse（移动端）测 `/fr/`、`/zh/` 和一个项目页，期望性能和 SEO 都 ≥ 90，不到就修。
 - [ ] **Step 5:** README（英文）：一句话介绍、架构图、在线地址、技术栈、本地运行命令。
