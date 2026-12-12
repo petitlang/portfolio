@@ -100,6 +100,33 @@ public final class FixtureExpectations {
         return page;
     }
 
+    /** The ops diagram; every node "unknown" until monitoring reports. */
+    public static JsonNode opsTopology(Lang lang) {
+        JsonNode ops = read("ops-topology");
+        ObjectNode out = JSON.createObjectNode();
+        ArrayNode nodes = out.putArray("nodes");
+        ops.get("nodes").values().forEach(n -> {
+            ObjectNode o = nodes.addObject();
+            o.put("id", n.get("id").asString());
+            o.put("label", loc(n.get("label"), lang));
+            o.put("sublabel", loc(n.get("sublabel"), lang));
+            o.put("description", loc(n.get("description"), lang));
+            o.set("kind", n.get("kind"));
+            o.set("publicUrl", n.get("publicUrl"));
+            o.set("position", n.get("position"));
+            o.put("status", "unknown");
+        });
+        ArrayNode edges = out.putArray("edges");
+        ops.get("edges").values().forEach(e -> {
+            ObjectNode o = edges.addObject();
+            o.put("id", e.get("id").asString());
+            o.put("source", e.get("source").asString());
+            o.put("target", e.get("target").asString());
+            o.put("label", loc(e.get("label"), lang));
+        });
+        return out;
+    }
+
     /** Every project in sortOrder, as ProjectSummary. */
     public static JsonNode projects(Lang lang) {
         ArrayNode out = JSON.createArrayNode();
