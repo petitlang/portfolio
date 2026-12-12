@@ -168,3 +168,17 @@ Then(
       .toEqual([Math.round(start?.x ?? 0), Math.round(start?.y ?? 0)]);
   },
 );
+
+const occurrences = (text: string, needle: string) =>
+  text.split(needle).length - 1;
+
+Then(
+  "the page draws {int} services and {int} connections",
+  async ({ site }, services: number, connections: number) => {
+    const html = site.lastDownload?.body.toString("utf8") ?? "";
+    expect(occurrences(html, 'data-testid="service-node"')).toBe(services);
+    expect(occurrences(html, 'class="react-flow__edge-path"')).toBe(
+      connections,
+    );
+  },
+);

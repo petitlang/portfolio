@@ -91,3 +91,7 @@ Feature: The ops panel shows how the services fit together
     Then the service "Spring Boot" is 120 pixels lower than it started
     When I reset the layout
     Then the service "Spring Boot" is back where it started
+
+  Scenario: The diagram is drawn in the page itself, before any script runs
+    When I download "/en/ops/"
+    Then the page draws 10 services and 9 connections
