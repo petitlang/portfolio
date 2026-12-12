@@ -1,0 +1,10 @@
+# Active in every test context (@ActiveProfiles("test")).
+portfolio:
+  ops:
+    monitor:
+      # Tests drive monitoring rounds themselves instead of waiting for the scheduler.
+      enabled: false
+spring:
+  flyway:
+    # Scenarios tagged @mutates reset the database with clean + migrate.
+    clean-disabled: false

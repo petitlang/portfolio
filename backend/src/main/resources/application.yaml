@@ -1,0 +1,18 @@
+# Settings shared by every environment. Secrets and addresses come from
+# environment variables only (SPRING_DATASOURCE_URL, _USERNAME, _PASSWORD, ...).
+spring:
+  application:
+    name: portfolio-api
+  threads:
+    virtual:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: 8080

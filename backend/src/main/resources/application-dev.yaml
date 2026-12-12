@@ -1,0 +1,4 @@
+# Local development (./mvnw spring-boot:test-run starts PostgreSQL in Docker).
+logging:
+  level:
+    fyi.petitlang: debug

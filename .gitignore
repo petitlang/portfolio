@@ -2,3 +2,4 @@
 .superpowers/
 .env*
 !.env.example
+backend/target/

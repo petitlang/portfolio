@@ -1,0 +1,7 @@
+# Production: behind Cloudflare, HTTPS only.
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true
+        same-site: lax
