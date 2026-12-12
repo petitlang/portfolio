@@ -8,6 +8,15 @@ export class HomePage {
     return this.page.getByRole("main").getByRole("link", { name, exact: true });
   }
 
+  get headline(): Locator {
+    return this.page.getByTestId("headline");
+  }
+
+  /** The "open to" card: the internship Mouzheng is looking for. */
+  get openTo(): Locator {
+    return this.page.getByTestId("open-to");
+  }
+
   board(title: string): Locator {
     return this.page.getByRole("region", { name: title });
   }
