@@ -3,18 +3,19 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ProjectGrid } from "@/features/projects/ProjectGrid";
 import { getContentSource } from "@/lib/content";
 import type { Locale } from "@/lib/content/types";
-import { alternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/projects">): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };
   const t = await getTranslations({ locale, namespace: "projects" });
-  return {
+  return pageMetadata({
     title: t("title"),
     description: t("intro"),
-    alternates: alternates("/projects/", locale),
-  };
+    path: "/projects/",
+    locale,
+  });
 }
 
 export default async function ProjectsPage({

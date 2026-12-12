@@ -5,7 +5,7 @@ import { StatusLegend } from "@/features/ops/StatusLegend";
 import { TopologyDiagram } from "@/features/ops/TopologyDiagram";
 import { getContentSource } from "@/lib/content";
 import type { Locale, NodeStatus } from "@/lib/content/types";
-import { alternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 const STATUSES: NodeStatus[] = [
   "up",
@@ -20,11 +20,12 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/ops">): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };
   const t = await getTranslations({ locale, namespace: "ops" });
-  return {
+  return pageMetadata({
     title: t("title"),
     description: t("intro"),
-    alternates: alternates("/ops/", locale),
-  };
+    path: "/ops/",
+    locale,
+  });
 }
 
 export default async function OpsPage({ params }: PageProps<"/[locale]/ops">) {
