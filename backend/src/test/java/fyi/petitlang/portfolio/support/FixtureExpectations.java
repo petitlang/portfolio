@@ -1,0 +1,131 @@
+package fyi.petitlang.portfolio.support;
+
+import fyi.petitlang.portfolio.shared.Lang;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
+
+/**
+ * What the public API must return, built straight from frontend/content/*.json
+ * with the same rules as frontend/src/lib/content/fixture-source.ts: every
+ * translated field localized, experiences and education newest first, skills
+ * and projects by sortOrder, sortOrder itself dropped.
+ */
+public final class FixtureExpectations {
+
+    private static final JsonMapper JSON = JsonMapper.builder().build();
+    private static final Path CONTENT = Path.of("..", "frontend", "content");
+
+    private FixtureExpectations() {
+    }
+
+    public static JsonNode read(String name) {
+        try {
+            return JSON.readTree(Files.readString(CONTENT.resolve(name + ".json")));
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    static String code(Lang lang) {
+        return lang.name().toLowerCase(Locale.ROOT);
+    }
+
+    /** The text of a {"fr","en","zh"} object in one language. */
+    static String loc(JsonNode i18n, Lang lang) {
+        return i18n.get(code(lang)).asString();
+    }
+
+    static ArrayNode locAll(JsonNode i18nArray, Lang lang) {
+        ArrayNode out = JSON.createArrayNode();
+        i18nArray.values().forEach(t -> out.add(loc(t, lang)));
+        return out;
+    }
+
+    static List<JsonNode> list(JsonNode array) {
+        List<JsonNode> items = new ArrayList<>();
+        array.values().forEach(items::add);
+        return items;
+    }
+
+    static final Comparator<JsonNode> NEWEST_FIRST =
+            Comparator.comparing((JsonNode n) -> n.get("start").asString()).reversed();
+
+    static final Comparator<JsonNode> BY_SORT_ORDER = Comparator.comparingInt(n -> n.get("sortOrder").asInt());
+
+    public static JsonNode profilePage(Lang lang) {
+        ObjectNode page = JSON.createObjectNode();
+        page.set("profile", profile(lang));
+
+        ArrayNode experiences = page.putArray("experiences");
+        list(read("experience")).stream().sorted(NEWEST_FIRST).forEach(e -> {
+            ObjectNode o = experiences.addObject();
+            o.put("id", e.get("id").asString());
+            o.put("organization", e.get("organization").asString());
+            o.put("organizationNote", loc(e.get("organizationNote"), lang));
+            o.put("role", loc(e.get("role"), lang));
+            o.put("location", loc(e.get("location"), lang));
+            o.put("start", e.get("start").asString());
+            o.set("end", e.get("end"));
+            o.set("bullets", locAll(e.get("bullets"), lang));
+        });
+
+        ArrayNode education = page.putArray("education");
+        list(read("education")).stream().sorted(NEWEST_FIRST).forEach(e -> {
+            ObjectNode o = education.addObject();
+            o.put("id", e.get("id").asString());
+            o.put("school", e.get("school").asString());
+            o.put("degree", loc(e.get("degree"), lang));
+            o.put("detail", loc(e.get("detail"), lang));
+            o.put("start", e.get("start").asString());
+            o.put("end", e.get("end").asString());
+        });
+
+        ArrayNode skills = page.putArray("skills");
+        list(read("skills")).stream().sorted(BY_SORT_ORDER).forEach(s -> {
+            ObjectNode o = skills.addObject();
+            o.put("id", s.get("id").asString());
+            o.put("name", loc(s.get("name"), lang));
+            o.set("items", s.get("items"));
+        });
+        return page;
+    }
+
+    private static ObjectNode profile(Lang lang) {
+        JsonNode p = read("profile");
+        ObjectNode o = JSON.createObjectNode();
+        o.put("fullName", p.get("fullName").asString());
+        o.put("headline", loc(p.get("headline"), lang));
+        o.put("about", loc(p.get("about"), lang));
+        o.put("location", loc(p.get("location"), lang));
+        o.put("openTo", loc(p.get("openTo"), lang));
+        o.put("email", p.get("email").asString());
+        o.put("phone", p.get("phone").asString());
+        o.put("linkedinUrl", p.get("linkedinUrl").asString());
+        o.put("githubUrl", p.get("githubUrl").asString());
+        JsonNode photo = p.get("photo");
+        if (photo.isNull()) {
+            o.putNull("photo");
+        } else {
+            ObjectNode ph = o.putObject("photo");
+            ph.put("src", photo.get("src").asString());
+            ph.put("alt", loc(photo.get("alt"), lang));
+        }
+        ArrayNode languages = o.putArray("languages");
+        p.get("languages").values().forEach(l -> {
+            ObjectNode lo = languages.addObject();
+            lo.put("name", loc(l.get("name"), lang));
+            lo.put("level", loc(l.get("level"), lang));
+        });
+        return o;
+    }
+}
