@@ -9,7 +9,10 @@ Feature: Pages fit a phone screen
     Then the page does not scroll sideways
 
     Examples:
-      | path |
-      | /fr/ |
-      | /en/ |
-      | /zh/ |
+      | path                  |
+      | /fr/                  |
+      | /en/                  |
+      | /zh/                  |
+      | /fr/projects/        |
+      | /zh/projects/agendax/ |
+      | /fr/projects/gogodgo/ |

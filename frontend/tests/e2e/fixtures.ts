@@ -1,8 +1,9 @@
 import { test as base, createBdd } from "playwright-bdd";
 import { HomePage } from "./pages/HomePage";
+import { ProjectsPage } from "./pages/ProjectsPage";
 import { SitePage } from "./pages/SitePage";
 
-type Pages = { site: SitePage; home: HomePage };
+type Pages = { site: SitePage; home: HomePage; projects: ProjectsPage };
 
 /**
  * Like the tutorial's UiTestBase: every scenario gets a fresh browser context
@@ -12,6 +13,7 @@ type Pages = { site: SitePage; home: HomePage };
 export const test = base.extend<Pages>({
   site: async ({ page }, use) => use(new SitePage(page)),
   home: async ({ page }, use) => use(new HomePage(page)),
+  projects: async ({ page }, use) => use(new ProjectsPage(page)),
 });
 
 export const { Given, When, Then } = createBdd(test);
