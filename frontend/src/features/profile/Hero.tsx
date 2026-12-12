@@ -42,7 +42,10 @@ export async function Hero({
         <h1 className="mt-5 text-[2.6rem] leading-[1.02] font-bold tracking-tight [font-stretch:125%] sm:text-[3.4rem]">
           {profile.fullName}
         </h1>
-        <p className="mt-4 max-w-xl text-lg leading-snug text-ink/90 sm:text-xl">
+        <p
+          data-testid="headline"
+          className="mt-4 max-w-xl text-lg leading-snug text-ink/90 sm:text-xl"
+        >
           {profile.headline}
         </p>
         <p className="mt-3 inline-flex items-center gap-1.5 text-muted">
@@ -50,7 +53,7 @@ export async function Hero({
           {profile.location}
         </p>
 
-        <div className="module mt-7 max-w-xl p-4">
+        <div data-testid="open-to" className="module mt-7 max-w-xl p-4">
           <h2 className="inline-flex items-center gap-2 text-sm font-semibold text-led-up">
             <span
               aria-hidden
