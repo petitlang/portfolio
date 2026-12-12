@@ -2,6 +2,21 @@ export const LOCALES = ["fr", "en", "zh"] as const;
 export type Locale = (typeof LOCALES)[number];
 export type I18nText = Record<Locale, string>;
 
+/** What kind of project something is, shown as a chip with an icon. */
+export const CATEGORIES = [
+  "web",
+  "java",
+  "python",
+  "ai",
+  "embedded",
+  "security",
+  "distributed",
+  "data",
+  "devops",
+  "testing",
+] as const;
+export type Category = (typeof CATEGORIES)[number];
+
 export interface Profile {
   fullName: string;
   headline: string;
@@ -49,6 +64,7 @@ export interface ProjectSummary {
   title: string;
   tagline: string;
   period: string;
+  categories: Category[];
   tags: string[];
   kind: "live-demo" | "case-study";
   featured: boolean;

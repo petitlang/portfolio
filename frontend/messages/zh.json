@@ -66,7 +66,8 @@
     "openDemo": "打开演示",
     "sourceCode": "源代码",
     "confidential": "客户项目：源代码和硬件文件不公开。",
-    "allProjects": "全部项目"
+    "allProjects": "全部项目",
+    "categoriesLabel": "分类"
   },
   "ops": {
     "title": "运维面板",
@@ -92,5 +93,17 @@
     "en": "英语简历（PDF）",
     "preview": "简历预览",
     "previewFallback": "你的浏览器无法在这里显示 PDF，请用上面的链接打开。"
+  },
+  "categories": {
+    "web": "Web",
+    "java": "Java",
+    "python": "Python",
+    "ai": "人工智能",
+    "embedded": "嵌入式",
+    "security": "网络安全",
+    "distributed": "分布式系统",
+    "data": "数据",
+    "devops": "DevOps",
+    "testing": "测试"
   }
 }

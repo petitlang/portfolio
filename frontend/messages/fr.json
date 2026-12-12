@@ -66,7 +66,8 @@
     "openDemo": "Ouvrir la démo",
     "sourceCode": "Code source",
     "confidential": "Projet client : code source et fichiers matériels non publics.",
-    "allProjects": "Tous les projets"
+    "allProjects": "Tous les projets",
+    "categoriesLabel": "Catégories"
   },
   "ops": {
     "title": "Supervision",
@@ -92,5 +93,17 @@
     "en": "CV en anglais (PDF)",
     "preview": "Aperçu du CV",
     "previewFallback": "Votre navigateur n'affiche pas le PDF ici. Utilisez les liens ci-dessus pour l'ouvrir."
+  },
+  "categories": {
+    "web": "Web",
+    "java": "Java",
+    "python": "Python",
+    "ai": "IA",
+    "embedded": "Embarqué",
+    "security": "Cybersécurité",
+    "distributed": "Systèmes distribués",
+    "data": "Data",
+    "devops": "DevOps",
+    "testing": "Tests"
   }
 }
