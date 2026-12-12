@@ -48,3 +48,10 @@ a {
 }
 
 /* Motion is opt-in: animate only under Tailwind's `motion-safe:` variant. */
+
+/* The ops diagram's flowing edges stop when the visitor asks for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .ops-canvas .react-flow__edge.animated path {
+    animation: none;
+  }
+}

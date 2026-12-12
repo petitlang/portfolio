@@ -67,5 +67,30 @@
     "sourceCode": "源代码",
     "confidential": "客户项目：源代码和硬件文件不公开。",
     "allProjects": "全部项目"
+  },
+  "ops": {
+    "title": "运维面板",
+    "intro": "这个网站和我的演示项目是怎么跑起来的：Cloudflare 提供页面，隧道连到我家里的服务器，Prometheus 监控各个服务。后端上线后，这里会显示实时状态。",
+    "diagramLabel": "服务拓扑图",
+    "legendTitle": "图例",
+    "statusesTitle": "状态",
+    "kindsTitle": "服务类型",
+    "listTitle": "服务列表",
+    "kinds": {
+      "edge": "网络与 CDN",
+      "backend": "后端",
+      "database": "数据库",
+      "monitoring": "监控",
+      "demo": "演示项目",
+      "external": "外部"
+    }
+  },
+  "cv": {
+    "title": "简历",
+    "intro": "我的法语和英语简历，2026 年 12 月更新。",
+    "fr": "法语简历（PDF）",
+    "en": "英语简历（PDF）",
+    "preview": "简历预览",
+    "previewFallback": "你的浏览器无法在这里显示 PDF，请用上面的链接打开。"
   }
 }
