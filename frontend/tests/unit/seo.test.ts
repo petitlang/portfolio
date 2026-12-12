@@ -1,6 +1,11 @@
 import { describe, expect, test } from "vitest";
 import { getContentSource } from "@/lib/content";
-import { alternates, personJsonLd } from "@/lib/seo";
+import {
+  alternates,
+  pageMetadata,
+  personJsonLd,
+  sitemapEntries,
+} from "@/lib/seo";
 
 describe("alternates", () => {
   test("links every language version of the same page", () => {
@@ -32,5 +37,60 @@ describe("personJsonLd", () => {
       "https://www.linkedin.com/in/mouzheng-li",
       "https://github.com/petitlang",
     ]);
+  });
+});
+
+describe("sitemapEntries", () => {
+  test("lists every page in every language with its language versions", () => {
+    const entries = sitemapEntries(["gogodgo"]);
+    // home, projects, one project, CV, ops panel: 5 pages in 3 languages
+    expect(entries).toHaveLength(15);
+    const page = entries.find(
+      (e) => e.url === "https://petitlang.fyi/zh/projects/gogodgo/",
+    );
+    expect(page?.alternates?.languages).toEqual({
+      fr: "https://petitlang.fyi/fr/projects/gogodgo/",
+      en: "https://petitlang.fyi/en/projects/gogodgo/",
+      zh: "https://petitlang.fyi/zh/projects/gogodgo/",
+      "x-default": "https://petitlang.fyi/fr/projects/gogodgo/",
+    });
+  });
+});
+
+describe("pageMetadata", () => {
+  test("gives a page its title, description, language links and link preview", () => {
+    const meta = pageMetadata({
+      title: "Projets",
+      description: "Systèmes embarqués et applications web.",
+      path: "/projects/",
+      locale: "fr",
+    });
+    expect(meta.title).toBe("Projets");
+    expect(meta.alternates?.canonical).toBe(
+      "https://petitlang.fyi/fr/projects/",
+    );
+    expect(meta.openGraph).toMatchObject({
+      title: "Projets · Mouzheng LI",
+      description: "Systèmes embarqués et applications web.",
+      url: "https://petitlang.fyi/fr/projects/",
+      siteName: "Mouzheng LI",
+      locale: "fr_FR",
+      images: [{ url: "/og.png", width: 1200, height: 630 }],
+    });
+  });
+
+  test("an absolute title is used as is", () => {
+    const meta = pageMetadata({
+      title: "Mouzheng LI",
+      absoluteTitle: true,
+      description: "x",
+      path: "/",
+      locale: "zh",
+    });
+    expect(meta.title).toEqual({ absolute: "Mouzheng LI" });
+    expect(meta.openGraph).toMatchObject({
+      title: "Mouzheng LI",
+      locale: "zh_CN",
+    });
   });
 });
