@@ -9,7 +9,7 @@
     "format": "biome format --write .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "bddgen && playwright test"
   },
   "dependencies": {
     "next": "16.5.1",
@@ -20,13 +20,16 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
+    "@playwright/test": "1.66.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^24.19.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "playwright-bdd": "9.2.1",
     "tailwindcss": "4.3.3",
     "typescript": "7.0.2",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "wrangler": "4.173.1"
   },
   "packageManager": "pnpm@12.29.0",
   "engines": {

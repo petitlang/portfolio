@@ -15,7 +15,9 @@
       "!dist",
       "!build",
       "!test-results",
-      "!playwright-report"
+      "!playwright-report",
+      "!.features-gen",
+      "!.wrangler"
     ]
   },
   "formatter": {
