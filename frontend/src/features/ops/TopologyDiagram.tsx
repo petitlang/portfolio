@@ -37,7 +37,10 @@ function ServiceNode({
       >
         {data.label}
       </p>
-      <p className="mt-0.5 line-clamp-2 text-[11px] leading-tight text-silk/70">
+      <p
+        data-testid="service-sublabel"
+        className="mt-0.5 line-clamp-2 text-[11px] leading-tight text-silk/70"
+      >
         {data.sublabel}
       </p>
       <p className="mt-1.5 flex items-center gap-1.5 text-[10.5px] leading-none text-silk/70">

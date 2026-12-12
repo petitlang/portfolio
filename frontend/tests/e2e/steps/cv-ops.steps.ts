@@ -40,3 +40,14 @@ Then("the legend lists these statuses:", async ({ ops }, table) => {
   );
   await expect(ops.legendStatuses).toHaveText(statuses);
 });
+
+Then("no service description is cut off", async ({ ops }) => {
+  const clipped = await ops.serviceNodes
+    .getByTestId("service-sublabel")
+    .evaluateAll((els) =>
+      els
+        .filter((el) => el.scrollHeight > el.clientHeight + 1)
+        .map((el) => el.textContent),
+    );
+  expect(clipped).toEqual([]);
+});

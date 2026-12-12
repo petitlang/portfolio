@@ -39,6 +39,10 @@ Feature: Projects show what Mouzheng built and how
   Scenario: A confidential client project links to no repository
     When I open "/en/projects/gogodgo/"
     Then the main content has no link to "github.com"
+    And the only GitHub links on the page are:
+      | link                                   |
+      | https://github.com/petitlang           |
+      | https://github.com/petitlang/portfolio |
     And the page says "Client project: source code and hardware files are not public."
 
   Scenario: Switching language on a project page keeps the project
@@ -51,3 +55,10 @@ Feature: Projects show what Mouzheng built and how
     Then the server answers 404
     And the main heading is "Page introuvable"
     And the "English" link points to "/en/"
+
+  Scenario: A missing page in English answers in English, inside the site layout
+    When I open "/en/projects/does-not-exist/"
+    Then the server answers 404
+    And the page language is "en"
+    And the main heading is "Page not found"
+    And the site navigation offers "Projects"
