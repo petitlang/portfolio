@@ -53,6 +53,7 @@ Then("no service description is cut off", async ({ ops }) => {
 });
 
 When("I click the service {string}", async ({ ops }, name: string) => {
+  await ops.waitUntilInteractive();
   await ops.service(name).click();
 });
 
@@ -108,6 +109,7 @@ Then("every service is highlighted", async ({ ops }) => {
 });
 
 When("I show only the {string} services", async ({ ops }, kind: string) => {
+  await ops.waitUntilInteractive();
   await ops.typeFilter.getByRole("button", { name: kind }).click();
 });
 
@@ -126,10 +128,10 @@ Then("the details panel says {string}", async ({ ops }, text: string) => {
 When(
   "I drag the service {string} {int} pixels down",
   async ({ ops, page }, name: string, pixels: number) => {
-    const node = ops.service(name);
-    const box = await node.boundingBox();
+    await ops.waitUntilInteractive();
+    ops.startedAt.set(name, await ops.positionInDiagram(name));
+    const box = await ops.service(name).boundingBox();
     if (!box) throw new Error(`${name} is not on screen`);
-    ops.startedAt.set(name, { x: box.x, y: box.y });
     const x = box.x + box.width / 2;
     const y = box.y + box.height / 2;
     await page.mouse.move(x, y);
@@ -144,10 +146,7 @@ Then(
   async ({ ops }, name: string, pixels: number) => {
     const start = ops.startedAt.get(name);
     await expect
-      .poll(async () => {
-        const box = await ops.service(name).boundingBox();
-        return Math.round((box?.y ?? 0) - (start?.y ?? 0));
-      })
+      .poll(async () => (await ops.positionInDiagram(name)).y - (start?.y ?? 0))
       .toBe(pixels);
   },
 );
@@ -159,13 +158,9 @@ When("I reset the layout", async ({ ops }) => {
 Then(
   "the service {string} is back where it started",
   async ({ ops }, name: string) => {
-    const start = ops.startedAt.get(name);
     await expect
-      .poll(async () => {
-        const box = await ops.service(name).boundingBox();
-        return [Math.round(box?.x ?? -1), Math.round(box?.y ?? -1)];
-      })
-      .toEqual([Math.round(start?.x ?? 0), Math.round(start?.y ?? 0)]);
+      .poll(() => ops.positionInDiagram(name))
+      .toEqual(ops.startedAt.get(name));
   },
 );
 
