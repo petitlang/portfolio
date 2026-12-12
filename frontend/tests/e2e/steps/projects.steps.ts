@@ -66,3 +66,13 @@ Then("the site navigation offers {string}", async ({ page }, name: string) => {
       .getByRole("link", { name, exact: true }),
   ).toBeVisible();
 });
+
+Then("these projects carry these categories:", async ({ projects }, table) => {
+  for (const row of table.hashes() as {
+    project: string;
+    categories: string;
+  }[]) {
+    const expected = row.categories.split(",").map((item) => item.trim());
+    await expect(projects.categories(row.project)).toHaveText(expected);
+  }
+});

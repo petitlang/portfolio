@@ -8,6 +8,15 @@ Feature: Projects show what Mouzheng built and how
     Then the main heading is "Projects"
     And I see 10 projects
 
+  Scenario: Every project card says at a glance what kind of project it is
+    When I open "/fr/projects/"
+    Then these projects carry these categories:
+      | project                                 | categories                |
+      | GOGODGO · médaille connectée pour chiens | Embarqué, IA              |
+      | Système distribué de type ZooKeeper     | Systèmes distribués, Java |
+      | Journal d'audit par arbres de Merkle    | Cybersécurité, Java, Tests |
+      | pixAnime · éditeur d'animations LED     | Embarqué, Python          |
+
   Scenario: Filtering by a technology keeps only the projects that use it
     Given I open "/en/projects/"
     When I filter the projects by "Docker"
