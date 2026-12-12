@@ -8,7 +8,7 @@ import { Hero } from "@/features/profile/Hero";
 import { SkillsGrid } from "@/features/profile/SkillsGrid";
 import { getContentSource } from "@/lib/content";
 import type { Locale } from "@/lib/content/types";
-import { alternates, personJsonLd } from "@/lib/seo";
+import { pageMetadata, personJsonLd } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -16,11 +16,13 @@ export async function generateMetadata({
   const { locale } = (await params) as { locale: Locale };
   const t = await getTranslations({ locale, namespace: "meta" });
   const profile = await getContentSource().getProfile(locale);
-  return {
-    title: { absolute: `${profile.fullName} · ${profile.headline}` },
+  return pageMetadata({
+    title: `${profile.fullName} · ${profile.headline}`,
+    absoluteTitle: true,
     description: t("description"),
-    alternates: alternates("/", locale),
-  };
+    path: "/",
+    locale,
+  });
 }
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {

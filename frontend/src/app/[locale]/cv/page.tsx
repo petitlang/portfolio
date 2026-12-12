@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/lib/content/types";
-import { alternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 const FILES = {
   fr: "/cv/CV_MouzhengLI_2027_FR.pdf",
@@ -13,11 +13,12 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/cv">): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };
   const t = await getTranslations({ locale, namespace: "cv" });
-  return {
+  return pageMetadata({
     title: t("title"),
     description: t("intro"),
-    alternates: alternates("/cv/", locale),
-  };
+    path: "/cv/",
+    locale,
+  });
 }
 
 export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {

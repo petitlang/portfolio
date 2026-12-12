@@ -4,7 +4,7 @@ import { setRequestLocale } from "next-intl/server";
 import { ProjectDetail } from "@/features/projects/ProjectDetail";
 import { getContentSource } from "@/lib/content";
 import type { Locale } from "@/lib/content/types";
-import { alternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -19,11 +19,12 @@ export async function generateMetadata({
   const { locale, slug } = (await params) as { locale: Locale; slug: string };
   const project = await getContentSource().getProject(slug, locale);
   if (!project) return {};
-  return {
+  return pageMetadata({
     title: project.title,
     description: project.tagline,
-    alternates: alternates(`/projects/${slug}/`, locale),
-  };
+    path: `/projects/${slug}/`,
+    locale,
+  });
 }
 
 export default async function ProjectPage({
