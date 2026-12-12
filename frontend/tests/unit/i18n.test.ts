@@ -21,10 +21,12 @@ describe("messages", () => {
     for (const [name, m] of Object.entries({ fr, en, zh })) {
       const flat = keys(m);
       for (const k of flat) {
-        const value = k.split(".").reduce<unknown>(
-          (o, part) => (o as Record<string, unknown>)[part],
-          m,
-        );
+        const value = k
+          .split(".")
+          .reduce<unknown>(
+            (o, part) => (o as Record<string, unknown>)[part],
+            m,
+          );
         expect(String(value).length, `${name}:${k}`).toBeGreaterThan(0);
       }
     }

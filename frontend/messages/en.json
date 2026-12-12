@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "description": "Mouzheng LI, engineering student at ISEP: embedded systems, edge AI and AI agents. Projects, live demos and CV."
+  },
+  "nav": {
+    "label": "Main navigation",
+    "skipToContent": "Skip to content",
+    "home": "Home",
+    "projects": "Projects",
+    "ops": "Ops panel",
+    "cv": "CV"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "footer": {
+    "contact": "Contact",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "source": "Source code of this site",
+    "note": "Static site, content refreshed on every deploy."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "No page on this site lives at this address. The link may be old or mistyped.",
+    "back": "Back to the home page"
+  }
+}

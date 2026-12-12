@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "description": "Mouzheng LI，ISEP 工程师在读：嵌入式系统、端侧 AI 与 AI Agent。项目、在线演示和简历。"
+  },
+  "nav": {
+    "label": "主导航",
+    "skipToContent": "跳到正文",
+    "home": "首页",
+    "projects": "项目",
+    "ops": "运维面板",
+    "cv": "简历"
+  },
+  "language": {
+    "label": "语言"
+  },
+  "footer": {
+    "contact": "联系",
+    "email": "邮箱",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "source": "本站源代码",
+    "note": "静态网站，每次部署时更新内容。"
+  },
+  "notFound": {
+    "title": "找不到这个页面",
+    "body": "本站没有这个地址对应的页面，可能是链接过期或抄错了。",
+    "back": "回到首页"
+  }
+}

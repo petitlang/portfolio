@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Paper and ink for reading; a solder-mask green for links and focus; a dark
+ * circuit-board panel reserved for the live-systems block.
+ */
+@theme {
+  --color-paper: #f6f7f5;
+  --color-ink: #16191d;
+  --color-muted: #5b636b;
+  --color-rule: #d9ddd8;
+  --color-accent: #17694a;
+  --color-accent-ink: #0f4f37;
+  --color-board: #0f1a17;
+  --color-trace: #2c4a40;
+  --color-silk: #e8efe9;
+  --color-led-up: #3ddc84;
+  --color-led-degraded: #f2b33d;
+  --color-led-down: #f2545b;
+  --color-led-unknown: #8a949c;
+
+  --font-sans:
+    var(--font-archivo), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans SC", system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:lang(zh-Hans) {
+  line-height: 1.75;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+a {
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
 }
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Motion is opt-in: animate only under Tailwind's `motion-safe:` variant. */
