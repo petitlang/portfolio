@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "description": "Mouzheng LI，ISEP 工程师在读：全栈开发、嵌入式系统与 AI。项目、在线演示和简历。"
+  },
+  "nav": {
+    "label": "主导航",
+    "skipToContent": "跳到正文",
+    "home": "首页",
+    "projects": "项目",
+    "ops": "运维面板",
+    "cv": "简历"
+  },
+  "language": {
+    "label": "语言"
+  },
+  "footer": {
+    "contact": "联系",
+    "email": "邮箱",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "source": "本站源代码",
+    "note": "静态网站，每次部署时更新内容。"
+  },
+  "notFound": {
+    "title": "找不到这个页面",
+    "body": "本站没有这个地址对应的页面，可能是链接过期或抄错了。",
+    "back": "回到首页"
+  },
+  "home": {
+    "openToLabel": "求职意向",
+    "emailMe": "发邮件给我",
+    "viewCv": "查看简历",
+    "languages": "语言",
+    "liveTitle": "正在运行",
+    "liveIntro": "这些项目跑在我家里的服务器上，可以直接试用。每个服务的实时状态之后会显示在这里。",
+    "open": "打开",
+    "linkSoon": "链接即将开放",
+    "details": "项目详情",
+    "experience": "经历",
+    "featured": "精选项目",
+    "allProjects": "全部项目",
+    "education": "教育",
+    "skills": "技能",
+    "present": "至今",
+    "listSeparator": "、"
+  },
+  "status": {
+    "unknown": "状态未知",
+    "up": "运行中",
+    "degraded": "部分异常",
+    "down": "已停止",
+    "not-deployed": "尚未部署"
+  },
+  "projects": {
+    "title": "项目",
+    "intro": "嵌入式系统、Web 应用和课程项目。可以按技术筛选，直接看你关心的部分。",
+    "filterLabel": "技术",
+    "allTechnologies": "全部技术",
+    "count": "{count} 个项目",
+    "liveDemo": "在线演示",
+    "role": "我的角色",
+    "context": "背景",
+    "keyFigures": "关键数字",
+    "technologies": "技术",
+    "team": "团队",
+    "openDemo": "打开演示",
+    "sourceCode": "源代码",
+    "confidential": "客户项目：源代码和硬件文件不公开。",
+    "allProjects": "全部项目",
+    "categoriesLabel": "分类"
+  },
+  "ops": {
+    "title": "运维面板",
+    "intro": "这个网站和我的演示项目是怎么跑起来的：Cloudflare 提供页面，隧道连到我家里的服务器，Prometheus 监控各个服务。后端上线后，这里会显示实时状态。",
+    "diagramLabel": "服务拓扑图",
+    "legendTitle": "图例",
+    "statusesTitle": "状态",
+    "listTitle": "服务列表",
+    "filterLabel": "只看",
+    "filterAll": "全部",
+    "resetLayout": "恢复布局",
+    "hintMouse": "点击服务查看详情；可以拖动服务或背景，用按钮缩放。",
+    "hintTouch": "点一下服务查看详情。",
+    "keyboard": "按 Enter 或空格键查看这个服务的详情，之后可以用方向键移动它。",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
+    "fitView": "显示整个拓扑图",
+    "controls": "缩放控制",
+    "details": {
+      "label": "服务详情",
+      "empty": "点击一个服务，查看它的作用和连接。",
+      "connections": "连接",
+      "from": "来自",
+      "to": "到",
+      "open": "打开 {name}",
+      "close": "关闭详情"
+    },
+    "kinds": {
+      "edge": "网络与 CDN",
+      "backend": "后端",
+      "database": "数据库",
+      "monitoring": "监控",
+      "demo": "演示项目",
+      "external": "外部"
+    }
+  },
+  "cv": {
+    "title": "简历",
+    "intro": "我的法语和英语简历，2026 年 12 月更新。",
+    "fr": "法语简历（PDF）",
+    "en": "英语简历（PDF）",
+    "preview": "简历预览",
+    "previewFallback": "你的浏览器无法在这里显示 PDF，请用上面的链接打开。"
+  },
+  "categories": {
+    "web": "Web",
+    "java": "Java",
+    "python": "Python",
+    "ai": "人工智能",
+    "embedded": "嵌入式",
+    "security": "网络安全",
+    "distributed": "分布式系统",
+    "data": "数据",
+    "devops": "DevOps",
+    "testing": "测试"
+  }
+}

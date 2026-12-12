@@ -1,0 +1,562 @@
+[
+  {
+    "slug": "gogodgo",
+    "sortOrder": 1,
+    "title": {
+      "fr": "GOGODGO · médaille connectée pour chiens",
+      "en": "GOGODGO · smart tag for dogs",
+      "zh": "GOGODGO · 智能狗牌"
+    },
+    "tagline": {
+      "fr": "Un collier BLE qui mesure l'activité du chien sur l'appareil, du PCB au modèle d'IA embarqué.",
+      "en": "A BLE tag that measures a dog's activity on the device itself, from the PCB to the embedded AI model.",
+      "zh": "一块在设备上直接计算狗狗运动量的 BLE 狗牌，从 PCB 一直做到端侧 AI 模型。"
+    },
+    "period": {
+      "fr": "nov. 2025 – aujourd'hui",
+      "en": "Nov 2025 – present",
+      "zh": "2025 年 11 月至今"
+    },
+    "categories": ["embedded", "ai"],
+    "tags": [
+      "Zephyr",
+      "nRF54L15",
+      "BLE",
+      "Edge AI",
+      "PyTorch",
+      "KiCad",
+      "pytest"
+    ],
+    "kind": "case-study",
+    "featured": true,
+    "demoUrl": null,
+    "role": {
+      "fr": "Responsable technique embarqué : hardware, firmware, IA embarquée et outils de production.",
+      "en": "Embedded technical lead: hardware, firmware, edge AI and production tooling.",
+      "zh": "嵌入式技术负责人：硬件、固件、端侧 AI 和产线工具。"
+    },
+    "context": {
+      "fr": "Projet de start-up pour une marque cliente. Le code et les schémas sont confidentiels : cette page présente l'architecture et les résultats.",
+      "en": "Start-up project for a client brand. Code and schematics are confidential, so this page covers the architecture and the results.",
+      "zh": "为品牌客户做的创业项目。代码和原理图保密，这里只介绍架构和成果。"
+    },
+    "sections": [
+      {
+        "heading": { "fr": "Firmware", "en": "Firmware", "zh": "固件" },
+        "paragraphs": [
+          {
+            "fr": "Firmware nRF54L15 sous Zephyr (nRF Connect SDK), organisé en couches avec une gestion d'énergie à plusieurs états. Protocole BLE GATT pour l'application mobile, mises à jour OTA par BLE avec MCUboot et MCUmgr.",
+            "en": "nRF54L15 firmware on Zephyr (nRF Connect SDK), organised in layers with multi-state power management. BLE GATT protocol for the mobile app, OTA updates over BLE with MCUboot and MCUmgr.",
+            "zh": "基于 Zephyr（nRF Connect SDK）的 nRF54L15 固件，分层组织，带多状态电源管理。给手机 App 用的 BLE GATT 协议，经 BLE 用 MCUboot 和 MCUmgr 做 OTA 升级。"
+          },
+          {
+            "fr": "Tests unitaires sur hôte et CI GitHub Actions. Avant le nRF54L15, un prototype ESP32-S3 (ESP-IDF, FreeRTOS, LVGL, OTA à double partition) a validé le produit.",
+            "en": "Host unit tests and GitHub Actions CI. Before the nRF54L15, an ESP32-S3 prototype (ESP-IDF, FreeRTOS, LVGL, dual-partition OTA) validated the product.",
+            "zh": "主机单元测试和 GitHub Actions CI。在 nRF54L15 之前，先用 ESP32-S3 原型（ESP-IDF、FreeRTOS、LVGL、双分区 OTA）验证了产品。"
+          }
+        ]
+      },
+      {
+        "heading": { "fr": "IA embarquée", "en": "Edge AI", "zh": "端侧 AI" },
+        "paragraphs": [
+          {
+            "fr": "Données terrain IMU + GNSS collectées sur 15 chiens (environ 3,5 h). Un réseau de 961 paramètres entraîné en PyTorch, puis porté en C, estime la distance parcourue directement sur la médaille.",
+            "en": "IMU + GNSS field data collected from 15 dogs (about 3.5 hours). A 961-parameter network trained in PyTorch and ported to C estimates the distance travelled directly on the tag.",
+            "zh": "采集了 15 只狗、约 3.5 小时的 IMU + GNSS 实测数据。用 PyTorch 训练一个 961 个参数的网络，移植成 C 后直接在狗牌上估算运动距离。"
+          }
+        ]
+      },
+      {
+        "heading": { "fr": "Production", "en": "Manufacturing", "zh": "量产" },
+        "paragraphs": [
+          {
+            "fr": "Plusieurs itérations de PCB (KiCad, LCEDA), firmware de test et poste de test de production (Python, pytest, behave), visites de fournisseurs à Shenzhen en juillet 2026. Spécification technique en 15 volumes livrée au client.",
+            "en": "Several PCB iterations (KiCad, LCEDA), production test firmware and test station (Python, pytest, behave), supplier visits in Shenzhen in July 2026. A 15-volume technical specification delivered to the client.",
+            "zh": "PCB 多轮迭代（KiCad、LCEDA），产测固件和测试工位（Python、pytest、behave），2026 年 7 月走访深圳供应商。向客户交付了 15 册技术规格书。"
+          }
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "label": {
+          "fr": "Erreur de distance",
+          "en": "Distance error",
+          "zh": "距离误差"
+        },
+        "value": {
+          "fr": "24 % → 9,5 %",
+          "en": "24% → 9.5%",
+          "zh": "24% → 9.5%"
+        }
+      },
+      {
+        "label": {
+          "fr": "Taille du modèle",
+          "en": "Model size",
+          "zh": "模型大小"
+        },
+        "value": {
+          "fr": "961 paramètres · ~5 Ko",
+          "en": "961 parameters · ~5 KB",
+          "zh": "961 个参数 · 约 5 KB"
+        }
+      },
+      {
+        "label": {
+          "fr": "Chiens dans le jeu de données",
+          "en": "Dogs in the dataset",
+          "zh": "数据集中的狗"
+        },
+        "value": { "fr": "15", "en": "15", "zh": "15 只" }
+      },
+      {
+        "label": {
+          "fr": "Spécification livrée",
+          "en": "Specification delivered",
+          "zh": "交付的规格书"
+        },
+        "value": { "fr": "15 volumes", "en": "15 volumes", "zh": "15 册" }
+      }
+    ],
+    "repoUrl": null,
+    "team": [],
+    "confidential": true
+  },
+  {
+    "slug": "agendax",
+    "sortOrder": 2,
+    "title": {
+      "fr": "AgendaX · planning pour la restauration",
+      "en": "AgendaX · restaurant scheduling",
+      "zh": "AgendaX · 餐饮排班"
+    },
+    "tagline": {
+      "fr": "Planning et pointage en production chez un client multi-établissements, avec plannings générés sous contraintes.",
+      "en": "Scheduling and time tracking in production for a multi-site client, with constraint-based schedule generation.",
+      "zh": "已在多门店客户处上线的排班与考勤系统，按约束自动生成排班。"
+    },
+    "period": {
+      "fr": "mai 2026 – aujourd'hui",
+      "en": "May 2026 – present",
+      "zh": "2026 年 5 月至今"
+    },
+    "categories": ["web", "java", "ai"],
+    "tags": [
+      "Vue 3",
+      "Spring Boot",
+      "PostgreSQL",
+      "Redis",
+      "Docker",
+      "AI agents"
+    ],
+    "kind": "live-demo",
+    "featured": true,
+    "demoUrl": "https://agendax-test.petitlang.fyi",
+    "role": {
+      "fr": "Développeur full-stack et principal contributeur.",
+      "en": "Full-stack developer and lead contributor.",
+      "zh": "全栈开发，主要贡献者。"
+    },
+    "context": {
+      "fr": "Application web et mobile pour des restaurants : plannings, pointage et heures travaillées selon le droit du travail français.",
+      "en": "Web and mobile app for restaurants: schedules, time tracking and worked hours under French labour rules.",
+      "zh": "面向餐厅的 Web 和移动应用：按法国劳动法处理排班、考勤和工时。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "fr": "Ce que fait l'application",
+          "en": "What it does",
+          "zh": "做什么"
+        },
+        "paragraphs": [
+          {
+            "fr": "Génération des plannings sous contraintes (postes, disponibilités, compétences), pointage, rapports d'heures avec les règles forfait et 35 h. Front-end Vue 3, back-end Spring Boot, PostgreSQL et Redis, déployés avec Docker.",
+            "en": "Constraint-based schedule generation (roles, availability, skills), time tracking, hour reports with forfait and 35-hour rules. Vue 3 front end, Spring Boot back end, PostgreSQL and Redis, deployed with Docker.",
+            "zh": "按岗位、可用时间和技能约束生成排班，考勤打卡，按 forfait 和 35 小时规则出工时报表。前端 Vue 3，后端 Spring Boot，PostgreSQL 和 Redis，用 Docker 部署。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "fr": "Qualité et méthode",
+          "en": "Quality and method",
+          "zh": "质量和方法"
+        },
+        "paragraphs": [
+          {
+            "fr": "CI GitHub Actions avec environ 1 850 tests front-end et des tests d'intégration sur PostgreSQL, Redis et Spring réels. Développement avec des agents IA encadrés : règles AGENTS.md, mémoire projet, une branche par tâche, recette en BDD.",
+            "en": "GitHub Actions CI with about 1,850 front-end tests and integration tests on real PostgreSQL, Redis and Spring. Development with supervised AI agents: AGENTS.md rules, project memory, one branch per task, BDD acceptance.",
+            "zh": "GitHub Actions CI 跑约 1850 个前端测试，以及在真实 PostgreSQL、Redis、Spring 上的集成测试。和 AI Agent 协作开发，用 AGENTS.md 规则、项目记忆、每个任务一个分支和 BDD 验收来约束。"
+          }
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "label": {
+          "fr": "Tests front-end",
+          "en": "Front-end tests",
+          "zh": "前端测试"
+        },
+        "value": { "fr": "~1 850", "en": "~1,850", "zh": "约 1850 个" }
+      },
+      {
+        "label": { "fr": "Plateformes", "en": "Platforms", "zh": "平台" },
+        "value": {
+          "fr": "Web · iOS · Android",
+          "en": "Web · iOS · Android",
+          "zh": "Web · iOS · Android"
+        }
+      }
+    ],
+    "repoUrl": null,
+    "team": [],
+    "confidential": false
+  },
+  {
+    "slug": "petitlang-fyi",
+    "sortOrder": 3,
+    "title": {
+      "fr": "petitlang.fyi · ce site",
+      "en": "petitlang.fyi · this website",
+      "zh": "petitlang.fyi · 本网站"
+    },
+    "tagline": {
+      "fr": "Site statique en trois langues, API Spring Boot sur mon serveur maison et tableau de bord d'exploitation en direct.",
+      "en": "A static site in three languages, a Spring Boot API on my home server and a live ops dashboard.",
+      "zh": "三语静态网站，跑在家庭服务器上的 Spring Boot API，加一张实时运维面板。"
+    },
+    "period": {
+      "fr": "déc. 2026 – aujourd'hui",
+      "en": "Dec 2026 – present",
+      "zh": "2026 年 12 月至今"
+    },
+    "categories": ["web", "java", "devops"],
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "Spring Boot",
+      "PostgreSQL",
+      "Prometheus",
+      "Cloudflare"
+    ],
+    "kind": "live-demo",
+    "featured": true,
+    "demoUrl": "/ops/",
+    "role": {
+      "fr": "Conception, développement et exploitation.",
+      "en": "Design, development and operations.",
+      "zh": "设计、开发和运维。"
+    },
+    "context": {
+      "fr": "Le site est lui-même un projet : les pages sont générées à l'avance et servies par le CDN de Cloudflare, les données viennent d'une API sur un mini-PC à la maison.",
+      "en": "The site is a project in itself: pages are pre-rendered and served from Cloudflare's CDN, while data comes from an API on a mini PC at home.",
+      "zh": "网站本身就是一个项目：页面预先生成，由 Cloudflare 的 CDN 分发；数据来自家里一台迷你主机上的 API。"
+    },
+    "sections": [
+      {
+        "heading": { "fr": "Architecture", "en": "Architecture", "zh": "架构" },
+        "paragraphs": [
+          {
+            "fr": "Front-end Next.js exporté en statique, en français, anglais et chinois. Back-end Spring Boot organisé en modules par fonctionnalité, PostgreSQL, et Prometheus pour les métriques. Le serveur n'ouvre aucun port : tout passe par un tunnel Cloudflare.",
+            "en": "Next.js front end exported as static files, in French, English and Chinese. Spring Boot back end organised in feature modules, PostgreSQL, and Prometheus for metrics. The server opens no port: everything goes through a Cloudflare Tunnel.",
+            "zh": "Next.js 前端静态导出，支持法、英、中三语。后端 Spring Boot 按功能分模块，配 PostgreSQL，用 Prometheus 采集指标。服务器不开放任何端口，全部经 Cloudflare 隧道访问。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "fr": "Tableau de bord",
+          "en": "Ops dashboard",
+          "zh": "运维面板"
+        },
+        "paragraphs": [
+          {
+            "fr": "Un schéma d'architecture vivant : chaque service s'affiche avec son état, mesuré par Prometheus et par des sondes publiques toutes les 15 secondes.",
+            "en": "A living architecture diagram: each service shows its state, measured by Prometheus and by public probes every 15 seconds.",
+            "zh": "一张会动的架构图：每个服务都显示当前状态，数据来自 Prometheus 和每 15 秒一次的公网探测。"
+          }
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "label": { "fr": "Langues", "en": "Languages", "zh": "语言" },
+        "value": { "fr": "3", "en": "3", "zh": "3 种" }
+      },
+      {
+        "label": {
+          "fr": "Ports ouverts sur le serveur",
+          "en": "Open ports on the server",
+          "zh": "服务器开放端口"
+        },
+        "value": { "fr": "0", "en": "0", "zh": "0 个" }
+      }
+    ],
+    "repoUrl": "https://github.com/petitlang/portfolio",
+    "team": [],
+    "confidential": false
+  },
+  {
+    "slug": "campusmart",
+    "sortOrder": 4,
+    "title": {
+      "fr": "CampusMart · boutique vulnérable (CTF)",
+      "en": "CampusMart · vulnerable shop (CTF)",
+      "zh": "CampusMart · 漏洞商城靶场"
+    },
+    "tagline": {
+      "fr": "Une boutique en ligne volontairement vulnérable, pour s'entraîner à trouver et corriger des failles.",
+      "en": "A deliberately vulnerable online shop for practising how to find and fix security flaws.",
+      "zh": "一个故意留有漏洞的网上商城，用来练习找漏洞和修漏洞。"
+    },
+    "period": { "fr": "2026", "en": "2026", "zh": "2026 年" },
+    "categories": ["security", "web"],
+    "tags": ["Node.js", "Express", "SQLite", "Security", "CTF"],
+    "kind": "live-demo",
+    "featured": false,
+    "demoUrl": null,
+    "role": {
+      "fr": "Projet de groupe du cours de sécurité logicielle à l'ISEP.",
+      "en": "Group project for the software security course at ISEP.",
+      "zh": "ISEP 软件安全课程的小组项目。"
+    },
+    "context": {
+      "fr": "Application Node.js / Express / EJS / SQLite contenant des vulnérabilités réalistes, dont une injection de commande et une traversée de répertoires. Elle tourne dans une machine virtuelle isolée.",
+      "en": "A Node.js / Express / EJS / SQLite application with realistic vulnerabilities, including command injection and path traversal. It runs in an isolated virtual machine.",
+      "zh": "用 Node.js / Express / EJS / SQLite 写的应用，包含真实的漏洞，例如命令注入和路径穿越。运行在一台隔离的虚拟机里。"
+    },
+    "sections": [
+      {
+        "heading": { "fr": "Isolation", "en": "Isolation", "zh": "隔离" },
+        "paragraphs": [
+          {
+            "fr": "La boutique tourne dans sa propre machine virtuelle, avec son propre tunnel Cloudflare, séparée des autres services du serveur.",
+            "en": "The shop runs in its own virtual machine, with its own Cloudflare Tunnel, separated from the other services on the server.",
+            "zh": "商城跑在独立的虚拟机里，用自己的 Cloudflare 隧道，和服务器上的其他服务隔开。"
+          }
+        ]
+      }
+    ],
+    "metrics": [],
+    "repoUrl": null,
+    "team": [],
+    "confidential": false
+  },
+  {
+    "slug": "zookeeper-lab",
+    "sortOrder": 5,
+    "title": {
+      "fr": "Système distribué de type ZooKeeper",
+      "en": "ZooKeeper-like distributed system",
+      "zh": "类 ZooKeeper 分布式系统"
+    },
+    "tagline": {
+      "fr": "Leader et followers en Java : les écritures sont validées par une majorité de 3 nœuds sur 5.",
+      "en": "Leader and followers in Java: writes are committed by a majority of 3 out of 5 nodes.",
+      "zh": "Java 实现的 leader 和 follower：写操作经 5 个节点中的 3 个多数确认后提交。"
+    },
+    "period": { "fr": "2026", "en": "2026", "zh": "2026 年" },
+    "categories": ["distributed", "java"],
+    "tags": ["Java 17", "gRPC", "Protobuf", "Distributed systems"],
+    "kind": "case-study",
+    "featured": false,
+    "demoUrl": null,
+    "role": {
+      "fr": "Projet du cours d'architecture distribuée.",
+      "en": "Distributed architecture course project.",
+      "zh": "分布式架构课程项目。"
+    },
+    "context": {
+      "fr": "Cinq nœuds communiquent en gRPC ; un leader ordonne les écritures et les réplique sur les followers.",
+      "en": "Five nodes talk over gRPC; a leader orders writes and replicates them to the followers.",
+      "zh": "5 个节点经 gRPC 通信，由 leader 给写操作排序，再复制到各个 follower。"
+    },
+    "sections": [],
+    "metrics": [],
+    "repoUrl": "https://github.com/petitlang/zooKeeperLab",
+    "team": [],
+    "confidential": false
+  },
+  {
+    "slug": "merkle-audit-log",
+    "sortOrder": 6,
+    "title": {
+      "fr": "Journal d'audit par arbres de Merkle",
+      "en": "Merkle-tree audit log",
+      "zh": "基于 Merkle 树的审计日志"
+    },
+    "tagline": {
+      "fr": "Preuves d'appartenance et de cohérence pour un journal infalsifiable, développé en BDD.",
+      "en": "Membership and consistency proofs for a tamper-evident log, built with BDD.",
+      "zh": "防篡改日志的成员证明和一致性证明，按 BDD 开发。"
+    },
+    "period": { "fr": "2026", "en": "2026", "zh": "2026 年" },
+    "categories": ["security", "java", "testing"],
+    "tags": ["Java", "JUnit", "Cucumber", "BDD"],
+    "kind": "case-study",
+    "featured": false,
+    "demoUrl": null,
+    "role": {
+      "fr": "Projet du cours d'architecture distribuée.",
+      "en": "Distributed architecture course project.",
+      "zh": "分布式架构课程项目。"
+    },
+    "context": {
+      "fr": "Implémentation d'un journal d'audit dont chaque entrée peut être prouvée sans relire tout le journal.",
+      "en": "An audit log where each entry can be proven without re-reading the whole log.",
+      "zh": "实现一个审计日志，每条记录都能在不重读整份日志的情况下被证明。"
+    },
+    "sections": [],
+    "metrics": [],
+    "repoUrl": "https://github.com/petitlang/merkle-trees-distributed-audit-logs",
+    "team": [],
+    "confidential": false
+  },
+  {
+    "slug": "inclusive-mobility",
+    "sortOrder": 7,
+    "title": {
+      "fr": "Pipeline Big Data « Inclusive Mobility »",
+      "en": "“Inclusive Mobility” big data pipeline",
+      "zh": "“Inclusive Mobility” 大数据管道"
+    },
+    "tagline": {
+      "fr": "Orchestration Airflow, traitement Spark, flux Kafka et visualisation Kibana, le tout dans Docker.",
+      "en": "Airflow orchestration, Spark processing, Kafka streams and Kibana dashboards, all in Docker.",
+      "zh": "Airflow 编排、Spark 处理、Kafka 数据流、Kibana 看板，全部跑在 Docker 里。"
+    },
+    "period": { "fr": "2026", "en": "2026", "zh": "2026 年" },
+    "categories": ["data", "distributed"],
+    "tags": ["Airflow", "Spark", "Kafka", "Elasticsearch", "Kibana", "Docker"],
+    "kind": "case-study",
+    "featured": false,
+    "demoUrl": null,
+    "role": {
+      "fr": "Projet du cours de big data.",
+      "en": "Big data course project.",
+      "zh": "大数据课程项目。"
+    },
+    "context": {
+      "fr": "Collecte, nettoyage et analyse de données de mobilité, avec un stockage objet simulé par LocalStack S3.",
+      "en": "Collecting, cleaning and analysing mobility data, with object storage simulated by LocalStack S3.",
+      "zh": "采集、清洗和分析出行数据，对象存储用 LocalStack S3 模拟。"
+    },
+    "sections": [],
+    "metrics": [],
+    "repoUrl": "https://github.com/petitlang/inclusive-mobility-airflow",
+    "team": [],
+    "confidential": false
+  },
+  {
+    "slug": "pixanime",
+    "sortOrder": 8,
+    "title": {
+      "fr": "pixAnime · éditeur d'animations LED",
+      "en": "pixAnime · LED animation editor",
+      "zh": "pixAnime · LED 动画编辑器"
+    },
+    "tagline": {
+      "fr": "Éditeur de bureau pour dessiner des animations sur matrice LED, exportées en JSON pour le firmware.",
+      "en": "A desktop editor for drawing LED matrix animations, exported as JSON for the firmware.",
+      "zh": "在桌面上绘制 LED 点阵动画的编辑器，导出 JSON 给固件读取。"
+    },
+    "period": { "fr": "2026", "en": "2026", "zh": "2026 年" },
+    "categories": ["embedded", "python"],
+    "tags": ["Python", "PySide6", "Embedded tooling"],
+    "kind": "case-study",
+    "featured": false,
+    "demoUrl": null,
+    "role": {
+      "fr": "Projet personnel.",
+      "en": "Personal project.",
+      "zh": "个人项目。"
+    },
+    "context": {
+      "fr": "Outil créé pour produire les animations de la matrice LED de la médaille GOGODGO.",
+      "en": "A tool built to produce the animations for the GOGODGO tag's LED matrix.",
+      "zh": "为 GOGODGO 狗牌的 LED 点阵制作动画而写的工具。"
+    },
+    "sections": [],
+    "metrics": [],
+    "repoUrl": "https://github.com/petitlang/pixAnime",
+    "team": [],
+    "confidential": false
+  },
+  {
+    "slug": "heart-rate-monitor",
+    "sortOrder": 9,
+    "title": {
+      "fr": "Mesure de fréquence cardiaque",
+      "en": "Heart-rate monitor",
+      "zh": "心率监测"
+    },
+    "tagline": {
+      "fr": "Acquisition en temps réel sur TIVA C, filtrage du signal et transmission Bluetooth.",
+      "en": "Real-time acquisition on a TIVA C, signal filtering and Bluetooth transmission.",
+      "zh": "在 TIVA C 上实时采集，滤波后经蓝牙发送。"
+    },
+    "period": {
+      "fr": "2024 – 2025",
+      "en": "2024 – 2025",
+      "zh": "2024 – 2025 年"
+    },
+    "categories": ["embedded"],
+    "tags": ["TIVA C", "Signal processing", "Bluetooth"],
+    "kind": "case-study",
+    "featured": false,
+    "demoUrl": null,
+    "role": {
+      "fr": "Projet d'électronique à l'ISEP.",
+      "en": "Electronics project at ISEP.",
+      "zh": "ISEP 电子课程项目。"
+    },
+    "context": {
+      "fr": "Capteur, filtrage numérique et calcul du rythme cardiaque sur microcontrôleur.",
+      "en": "Sensor, digital filtering and heart-rate computation on a microcontroller.",
+      "zh": "传感器采集、数字滤波，在单片机上计算心率。"
+    },
+    "sections": [],
+    "metrics": [],
+    "repoUrl": null,
+    "team": [],
+    "confidential": false
+  },
+  {
+    "slug": "handwriting-recognition",
+    "sortOrder": 10,
+    "title": {
+      "fr": "Reconnaissance de caractères manuscrits",
+      "en": "Handwritten character recognition",
+      "zh": "手写字符识别"
+    },
+    "tagline": {
+      "fr": "Détection de caractères avec YOLOv5, sur un jeu d'entraînement construit à partir d'EMNIST.",
+      "en": "Character detection with YOLOv5, trained on a dataset built from EMNIST.",
+      "zh": "用 YOLOv5 检测字符，训练集由 EMNIST 构建。"
+    },
+    "period": { "fr": "2023", "en": "2023", "zh": "2023 年" },
+    "categories": ["ai", "python"],
+    "tags": ["Python", "YOLOv5", "Computer vision"],
+    "kind": "case-study",
+    "featured": false,
+    "demoUrl": null,
+    "role": {
+      "fr": "Projet à l'INSA Lyon.",
+      "en": "Project at INSA Lyon.",
+      "zh": "INSA Lyon 期间的项目。"
+    },
+    "context": {
+      "fr": "Une application de dessin qui reconnaît les lettres écrites à la main.",
+      "en": "A drawing app that recognises handwritten letters.",
+      "zh": "一个能识别手写字母的绘图应用。"
+    },
+    "sections": [],
+    "metrics": [],
+    "repoUrl": "https://github.com/petitlang/PaintEmulator",
+    "team": [],
+    "confidential": false
+  }
+]

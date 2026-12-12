@@ -1,0 +1,92 @@
+[
+  {
+    "id": "embedded",
+    "sortOrder": 1,
+    "name": { "fr": "Embarqué", "en": "Embedded", "zh": "嵌入式" },
+    "items": [
+      "C",
+      "Zephyr / nRF Connect SDK",
+      "ESP-IDF",
+      "FreeRTOS",
+      "BLE (GATT, MCUmgr)",
+      "I²C",
+      "SPI",
+      "UART",
+      "SDIO",
+      "MCUboot / OTA",
+      "LVGL"
+    ]
+  },
+  {
+    "id": "electronics",
+    "sortOrder": 2,
+    "name": { "fr": "Électronique", "en": "Electronics", "zh": "电子" },
+    "items": ["KiCad", "LCEDA", "Datasheets", "Oscilloscope", "Soldering"]
+  },
+  {
+    "id": "ai-data",
+    "sortOrder": 3,
+    "name": { "fr": "IA et données", "en": "AI and data", "zh": "AI 与数据" },
+    "items": [
+      "PyTorch",
+      "NumPy",
+      "pandas",
+      "Embedded models in C",
+      "YOLOv5",
+      "Spark",
+      "Airflow",
+      "Kafka"
+    ]
+  },
+  {
+    "id": "ai-agents",
+    "sortOrder": 4,
+    "name": { "fr": "Agents IA", "en": "AI agents", "zh": "AI Agent" },
+    "items": [
+      "Codex",
+      "Claude Code",
+      "AGENTS.md",
+      "Skills & MCP",
+      "Agent code review"
+    ]
+  },
+  {
+    "id": "software",
+    "sortOrder": 5,
+    "name": {
+      "fr": "Logiciel et full-stack",
+      "en": "Software and full-stack",
+      "zh": "软件与全栈"
+    },
+    "items": [
+      "Python",
+      "Java (Spring Boot)",
+      "TypeScript",
+      "Vue 3",
+      "React / Next.js",
+      "PostgreSQL",
+      "Redis",
+      "Docker",
+      "Git",
+      "GitHub Actions"
+    ]
+  },
+  {
+    "id": "testing",
+    "sortOrder": 6,
+    "name": { "fr": "Tests", "en": "Testing", "zh": "测试" },
+    "items": ["JUnit", "Cucumber / BDD", "pytest", "Playwright", "JMeter"]
+  },
+  {
+    "id": "infra",
+    "sortOrder": 7,
+    "name": { "fr": "Infra", "en": "Infrastructure", "zh": "基础设施" },
+    "items": [
+      "Linux",
+      "Cloudflare (Tunnel, Workers, R2)",
+      "Prometheus",
+      "Docker Compose",
+      "LXD"
+    ]
+  }
+]

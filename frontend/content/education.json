@@ -1,0 +1,34 @@
+[
+  {
+    "id": "isep",
+    "school": "ISEP – Institut supérieur d'électronique de Paris",
+    "degree": {
+      "fr": "Diplôme d'ingénieur, génie logiciel",
+      "en": "Master of Engineering, Software Engineering",
+      "zh": "工程师文凭（软件工程方向）"
+    },
+    "detail": {
+      "fr": "Moyenne 15,1/20. Architecture distribuée, compilation, sécurité logicielle, test et automatisation, big data, IA, réseaux.",
+      "en": "Average 15.1/20. Distributed architecture, compilers, software security, testing and automation, big data, AI, networks.",
+      "zh": "平均分 15.1/20。分布式架构、编译原理、软件安全、测试与自动化、大数据、AI、网络。"
+    },
+    "start": "2023",
+    "end": "2027"
+  },
+  {
+    "id": "insa",
+    "school": "INSA Lyon",
+    "degree": {
+      "fr": "Cycle préparatoire FIMI",
+      "en": "Engineering preparatory cycle FIMI",
+      "zh": "工程师预科 FIMI"
+    },
+    "detail": {
+      "fr": "Mathématiques, physique, algorithmique.",
+      "en": "Mathematics, physics, algorithms.",
+      "zh": "数学、物理、算法。"
+    },
+    "start": "2020",
+    "end": "2023"
+  }
+]

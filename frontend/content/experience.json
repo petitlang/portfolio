@@ -1,0 +1,145 @@
+[
+  {
+    "id": "gogodgo",
+    "organization": "GOGODGO",
+    "organizationNote": {
+      "fr": "Start-up, médaille connectée BLE pour chiens",
+      "en": "Start-up, BLE smart tag for dogs",
+      "zh": "创业项目，BLE 智能狗牌"
+    },
+    "role": {
+      "fr": "Responsable technique embarqué (hardware, firmware, IA embarquée)",
+      "en": "Embedded technical lead (hardware, firmware, edge AI)",
+      "zh": "嵌入式技术负责人（硬件、固件、端侧 AI）"
+    },
+    "location": {
+      "fr": "Paris · Shenzhen",
+      "en": "Paris · Shenzhen",
+      "zh": "巴黎 · 深圳"
+    },
+    "start": "2025-11",
+    "end": null,
+    "bullets": [
+      {
+        "fr": "Firmware nRF54L15 sous Zephyr (nRF Connect SDK) : architecture en couches, gestion d'énergie, protocole BLE GATT, MCUboot et OTA par BLE ; tests sur hôte et CI GitHub Actions.",
+        "en": "nRF54L15 firmware on Zephyr (nRF Connect SDK): layered architecture, power management, BLE GATT protocol, MCUboot and BLE OTA updates; host unit tests and GitHub Actions CI.",
+        "zh": "基于 Zephyr（nRF Connect SDK）的 nRF54L15 固件：分层架构、电源管理、BLE GATT 协议、MCUboot 和 BLE OTA 升级；主机单元测试和 GitHub Actions CI。"
+      },
+      {
+        "fr": "IA embarquée : données terrain IMU + GNSS sur 15 chiens ; réseau de 961 paramètres (PyTorch → C, ~5 Ko) ; erreur de distance réduite de 24 % à 9,5 % (validation leave-one-dog-out).",
+        "en": "Edge AI: collected IMU + GNSS field data from 15 dogs; trained a 961-parameter network in PyTorch and ported it to C (~5 KB of flash); cut distance error from 24% to 9.5% (leave-one-dog-out validation).",
+        "zh": "端侧 AI：采集 15 只狗的 IMU + GNSS 实测数据；用 PyTorch 训练 961 个参数的小网络并移植成 C（约 5 KB Flash）；距离误差从 24% 降到 9.5%（留一狗验证）。"
+      },
+      {
+        "fr": "Prototype ESP32-S3 (ESP-IDF, FreeRTOS, LVGL, OTA à double partition), puis migration vers nRF54L15 ; spécification technique en 15 volumes livrée au client.",
+        "en": "ESP32-S3 prototype (ESP-IDF, FreeRTOS, LVGL, dual-partition OTA), then migration to nRF54L15; wrote the 15-volume technical specification delivered to the client.",
+        "zh": "ESP32-S3 原型（ESP-IDF、FreeRTOS、LVGL、双分区 OTA），之后迁移到 nRF54L15；编写并交付客户 15 册技术规格书。"
+      },
+      {
+        "fr": "Industrialisation : PCB (KiCad, LCEDA), firmware et poste de test de production (Python, pytest, behave) ; visites de fournisseurs à Shenzhen (juillet 2026).",
+        "en": "Manufacturing: PCB iterations (KiCad, LCEDA), production test firmware and test station (Python, pytest, behave); supplier visits in Shenzhen (July 2026).",
+        "zh": "量产准备：PCB 多轮迭代（KiCad、LCEDA），产测固件和测试工位（Python、pytest、behave）；2026 年 7 月走访深圳供应商。"
+      }
+    ]
+  },
+  {
+    "id": "agendax",
+    "organization": "AgendaX",
+    "organizationNote": {
+      "fr": "Application de planning et de pointage pour la restauration",
+      "en": "Scheduling and time-tracking app for restaurants",
+      "zh": "餐饮行业的排班与考勤应用"
+    },
+    "role": {
+      "fr": "Développeur full-stack, principal contributeur",
+      "en": "Full-stack developer, lead contributor",
+      "zh": "全栈开发，主要贡献者"
+    },
+    "location": { "fr": "Paris", "en": "Paris", "zh": "巴黎" },
+    "start": "2026-05",
+    "end": null,
+    "bullets": [
+      {
+        "fr": "Application web et mobile en production chez un client multi-établissements : Vue 3, Spring Boot, PostgreSQL, Redis, Docker.",
+        "en": "Web and mobile app in production for a multi-site client: Vue 3, Spring Boot, PostgreSQL, Redis, Docker.",
+        "zh": "Web 和移动端应用，已在一家多门店客户处上线：Vue 3、Spring Boot、PostgreSQL、Redis、Docker。"
+      },
+      {
+        "fr": "Plannings générés sous contraintes (postes, disponibilités, compétences) et règles du droit du travail (forfait, 35 h).",
+        "en": "Constraint-based schedule generation (roles, availability, skills) following French labour rules (forfait, 35-hour week).",
+        "zh": "按岗位、可用时间和技能约束自动生成排班，并遵守法国劳动法规则（forfait、35 小时）。"
+      },
+      {
+        "fr": "CI GitHub Actions : ~1 850 tests front-end et tests d'intégration sur PostgreSQL, Redis et Spring réels ; diffusion iOS via TestFlight.",
+        "en": "GitHub Actions CI: ~1,850 front-end tests plus integration tests on real PostgreSQL, Redis and Spring; iOS builds via TestFlight.",
+        "zh": "GitHub Actions CI：约 1850 个前端测试，以及在真实 PostgreSQL、Redis 和 Spring 上运行的集成测试；iOS 版本经 TestFlight 发布。"
+      },
+      {
+        "fr": "Développement piloté par agents IA : règles AGENTS.md, mémoire projet persistante, une branche par tâche, recette en BDD.",
+        "en": "AI-agent-driven development: AGENTS.md rules, persistent project memory, one branch per task, BDD acceptance tests.",
+        "zh": "由 AI Agent 驱动的开发流程：AGENTS.md 规则、长期项目记忆、每个任务一个分支、BDD 验收。"
+      }
+    ]
+  },
+  {
+    "id": "chengdu-a2",
+    "organization": "Chenghua Rao Ni Juan Si Trading Department",
+    "organizationNote": {
+      "fr": "Électronique et solutions numériques B2B",
+      "en": "B2B electronics and digital solutions",
+      "zh": "B2B 电子与数字化方案"
+    },
+    "role": {
+      "fr": "Stagiaire ingénieur hardware & firmware (stage A2)",
+      "en": "Hardware & firmware engineering intern (2nd-year internship)",
+      "zh": "硬件与固件工程实习生（A2 实习）"
+    },
+    "location": {
+      "fr": "Chengdu, Chine",
+      "en": "Chengdu, China",
+      "zh": "中国成都"
+    },
+    "start": "2025-08",
+    "end": "2026-01",
+    "bullets": [
+      {
+        "fr": "Module d'alimentation ESP32-S3 : schéma, PCB (LCEDA), brasage, mesures à l'oscilloscope ; coupure USB / batterie corrigée (ETA6002), 3,3 V stabilisé (buck-boost RT6150).",
+        "en": "ESP32-S3 power module: schematic, PCB layout (LCEDA), soldering, oscilloscope measurements; fixed a power cut on USB / battery switchover (ETA6002) and stabilised 3.3 V with an RT6150 buck-boost.",
+        "zh": "ESP32-S3 电源模块：原理图、PCB 布局（LCEDA）、焊接、示波器测量；解决 USB 与电池切换时的掉电（改用 ETA6002），用 RT6150 升降压稳住 3.3 V。"
+      },
+      {
+        "fr": "Driver I²C du capteur BMI160 en mode FIFO (100 Hz, lecture toutes les 0,5 s) pour réduire la charge du MCU. Tuteur : « a dépassé toutes les attentes ».",
+        "en": "BMI160 I²C driver in FIFO mode (100 Hz sampling, read every 0.5 s) to reduce MCU load. Supervisor rating: above all expectations.",
+        "zh": "BMI160 的 I²C 驱动改用 FIFO 模式（100 Hz 采样，每 0.5 秒读取一次），降低 MCU 负载。企业评价：超出所有预期。"
+      }
+    ]
+  },
+  {
+    "id": "chengdu-i2",
+    "organization": "Chenghua Rao Ni Juan Si Trading Department",
+    "organizationNote": {
+      "fr": "Électronique et solutions numériques B2B",
+      "en": "B2B electronics and digital solutions",
+      "zh": "B2B 电子与数字化方案"
+    },
+    "role": {
+      "fr": "Technicien support informatique (stage I2)",
+      "en": "IT support technician (internship)",
+      "zh": "IT 技术支持（I2 实习）"
+    },
+    "location": {
+      "fr": "Chengdu, Chine",
+      "en": "Chengdu, China",
+      "zh": "中国成都"
+    },
+    "start": "2024-06",
+    "end": "2024-08",
+    "bullets": [
+      {
+        "fr": "Réseau local, imprimantes et caisses ; diagnostic réseau sous Linux (nmap) ; suivi des commandes automatisé sous Excel.",
+        "en": "Maintained the local network, printers and POS terminals; network diagnosis on Linux (nmap); automated order tracking in Excel.",
+        "zh": "维护局域网、打印机和收银机；在 Linux 下用 nmap 排查网络；用 Excel 自动化订单跟踪。"
+      }
+    ]
+  }
+]

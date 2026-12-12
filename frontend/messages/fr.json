@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "description": "Mouzheng LI, élève-ingénieur à l'ISEP : développement full-stack, systèmes embarqués et IA. Projets, démos en ligne et CV."
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "skipToContent": "Aller au contenu",
+    "home": "Accueil",
+    "projects": "Projets",
+    "ops": "Supervision",
+    "cv": "CV"
+  },
+  "language": {
+    "label": "Langue"
+  },
+  "footer": {
+    "contact": "Contact",
+    "email": "E-mail",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "source": "Code source de ce site",
+    "note": "Site statique, contenu mis à jour à chaque déploiement."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "body": "Cette adresse ne correspond à aucune page du site. Le lien est peut-être ancien ou mal recopié.",
+    "back": "Retour à l'accueil"
+  },
+  "home": {
+    "openToLabel": "Je recherche",
+    "emailMe": "Écrire un e-mail",
+    "viewCv": "Voir le CV",
+    "languages": "Langues",
+    "liveTitle": "En ligne en ce moment",
+    "liveIntro": "Ces projets tournent sur mon serveur maison et vous pouvez les essayer. L'état en direct de chaque service s'affichera ici.",
+    "open": "Ouvrir",
+    "linkSoon": "Lien bientôt disponible",
+    "details": "Détails du projet",
+    "experience": "Expérience",
+    "featured": "Projets à la une",
+    "allProjects": "Tous les projets",
+    "education": "Formation",
+    "skills": "Compétences",
+    "present": "aujourd'hui",
+    "listSeparator": ", "
+  },
+  "status": {
+    "unknown": "État inconnu",
+    "up": "En ligne",
+    "degraded": "Dégradé",
+    "down": "Hors ligne",
+    "not-deployed": "Pas encore déployé"
+  },
+  "projects": {
+    "title": "Projets",
+    "intro": "Systèmes embarqués, applications web et projets d'école. Filtrez par technologie pour aller à l'essentiel.",
+    "filterLabel": "Technologie",
+    "allTechnologies": "Toutes les technologies",
+    "count": "{count, plural, one {# projet} other {# projets}}",
+    "liveDemo": "Démo en ligne",
+    "role": "Mon rôle",
+    "context": "Contexte",
+    "keyFigures": "Chiffres clés",
+    "technologies": "Technologies",
+    "team": "Équipe",
+    "openDemo": "Ouvrir la démo",
+    "sourceCode": "Code source",
+    "confidential": "Projet client : code source et fichiers matériels non publics.",
+    "allProjects": "Tous les projets",
+    "categoriesLabel": "Catégories"
+  },
+  "ops": {
+    "title": "Supervision",
+    "intro": "Comment ce site et mes démos tournent : Cloudflare sert les pages, un tunnel rejoint mon serveur maison et Prometheus surveille les services. L'état en direct s'affichera quand l'API sera en ligne.",
+    "diagramLabel": "Schéma des services",
+    "legendTitle": "Légende",
+    "statusesTitle": "État",
+    "listTitle": "Services",
+    "filterLabel": "Afficher seulement",
+    "filterAll": "Tout",
+    "resetLayout": "Réinitialiser la disposition",
+    "hintMouse": "Cliquez sur un service pour ses détails, faites glisser les services ou le fond, et zoomez avec les boutons.",
+    "hintTouch": "Touchez un service pour voir ses détails.",
+    "keyboard": "Appuyez sur Entrée ou Espace pour afficher les détails du service. Les flèches le déplacent ensuite.",
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière",
+    "fitView": "Afficher tout le schéma",
+    "controls": "Commandes de zoom",
+    "details": {
+      "label": "Détails du service",
+      "empty": "Cliquez sur un service pour voir son rôle et ses connexions.",
+      "connections": "Connexions",
+      "from": "depuis",
+      "to": "vers",
+      "open": "Ouvrir {name}",
+      "close": "Fermer les détails"
+    },
+    "kinds": {
+      "edge": "Réseau et CDN",
+      "backend": "Back-end",
+      "database": "Base de données",
+      "monitoring": "Supervision",
+      "demo": "Démo",
+      "external": "Externe"
+    }
+  },
+  "cv": {
+    "title": "CV",
+    "intro": "Mon CV en français et en anglais, mis à jour en décembre 2026.",
+    "fr": "CV en français (PDF)",
+    "en": "CV en anglais (PDF)",
+    "preview": "Aperçu du CV",
+    "previewFallback": "Votre navigateur n'affiche pas le PDF ici. Utilisez les liens ci-dessus pour l'ouvrir."
+  },
+  "categories": {
+    "web": "Web",
+    "java": "Java",
+    "python": "Python",
+    "ai": "IA",
+    "embedded": "Embarqué",
+    "security": "Cybersécurité",
+    "distributed": "Systèmes distribués",
+    "data": "Data",
+    "devops": "DevOps",
+    "testing": "Tests"
+  }
+}

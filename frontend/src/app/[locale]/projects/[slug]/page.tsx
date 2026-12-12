@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
+import { ProjectDetail } from "@/features/projects/ProjectDetail";
+import { getContentSource } from "@/lib/content";
+import type { Locale } from "@/lib/content/types";
+import { pageMetadata } from "@/lib/seo";
+
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  const slugs = await getContentSource().getProjectSlugs();
+  return slugs.map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/projects/[slug]">): Promise<Metadata> {
+  const { locale, slug } = (await params) as { locale: Locale; slug: string };
+  const project = await getContentSource().getProject(slug, locale);
+  if (!project) return {};
+  return pageMetadata({
+    title: project.title,
+    description: project.tagline,
+    path: `/projects/${slug}/`,
+    locale,
+  });
+}
+
+export default async function ProjectPage({
+  params,
+}: PageProps<"/[locale]/projects/[slug]">) {
+  const { locale, slug } = (await params) as { locale: Locale; slug: string };
+  setRequestLocale(locale);
+  const project = await getContentSource().getProject(slug, locale);
+  if (!project) notFound();
+  return <ProjectDetail project={project} locale={locale} />;
+}
