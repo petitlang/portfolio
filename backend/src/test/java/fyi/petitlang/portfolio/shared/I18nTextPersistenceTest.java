@@ -43,7 +43,7 @@ class I18nTextPersistenceTest {
     @Test
     void translatedTextSurvivesTheDatabase() {
         var row = new SkillGroupRow();
-        row.id = "embedded";
+        row.id = "round-trip";
         row.sortOrder = 1;
         row.name = new I18nText("Embarqué", "Embedded", "嵌入式");
         row.items = List.of("C", "Zephyr / nRF Connect SDK");
@@ -51,7 +51,7 @@ class I18nTextPersistenceTest {
         entityManager.flush();
         entityManager.clear();
 
-        var reloaded = entityManager.find(SkillGroupRow.class, "embedded");
+        var reloaded = entityManager.find(SkillGroupRow.class, "round-trip");
 
         assertThat(reloaded.name).isEqualTo(new I18nText("Embarqué", "Embedded", "嵌入式"));
         assertThat(reloaded.items).containsExactly("C", "Zephyr / nRF Connect SDK");
