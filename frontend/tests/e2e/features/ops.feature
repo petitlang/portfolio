@@ -34,3 +34,7 @@ Feature: The ops panel shows how the services fit together
     When I open "/fr/ops/"
     Then the main heading is "Supervision"
     And every service shows the status "État inconnu"
+
+  Scenario: Chinese service descriptions are not cut off
+    When I open "/zh/ops/"
+    Then no service description is cut off

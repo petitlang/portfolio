@@ -45,3 +45,24 @@ Then("the page says {string}", async ({ page }, text: string) => {
 Then("the server answers {int}", async ({ site }, status: number) => {
   expect(site.lastDownload?.status ?? site.lastResponse?.status()).toBe(status);
 });
+
+Then("the only GitHub links on the page are:", async ({ page }, table) => {
+  const expected = (table.hashes() as { link: string }[])
+    .map((row) => row.link)
+    .sort();
+  const hrefs = await page
+    .locator('a[href*="github.com"]')
+    .evaluateAll((links) =>
+      links.map((link) => link.getAttribute("href") ?? ""),
+    );
+  expect([...new Set(hrefs)].sort()).toEqual(expected);
+});
+
+Then("the site navigation offers {string}", async ({ page }, name: string) => {
+  await expect(
+    page
+      .getByRole("banner")
+      .getByRole("navigation")
+      .getByRole("link", { name, exact: true }),
+  ).toBeVisible();
+});
