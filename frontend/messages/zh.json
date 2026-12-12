@@ -25,5 +25,30 @@
     "title": "找不到这个页面",
     "body": "本站没有这个地址对应的页面，可能是链接过期或抄错了。",
     "back": "回到首页"
+  },
+  "home": {
+    "openToLabel": "求职意向",
+    "emailMe": "发邮件给我",
+    "viewCv": "查看简历",
+    "languages": "语言",
+    "liveTitle": "正在运行",
+    "liveIntro": "这些项目跑在我家里的服务器上，可以直接试用。每个服务的实时状态之后会显示在这里。",
+    "open": "打开",
+    "linkSoon": "链接即将开放",
+    "details": "项目详情",
+    "experience": "经历",
+    "featured": "精选项目",
+    "allProjects": "全部项目",
+    "education": "教育",
+    "skills": "技能",
+    "present": "至今",
+    "listSeparator": "、"
+  },
+  "status": {
+    "unknown": "状态未知",
+    "up": "运行中",
+    "degraded": "部分异常",
+    "down": "已停止",
+    "not-deployed": "尚未部署"
   }
 }
