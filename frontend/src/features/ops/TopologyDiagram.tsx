@@ -33,9 +33,13 @@ export type DiagramLabels = {
 /** Fit padding, shared with "Reset layout" so the view comes back exactly. */
 export const FIT_PADDING = 0.04;
 
-/** Size the static HTML is drawn at, before the browser measures the canvas. */
-export const DIAGRAM_WIDTH = 1100;
-export const DIAGRAM_HEIGHT = 480;
+/**
+ * Size the static HTML is drawn at, before the browser measures the canvas:
+ * a little narrower than the desktop canvas next to the details panel, so
+ * the whole diagram fits there without scripts.
+ */
+export const DIAGRAM_WIDTH = 960;
+export const DIAGRAM_HEIGHT = 448;
 
 function ServiceNode({ data, selected }: NodeProps<DiagramNode>) {
   const color = KIND_COLOR[data.kind];
