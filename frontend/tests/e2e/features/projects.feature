@@ -54,7 +54,9 @@ Feature: Projects show what Mouzheng built and how
     When I open "/fr/projects/does-not-exist/"
     Then the server answers 404
     And the main heading is "Page introuvable"
-    And the "English" link points to "/en/"
+    And the "Retour à l'accueil" link points to "/fr/"
+    When I switch the language to "English"
+    Then I end up on "/en/"
 
   Scenario: A missing page in English answers in English, inside the site layout
     When I open "/en/projects/does-not-exist/"
