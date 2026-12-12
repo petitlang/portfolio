@@ -1,19 +1,12 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { htmlLang, routing } from "@/i18n/routing";
+import { archivo } from "../fonts";
 import "../globals.css";
-
-const archivo = Archivo({
-  subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
-  display: "swap",
-});
 
 export const dynamicParams = false;
 

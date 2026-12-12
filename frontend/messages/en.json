@@ -50,5 +50,22 @@
     "degraded": "Degraded",
     "down": "Down",
     "not-deployed": "Not deployed yet"
+  },
+  "projects": {
+    "title": "Projects",
+    "intro": "Embedded systems, web applications and school projects. Filter by technology to find what matters to you.",
+    "filterLabel": "Technology",
+    "allTechnologies": "All technologies",
+    "count": "{count, plural, one {# project} other {# projects}}",
+    "liveDemo": "Live demo",
+    "role": "My role",
+    "context": "Context",
+    "keyFigures": "Key figures",
+    "technologies": "Technologies",
+    "team": "Team",
+    "openDemo": "Open the demo",
+    "sourceCode": "Source code",
+    "confidential": "Client project: source code and hardware files are not public.",
+    "allProjects": "All projects"
   }
 }

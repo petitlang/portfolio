@@ -50,5 +50,22 @@
     "degraded": "Dégradé",
     "down": "Hors ligne",
     "not-deployed": "Pas encore déployé"
+  },
+  "projects": {
+    "title": "Projets",
+    "intro": "Systèmes embarqués, applications web et projets d'école. Filtrez par technologie pour aller à l'essentiel.",
+    "filterLabel": "Technologie",
+    "allTechnologies": "Toutes les technologies",
+    "count": "{count, plural, one {# projet} other {# projets}}",
+    "liveDemo": "Démo en ligne",
+    "role": "Mon rôle",
+    "context": "Contexte",
+    "keyFigures": "Chiffres clés",
+    "technologies": "Technologies",
+    "team": "Équipe",
+    "openDemo": "Ouvrir la démo",
+    "sourceCode": "Code source",
+    "confidential": "Projet client : code source et fichiers matériels non publics.",
+    "allProjects": "Tous les projets"
   }
 }
