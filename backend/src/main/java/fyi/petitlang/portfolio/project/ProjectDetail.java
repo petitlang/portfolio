@@ -1,0 +1,24 @@
+package fyi.petitlang.portfolio.project;
+
+import java.util.List;
+import org.jspecify.annotations.Nullable;
+
+/** Mirrors {@code ProjectDetail} in frontend/src/lib/content/types.ts: every summary field, then the details. */
+public record ProjectDetail(
+        String slug,
+        String title,
+        String tagline,
+        String period,
+        List<Category> categories,
+        List<String> tags,
+        ProjectKind kind,
+        boolean featured,
+        @Nullable String demoUrl,
+        String role,
+        String context,
+        List<Section> sections,
+        List<ProjectMetric> metrics,
+        @Nullable String repoUrl,
+        List<TeamMember> team,
+        boolean confidential) {
+}
