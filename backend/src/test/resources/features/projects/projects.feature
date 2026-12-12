@@ -1,0 +1,49 @@
+@projects
+Feature: Projects are listed and detailed in the visitor's language
+
+  Scenario: Projects come in their set order
+    When I GET "/api/v1/projects?lang=en"
+    Then the JSON at "$" has 10 items
+    And the JSON at "$[0].slug" is "gogodgo"
+    And the JSON at "$[9].slug" is "handwriting-recognition"
+
+  Scenario Outline: Projects can be filtered by category
+    When I GET "/api/v1/projects?lang=en&category=<category>"
+    Then the JSON at "$[*].slug" lists "<slugs>"
+
+    Examples:
+      | category | slugs                                                   |
+      | security | campusmart, merkle-audit-log                            |
+      | java     | agendax, petitlang-fyi, zookeeper-lab, merkle-audit-log |
+
+  Scenario: A project page carries its details
+    When I GET "/api/v1/projects/agendax?lang=en"
+    Then the JSON at "$.title" is "AgendaX · restaurant scheduling"
+    And the JSON at "$.period" is "May 2026 – present"
+    And the JSON at "$.demoUrl" is "https://agendax-test.petitlang.fyi"
+    And the JSON at "$.metrics" has 2 items
+
+  Scenario: The confidential project links no repository
+    When I GET "/api/v1/projects/gogodgo?lang=fr"
+    Then the JSON at "$.confidential" is "true"
+    And the JSON at "$.repoUrl" is null
+
+  Scenario Outline: An unknown project is a clean 404
+    When I GET "/api/v1/projects/<slug>?lang=en"
+    Then the response is a problem with status 404 and title "Not Found"
+
+    Examples:
+      | slug     |
+      | nope     |
+      | AgendaX  |
+      | agenda_x |
+
+  Scenario Outline: An unknown category is refused clearly
+    When I GET "/api/v1/projects?category=<category>"
+    Then the response is a problem with status 400 and title "Bad Request"
+    And the JSON at "$.detail" is "category must be one of web, java, python, ai, embedded, security, distributed, data, devops, testing"
+
+    Examples:
+      | category |
+      | cooking  |
+      | WEB      |
