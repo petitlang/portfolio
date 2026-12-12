@@ -33,6 +33,10 @@ export type DiagramLabels = {
 /** Fit padding, shared with "Reset layout" so the view comes back exactly. */
 export const FIT_PADDING = 0.04;
 
+/** Size the static HTML is drawn at, before the browser measures the canvas. */
+export const DIAGRAM_WIDTH = 1100;
+export const DIAGRAM_HEIGHT = 480;
+
 function ServiceNode({ data, selected }: NodeProps<DiagramNode>) {
   const color = KIND_COLOR[data.kind];
   return (
@@ -118,8 +122,8 @@ export function TopologyDiagram({
         onNodesChange={onNodesChange}
         onNodeMouseEnter={(_, node) => onHover(node.id)}
         onNodeMouseLeave={() => onHover(null)}
-        width={1100}
-        height={480}
+        width={DIAGRAM_WIDTH}
+        height={DIAGRAM_HEIGHT}
         fitView
         fitViewOptions={{ padding: FIT_PADDING }}
         minZoom={0.1}

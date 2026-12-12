@@ -22,6 +22,8 @@ import { toFlowElements } from "./flow";
 import { KIND_COLOR, KINDS } from "./kinds";
 import { type DetailsLabels, ServiceDetails } from "./ServiceDetails";
 import {
+  DIAGRAM_HEIGHT,
+  DIAGRAM_WIDTH,
   type DiagramLabels,
   type DiagramNode,
   FIT_PADDING,
@@ -52,25 +54,38 @@ function usePrecisePointer() {
   );
 }
 
+type BoardProps = {
+  topology: OpsTopology;
+  labels: BoardLabels;
+  children?: ReactNode;
+};
+
+function diagramElements(topology: OpsTopology, labels: BoardLabels) {
+  const { nodes, edges } = toFlowElements(topology);
+  return {
+    edges,
+    nodes: nodes.map(
+      (node): DiagramNode => ({
+        ...node,
+        data: {
+          ...node.data,
+          statusLabel: labels.status[node.data.status],
+          dimmed: false,
+        },
+      }),
+    ),
+  };
+}
+
 function Board({
   topology,
   labels,
   children,
-}: {
-  topology: OpsTopology;
-  labels: BoardLabels;
-  children?: ReactNode;
-}) {
-  const base = useMemo(() => toFlowElements(topology), [topology]);
+  initial,
+}: BoardProps & { initial: ReturnType<typeof diagramElements> }) {
+  const base = initial;
   const [nodes, setNodes, onNodesChange] = useNodesState<DiagramNode>(
-    base.nodes.map((node) => ({
-      ...node,
-      data: {
-        ...node.data,
-        statusLabel: labels.status[node.data.status],
-        dimmed: false,
-      },
-    })),
+    initial.nodes,
   );
   const [kind, setKind] = useState<NodeKind | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -222,15 +237,27 @@ function Board({
   );
 }
 
-/** The explorable ops board: type filter, diagram, details and legend. */
-export function OpsBoard(props: {
-  topology: OpsTopology;
-  labels: BoardLabels;
-  children?: ReactNode;
-}) {
+/**
+ * The explorable ops board: type filter, diagram, details and legend. The
+ * provider gets the elements and a size up front so the diagram is already
+ * drawn in the static HTML, before any script runs.
+ */
+export function OpsBoard(props: BoardProps) {
+  const initial = useMemo(
+    () => diagramElements(props.topology, props.labels),
+    [props.topology, props.labels],
+  );
   return (
-    <ReactFlowProvider>
-      <Board {...props} />
+    <ReactFlowProvider
+      initialNodes={initial.nodes}
+      initialEdges={initial.edges}
+      initialWidth={DIAGRAM_WIDTH}
+      initialHeight={DIAGRAM_HEIGHT}
+      initialMinZoom={0.1}
+      initialFitViewOptions={{ padding: FIT_PADDING }}
+      fitView
+    >
+      <Board {...props} initial={initial} />
     </ReactFlowProvider>
   );
 }
