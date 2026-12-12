@@ -1,0 +1,42 @@
+{
+  "fullName": "Mouzheng LI",
+  "headline": {
+    "fr": "Élève-ingénieur ISEP · Embarqué, IA embarquée & agents IA",
+    "en": "ISEP engineering student · Embedded systems, edge AI & AI agents",
+    "zh": "ISEP 工程师在读 · 嵌入式、端侧 AI 与 AI Agent"
+  },
+  "about": {
+    "fr": "Je conçois des produits connectés de bout en bout : firmware BLE sous Zephyr, modèle d'IA embarqué, outils de test de production, ainsi qu'une application SaaS en production. Je développe au quotidien avec des agents de code IA (Codex, Claude Code), encadrés par des spécifications, des tests et une CI. Je cherche un stage qui associe systèmes embarqués ou IT et agents IA.",
+    "en": "I build connected products end to end: BLE firmware on Zephyr, an on-device machine learning model, production test tools, and a SaaS application running in production. I work daily with AI coding agents (Codex, Claude Code), kept in check by specifications, tests and CI. I am looking for an internship that combines embedded systems or IT with AI agents.",
+    "zh": "我从头到尾做联网硬件产品：Zephyr 上的 BLE 固件、跑在设备上的机器学习模型、产线测试工具，还有一个已经在生产环境运行的 SaaS 应用。我每天和 AI 编程 Agent（Codex、Claude Code）一起开发，用规格书、测试和 CI 把关。我在找一份把嵌入式或 IT 与 AI Agent 结合起来的实习。"
+  },
+  "location": {
+    "fr": "Vanves (Île-de-France)",
+    "en": "Vanves, Paris area, France",
+    "zh": "法国巴黎大区 Vanves"
+  },
+  "openTo": {
+    "fr": "Stage de fin d'études de 6 mois minimum, début entre février et avril 2027, fin au plus tard fin septembre 2027.",
+    "en": "End-of-studies internship of at least 6 months, starting February to April 2027 and ending by late September 2027.",
+    "zh": "寻找至少 6 个月的毕业实习，2027 年 2 月到 4 月之间开始，最晚 2027 年 9 月底结束。"
+  },
+  "email": "mouzheng.li@petitlang.fyi",
+  "phone": "+33 6 18 78 73 42",
+  "linkedinUrl": "https://www.linkedin.com/in/mouzheng-li",
+  "githubUrl": "https://github.com/petitlang",
+  "photo": null,
+  "languages": [
+    {
+      "name": { "fr": "Chinois", "en": "Chinese", "zh": "中文" },
+      "level": { "fr": "Langue maternelle", "en": "Native", "zh": "母语" }
+    },
+    {
+      "name": { "fr": "Français", "en": "French", "zh": "法语" },
+      "level": { "fr": "DELF B2", "en": "DELF B2", "zh": "DELF B2" }
+    },
+    {
+      "name": { "fr": "Anglais", "en": "English", "zh": "英语" },
+      "level": { "fr": "TOEIC 780", "en": "TOEIC 780", "zh": "TOEIC 780" }
+    }
+  ]
+}
