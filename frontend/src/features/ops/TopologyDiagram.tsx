@@ -2,28 +2,51 @@
 
 import {
   Background,
+  Controls,
+  type Edge,
   Handle,
   type NodeProps,
+  type OnNodesChange,
   Position,
   ReactFlow,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import type { NodeStatus, OpsTopology } from "@/lib/content/types";
-import { type ServiceFlowNode, toFlowElements } from "./flow";
+import type { NodeStatus } from "@/lib/content/types";
+import type { ServiceFlowNode } from "./flow";
 import { KIND_COLOR } from "./kinds";
 import { LED_CLASS } from "./StatusLed";
 
-type Labels = { status: Record<NodeStatus, string>; diagram: string };
+export type DiagramNode = ServiceFlowNode & {
+  data: ServiceFlowNode["data"] & { statusLabel: string; dimmed: boolean };
+};
 
-function ServiceNode({
-  data,
-}: NodeProps<ServiceFlowNode & { data: { statusLabel: string } }>) {
+export type DiagramLabels = {
+  status: Record<NodeStatus, string>;
+  diagram: string;
+  keyboard: string;
+  zoomIn: string;
+  zoomOut: string;
+  fitView: string;
+  controls: string;
+};
+
+/** Fit padding, shared with "Reset layout" so the view comes back exactly. */
+export const FIT_PADDING = 0.04;
+
+function ServiceNode({ data, selected }: NodeProps<DiagramNode>) {
   const color = KIND_COLOR[data.kind];
   return (
     <div
       data-testid="service-node"
-      className="flex h-full w-full flex-col justify-center rounded-lg border-[1.5px] px-3 py-2 font-mono text-silk"
-      style={{ borderColor: color, backgroundColor: `${color}1f` }}
+      data-dimmed={data.dimmed ? "true" : "false"}
+      className={`flex h-full w-full flex-col justify-center rounded-lg border-[1.5px] px-3 py-2 font-mono text-silk transition-[opacity,box-shadow,filter] duration-200 ${
+        data.dimmed ? "opacity-25 saturate-50" : ""
+      } ${selected ? "ring-2 ring-accent ring-offset-2 ring-offset-board" : ""}`}
+      style={{
+        borderColor: color,
+        backgroundColor: `${color}1f`,
+        boxShadow: selected ? `0 0 22px -4px ${color}` : undefined,
+      }}
     >
       <Handle
         type="target"
@@ -63,63 +86,92 @@ function ServiceNode({
 const nodeTypes = { service: ServiceNode };
 
 /**
- * Archify-style service map. Fixed layout (no dragging or zooming) so it reads
- * like a diagram; it scales down to fit narrow screens.
+ * Archify-style service map. Services can be clicked (details), hovered
+ * (their lines light up) and, with a mouse, dragged; the background pans and
+ * the buttons zoom. Page scrolling is never captured, and on touch screens
+ * one finger still scrolls the page.
  */
 export function TopologyDiagram({
-  topology,
+  nodes,
+  edges,
   labels,
+  precisePointer,
+  onNodesChange,
+  onHover,
 }: {
-  topology: OpsTopology;
-  labels: Labels;
+  nodes: DiagramNode[];
+  edges: Edge[];
+  labels: DiagramLabels;
+  precisePointer: boolean;
+  onNodesChange: OnNodesChange<DiagramNode>;
+  onHover: (nodeId: string | null) => void;
 }) {
-  const { nodes, edges } = toFlowElements(topology);
-  const labelled = nodes.map((node) => ({
-    ...node,
-    data: { ...node.data, statusLabel: labels.status[node.data.status] },
-  }));
-
   return (
-    <div
-      className="ops-canvas h-36 w-full sm:h-80 lg:h-[30rem]"
+    <section
+      className="ops-canvas h-36 w-full sm:h-80 lg:h-[28rem]"
       aria-label={labels.diagram}
-      role="img"
     >
-      <ReactFlow
-        nodes={labelled}
+      <ReactFlow<DiagramNode>
+        nodes={nodes}
         edges={edges}
         nodeTypes={nodeTypes}
+        onNodesChange={onNodesChange}
+        onNodeMouseEnter={(_, node) => onHover(node.id)}
+        onNodeMouseLeave={() => onHover(null)}
         width={1100}
         height={480}
         fitView
-        fitViewOptions={{ padding: 0.04 }}
+        fitViewOptions={{ padding: FIT_PADDING }}
         minZoom={0.1}
+        maxZoom={2}
         forceColorMode="dark"
-        nodesDraggable={false}
+        nodesDraggable={precisePointer}
         nodesConnectable={false}
-        nodesFocusable={false}
+        nodesFocusable
         edgesFocusable={false}
-        elementsSelectable={false}
-        panOnDrag={false}
+        elementsSelectable
+        selectNodesOnDrag
+        // Start dragging on press, so a service stays under the pointer
+        // instead of lagging by the distance it took to start the drag.
+        nodeDragThreshold={0}
+        deleteKeyCode={null}
+        selectionKeyCode={null}
+        multiSelectionKeyCode={null}
+        panOnDrag={precisePointer}
         panOnScroll={false}
         zoomOnScroll={false}
-        zoomOnPinch={false}
+        zoomOnPinch={precisePointer}
         zoomOnDoubleClick={false}
         preventScrolling={false}
+        ariaLabelConfig={{
+          "node.a11yDescription.default": labels.keyboard,
+          "node.a11yDescription.keyboardDisabled": labels.keyboard,
+          "controls.ariaLabel": labels.controls,
+          "controls.zoomIn.ariaLabel": labels.zoomIn,
+          "controls.zoomOut.ariaLabel": labels.zoomOut,
+          "controls.fitView.ariaLabel": labels.fitView,
+        }}
         defaultEdgeOptions={{
-          style: { stroke: "#7fa595", strokeWidth: 1.5 },
+          selectable: false,
+          focusable: false,
           labelStyle: {
-            fill: "#e8efe9",
             fontSize: 11,
-            fontFamily: "ui-monospace, monospace",
+            fontFamily: "var(--font-jetbrains), ui-monospace, monospace",
           },
-          labelBgStyle: { fill: "#0f1a17", stroke: "#2c4a40" },
+          labelBgStyle: { stroke: "#1d252f" },
           labelBgPadding: [6, 3],
           labelBgBorderRadius: 8,
         }}
       >
-        <Background color="#2c4a40" gap={18} size={1.2} />
+        <Background color="#1b2632" gap={18} size={1.2} />
+        {precisePointer ? (
+          <Controls
+            showInteractive={false}
+            fitViewOptions={{ padding: FIT_PADDING, duration: 300 }}
+            position="bottom-left"
+          />
+        ) : null}
       </ReactFlow>
-    </div>
+    </section>
   );
 }

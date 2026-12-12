@@ -2,11 +2,12 @@ import { Activity } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { KINDS } from "@/features/ops/kinds";
+import { OpsBoard } from "@/features/ops/OpsBoard";
 import { StatusLed } from "@/features/ops/StatusLed";
 import { StatusLegend } from "@/features/ops/StatusLegend";
-import { TopologyDiagram } from "@/features/ops/TopologyDiagram";
 import { getContentSource } from "@/lib/content";
-import type { Locale, NodeStatus } from "@/lib/content/types";
+import type { Locale, NodeKind, NodeStatus } from "@/lib/content/types";
 import { pageMetadata } from "@/lib/seo";
 
 const STATUSES: NodeStatus[] = [
@@ -39,6 +40,9 @@ export default async function OpsPage({ params }: PageProps<"/[locale]/ops">) {
   const statusLabels = Object.fromEntries(
     STATUSES.map((s) => [s, ts(s)]),
   ) as Record<NodeStatus, string>;
+  const kindLabels = Object.fromEntries(
+    KINDS.map((k) => [k, t(`kinds.${k}`)]),
+  ) as Record<NodeKind, string>;
 
   return (
     <>
@@ -51,11 +55,36 @@ export default async function OpsPage({ params }: PageProps<"/[locale]/ops">) {
       {/* The diagram gets more width than the text column so its labels stay legible. */}
       <div className="mx-auto mt-8 max-w-[88rem] px-3 sm:px-5">
         <div className="rounded-xl border border-rule bg-board p-3 shadow-[0_0_70px_-40px_var(--color-accent)] sm:p-5">
-          <TopologyDiagram
+          <OpsBoard
             topology={topology}
-            labels={{ status: statusLabels, diagram: t("diagramLabel") }}
-          />
-          <StatusLegend locale={locale} />
+            labels={{
+              status: statusLabels,
+              diagram: t("diagramLabel"),
+              keyboard: t("keyboard"),
+              zoomIn: t("zoomIn"),
+              zoomOut: t("zoomOut"),
+              fitView: t("fitView"),
+              controls: t("controls"),
+              filter: t("filterLabel"),
+              all: t("filterAll"),
+              reset: t("resetLayout"),
+              hintMouse: t("hintMouse"),
+              hintTouch: t("hintTouch"),
+              details: {
+                label: t("details.label"),
+                empty: t("details.empty"),
+                connections: t("details.connections"),
+                from: t("details.from"),
+                to: t("details.to"),
+                open: t.raw("details.open") as string,
+                close: t("details.close"),
+                kinds: kindLabels,
+                status: statusLabels,
+              },
+            }}
+          >
+            <StatusLegend locale={locale} />
+          </OpsBoard>
         </div>
       </div>
 

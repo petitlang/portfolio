@@ -100,6 +100,8 @@ export interface ServiceNode {
   id: string;
   label: string;
   sublabel: string;
+  /** One sentence on what the service does. */
+  description: string;
   kind: NodeKind;
   publicUrl: string | null;
   position: { x: number; y: number };
