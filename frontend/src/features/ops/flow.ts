@@ -1,4 +1,4 @@
-import type { Edge, Node } from "@xyflow/react";
+import { type Edge, type Node, Position } from "@xyflow/react";
 import type { NodeKind, NodeStatus, OpsTopology } from "@/lib/content/types";
 
 export const NODE_WIDTH = 164;
@@ -33,6 +33,17 @@ export function toFlowElements(topology: OpsTopology): {
       draggable: false,
       selectable: false,
       connectable: false,
+      // Where lines attach (left in, right out), so edges render before
+      // JavaScript measures the nodes.
+      handles: [
+        { type: "target", position: Position.Left, x: 0, y: NODE_HEIGHT / 2 },
+        {
+          type: "source",
+          position: Position.Right,
+          x: NODE_WIDTH,
+          y: NODE_HEIGHT / 2,
+        },
+      ],
       data: {
         label: node.label,
         sublabel: node.sublabel,
