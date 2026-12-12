@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { StatusLed } from "@/features/ops/StatusLed";
+import { CategoryChips } from "@/features/projects/CategoryChips";
 import { Link } from "@/i18n/navigation";
 import type { Locale, NodeStatus, ProjectSummary } from "@/lib/content/types";
 
@@ -38,9 +39,13 @@ export async function DemoCards({
         {projects.map((project) => (
           <li
             key={project.slug}
+            data-testid="demo-card"
             className="flex flex-col rounded-md border border-trace bg-board/80 p-4"
           >
             <StatusLed status={status} label={ts(status)} />
+            <div className="mt-3">
+              <CategoryChips categories={project.categories} />
+            </div>
             <h3 className="mt-3 font-semibold leading-snug">{project.title}</h3>
             <p className="mt-1 text-sm leading-relaxed text-silk/75">
               {project.tagline}

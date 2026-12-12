@@ -36,6 +36,7 @@ function toSummary(p: ProjectRow, l: Locale): ProjectSummary {
     title: localize(p.title, l),
     tagline: localize(p.tagline, l),
     period: localize(p.period, l),
+    categories: p.categories,
     tags: p.tags,
     kind: p.kind,
     featured: p.featured,

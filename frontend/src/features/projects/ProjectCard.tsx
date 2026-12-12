@@ -1,5 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import type { ProjectSummary } from "@/lib/content/types";
+import { CategoryChips } from "./CategoryChips";
 
 export function ProjectCard({
   project,
@@ -29,6 +30,9 @@ export function ProjectCard({
           {project.title}
         </Link>
       </h2>
+      <div className="mt-3">
+        <CategoryChips categories={project.categories} />
+      </div>
       <p className="mt-2 text-[0.95rem] leading-relaxed">{project.tagline}</p>
       <p className="mt-auto pt-4 text-sm text-muted">
         {project.tags.join(separator)}

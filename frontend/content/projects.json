@@ -17,6 +17,7 @@
       "en": "Nov 2025 – present",
       "zh": "2025 年 11 月至今"
     },
+    "categories": ["embedded", "ai"],
     "tags": [
       "Zephyr",
       "nRF54L15",
@@ -140,6 +141,7 @@
       "en": "May 2026 – present",
       "zh": "2026 年 5 月至今"
     },
+    "categories": ["web", "java", "ai"],
     "tags": [
       "Vue 3",
       "Spring Boot",
@@ -231,6 +233,7 @@
       "en": "Dec 2026 – present",
       "zh": "2026 年 12 月至今"
     },
+    "categories": ["web", "java", "devops"],
     "tags": [
       "Next.js",
       "TypeScript",
@@ -310,6 +313,7 @@
       "zh": "一个故意留有漏洞的网上商城，用来练习找漏洞和修漏洞。"
     },
     "period": { "fr": "2026", "en": "2026", "zh": "2026 年" },
+    "categories": ["security", "web"],
     "tags": ["Node.js", "Express", "SQLite", "Security", "CTF"],
     "kind": "live-demo",
     "featured": false,
@@ -355,6 +359,7 @@
       "zh": "Java 实现的 leader 和 follower：写操作经 5 个节点中的 3 个多数确认后提交。"
     },
     "period": { "fr": "2026", "en": "2026", "zh": "2026 年" },
+    "categories": ["distributed", "java"],
     "tags": ["Java 17", "gRPC", "Protobuf", "Distributed systems"],
     "kind": "case-study",
     "featured": false,
@@ -389,6 +394,7 @@
       "zh": "防篡改日志的成员证明和一致性证明，按 BDD 开发。"
     },
     "period": { "fr": "2026", "en": "2026", "zh": "2026 年" },
+    "categories": ["security", "java", "testing"],
     "tags": ["Java", "JUnit", "Cucumber", "BDD"],
     "kind": "case-study",
     "featured": false,
@@ -423,6 +429,7 @@
       "zh": "Airflow 编排、Spark 处理、Kafka 数据流、Kibana 看板，全部跑在 Docker 里。"
     },
     "period": { "fr": "2026", "en": "2026", "zh": "2026 年" },
+    "categories": ["data", "distributed"],
     "tags": ["Airflow", "Spark", "Kafka", "Elasticsearch", "Kibana", "Docker"],
     "kind": "case-study",
     "featured": false,
@@ -457,6 +464,7 @@
       "zh": "在桌面上绘制 LED 点阵动画的编辑器，导出 JSON 给固件读取。"
     },
     "period": { "fr": "2026", "en": "2026", "zh": "2026 年" },
+    "categories": ["embedded", "python"],
     "tags": ["Python", "PySide6", "Embedded tooling"],
     "kind": "case-study",
     "featured": false,
@@ -495,6 +503,7 @@
       "en": "2024 – 2025",
       "zh": "2024 – 2025 年"
     },
+    "categories": ["embedded"],
     "tags": ["TIVA C", "Signal processing", "Bluetooth"],
     "kind": "case-study",
     "featured": false,
@@ -529,6 +538,7 @@
       "zh": "用 YOLOv5 检测字符，训练集由 EMNIST 构建。"
     },
     "period": { "fr": "2023", "en": "2023", "zh": "2023 年" },
+    "categories": ["ai", "python"],
     "tags": ["Python", "YOLOv5", "Computer vision"],
     "kind": "case-study",
     "featured": false,

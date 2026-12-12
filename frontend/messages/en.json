@@ -66,7 +66,8 @@
     "openDemo": "Open the demo",
     "sourceCode": "Source code",
     "confidential": "Client project: source code and hardware files are not public.",
-    "allProjects": "All projects"
+    "allProjects": "All projects",
+    "categoriesLabel": "Categories"
   },
   "ops": {
     "title": "Ops panel",
@@ -92,5 +93,17 @@
     "en": "CV in English (PDF)",
     "preview": "CV preview",
     "previewFallback": "Your browser cannot show the PDF here. Use the links above to open it."
+  },
+  "categories": {
+    "web": "Web",
+    "java": "Java",
+    "python": "Python",
+    "ai": "AI",
+    "embedded": "Embedded",
+    "security": "Cybersecurity",
+    "distributed": "Distributed systems",
+    "data": "Data",
+    "devops": "DevOps",
+    "testing": "Testing"
   }
 }
