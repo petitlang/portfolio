@@ -17,7 +17,7 @@ export class ProjectsPage {
   }
 
   async filterBy(technology: string) {
-    await this.filter.selectOption({ label: technology });
+    await this.filter.selectOption(technology);
     return this;
   }
 }

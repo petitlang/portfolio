@@ -50,5 +50,22 @@
     "degraded": "部分异常",
     "down": "已停止",
     "not-deployed": "尚未部署"
+  },
+  "projects": {
+    "title": "项目",
+    "intro": "嵌入式系统、Web 应用和课程项目。可以按技术筛选，直接看你关心的部分。",
+    "filterLabel": "技术",
+    "allTechnologies": "全部技术",
+    "count": "{count} 个项目",
+    "liveDemo": "在线演示",
+    "role": "我的角色",
+    "context": "背景",
+    "keyFigures": "关键数字",
+    "technologies": "技术",
+    "team": "团队",
+    "openDemo": "打开演示",
+    "sourceCode": "源代码",
+    "confidential": "客户项目：源代码和硬件文件不公开。",
+    "allProjects": "全部项目"
   }
 }
