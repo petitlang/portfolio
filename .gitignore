@@ -1,0 +1,4 @@
+# plan workspaces (executor scratch)
+.superpowers/
+.env*
+!.env.example
