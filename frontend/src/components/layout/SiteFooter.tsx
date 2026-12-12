@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { getContentSource } from "@/lib/content";
 import type { Locale } from "@/lib/content/types";
+import { urlHandle } from "@/lib/links";
 
 export async function SiteFooter({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "footer" });
@@ -10,8 +11,16 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
 
   const links = [
     { label: t("email"), href: `mailto:${profile.email}`, text: profile.email },
-    { label: t("linkedin"), href: profile.linkedinUrl, text: "mouzheng-li" },
-    { label: t("github"), href: profile.githubUrl, text: "petitlang" },
+    {
+      label: t("linkedin"),
+      href: profile.linkedinUrl,
+      text: urlHandle(profile.linkedinUrl),
+    },
+    {
+      label: t("github"),
+      href: profile.githubUrl,
+      text: urlHandle(profile.githubUrl),
+    },
   ];
 
   return (

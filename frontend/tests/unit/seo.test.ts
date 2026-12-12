@@ -58,8 +58,8 @@ describe("sitemapEntries", () => {
 });
 
 describe("pageMetadata", () => {
-  test("gives a page its title, description, language links and link preview", () => {
-    const meta = pageMetadata({
+  test("gives a page its title, description, language links and link preview", async () => {
+    const meta = await pageMetadata({
       title: "Projets",
       description: "Systèmes embarqués et applications web.",
       path: "/projects/",
@@ -79,8 +79,8 @@ describe("pageMetadata", () => {
     });
   });
 
-  test("an absolute title is used as is", () => {
-    const meta = pageMetadata({
+  test("an absolute title is used as is", async () => {
+    const meta = await pageMetadata({
       title: "Mouzheng LI",
       absoluteTitle: true,
       description: "x",

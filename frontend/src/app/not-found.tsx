@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { htmlLang, LOCALE_NAMES, routing } from "@/i18n/routing";
+import { siteName } from "@/lib/seo";
 import en from "../../messages/en.json";
 import fr from "../../messages/fr.json";
 import zh from "../../messages/zh.json";
@@ -8,16 +9,20 @@ import "./globals.css";
 
 const MESSAGES = { fr, en, zh } as const;
 
-export const metadata: Metadata = {
-  title: `${fr.notFound.title} · Mouzheng LI`,
-  robots: { index: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: `${fr.notFound.title} · ${await siteName()}`,
+    robots: { index: false },
+  };
+}
 
 /**
- * One static 404 page for every language (Cloudflare serves out/404.html), so
- * it says the same thing in French, English and Chinese.
+ * The fallback 404 (out/404.html) for addresses outside any language folder,
+ * so it says the same thing in French, English and Chinese. Addresses under
+ * /fr/, /en/ or /zh/ get their own language's page: see [locale]/404.
  */
-export default function NotFound() {
+export default async function NotFound() {
+  const name = await siteName();
   const [first, ...others] = routing.locales;
   return (
     <html lang={htmlLang(first)} className={archivo.variable}>
@@ -28,7 +33,7 @@ export default function NotFound() {
               href="/fr/"
               className="font-semibold tracking-tight no-underline [font-stretch:112%]"
             >
-              Mouzheng LI
+              {name}
             </a>
           </div>
         </header>

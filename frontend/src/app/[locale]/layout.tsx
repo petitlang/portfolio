@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { htmlLang, routing } from "@/i18n/routing";
+import { SITE_URL, siteName } from "@/lib/seo";
 import { archivo } from "../fonts";
 import "../globals.css";
 
@@ -20,9 +21,10 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "meta" });
+  const name = await siteName();
   return {
-    metadataBase: new URL("https://petitlang.fyi"),
-    title: { default: "Mouzheng LI", template: "%s · Mouzheng LI" },
+    metadataBase: new URL(SITE_URL),
+    title: { default: name, template: `%s · ${name}` },
     description: t("description"),
   };
 }

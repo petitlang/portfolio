@@ -1,18 +1,18 @@
 import { LOCALE_NAMES, routing } from "@/i18n/routing";
-
-const SITE = "https://petitlang.fyi";
+import { SITE_URL, siteName } from "@/lib/seo";
 
 /**
  * `/` has no language. Cloudflare redirects it to `/fr/`; this page is the
  * fallback when that rule is missing: an instant refresh plus plain links.
  */
-export default function RootPage() {
+export default async function RootPage() {
+  const name = await siteName();
   return (
     <html lang="fr">
       <head>
         <meta httpEquiv="refresh" content="0; url=/fr/" />
-        <title>Mouzheng LI</title>
-        <link rel="canonical" href={`${SITE}/fr/`} />
+        <title>{name}</title>
+        <link rel="canonical" href={`${SITE_URL}/fr/`} />
         <meta name="robots" content="noindex" />
       </head>
       <body>

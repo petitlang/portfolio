@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { getContentSource } from "@/lib/content";
 import type { Locale } from "@/lib/content/types";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { NavLink } from "./NavLink";
@@ -14,6 +15,7 @@ const SECTIONS = [
 export async function SiteHeader({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "nav" });
   const tl = await getTranslations({ locale, namespace: "language" });
+  const profile = await getContentSource().getProfile(locale);
 
   return (
     <header className="border-b border-rule">
@@ -22,7 +24,7 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
           href="/"
           className="mr-auto font-semibold tracking-tight [font-stretch:112%] no-underline"
         >
-          Mouzheng LI
+          {profile.fullName}
         </Link>
         <nav
           aria-label={t("label")}
