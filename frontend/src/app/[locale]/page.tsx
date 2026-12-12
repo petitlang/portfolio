@@ -44,16 +44,16 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   );
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-14 px-5 pt-10 pb-6 sm:px-8 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-16 lg:pt-14">
+    <>
       <script
         type="application/ld+json"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD built from our own content, "<" escaped
         dangerouslySetInnerHTML={{ __html: jsonLd }}
       />
-      <div>
+      <div className="mx-auto max-w-6xl px-5 pt-10 sm:px-8 lg:pt-16">
         <Hero profile={profile} locale={locale} />
       </div>
-      <div className="min-w-0 space-y-16">
+      <div className="mx-auto mt-16 max-w-6xl space-y-20 px-5 pb-6 sm:px-8 lg:mt-20">
         <DemoCards
           projects={projects.filter((p) => p.kind === "live-demo")}
           locale={locale}
@@ -66,6 +66,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <EducationList education={education} locale={locale} />
         <SkillsGrid groups={skills} locale={locale} />
       </div>
-    </div>
+    </>
   );
 }

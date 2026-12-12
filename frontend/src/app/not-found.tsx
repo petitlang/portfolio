@@ -4,7 +4,7 @@ import { siteName } from "@/lib/seo";
 import en from "../../messages/en.json";
 import fr from "../../messages/fr.json";
 import zh from "../../messages/zh.json";
-import { archivo } from "./fonts";
+import { archivo, jetbrainsMono } from "./fonts";
 import "./globals.css";
 
 const MESSAGES = { fr, en, zh } as const;
@@ -25,7 +25,10 @@ export default async function NotFound() {
   const name = await siteName();
   const [first, ...others] = routing.locales;
   return (
-    <html lang={htmlLang(first)} className={archivo.variable}>
+    <html
+      lang={htmlLang(first)}
+      className={`${archivo.variable} ${jetbrainsMono.variable}`}
+    >
       <body className="flex min-h-dvh flex-col antialiased">
         <header className="border-b border-rule">
           <div className="mx-auto max-w-6xl px-5 py-4 sm:px-8">

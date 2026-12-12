@@ -1,5 +1,7 @@
+import { FileDown, FileText } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { PageHeader } from "@/components/layout/PageHeader";
 import type { Locale } from "@/lib/content/types";
 import { pageMetadata } from "@/lib/seo";
 
@@ -32,12 +34,9 @@ export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {
 
   return (
     <div className="mx-auto max-w-6xl px-5 pt-10 sm:px-8 lg:pt-14">
-      <h1 className="text-[2.6rem] leading-[1.05] font-bold tracking-tight [font-stretch:118%]">
-        {t("title")}
-      </h1>
-      <p className="mt-3 max-w-prose text-lg leading-relaxed text-muted">
+      <PageHeader icon={FileText} title={t("title")}>
         {t("intro")}
-      </p>
+      </PageHeader>
 
       <ul className="mt-6 flex flex-wrap gap-3">
         {order.map((language, index) => (
@@ -47,21 +46,25 @@ export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {
               hrefLang={language}
               className={
                 index === 0
-                  ? "inline-block rounded-md bg-accent px-4 py-2.5 font-medium text-paper no-underline hover:bg-accent-ink"
-                  : "inline-block rounded-md border border-ink/25 px-4 py-2.5 font-medium no-underline hover:border-ink"
+                  ? "inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 font-semibold text-paper no-underline transition-colors hover:bg-accent-ink"
+                  : "inline-flex items-center gap-2 rounded-md border border-rule px-4 py-2.5 font-medium no-underline transition-colors hover:border-accent hover:text-accent-ink"
               }
             >
+              <FileDown aria-hidden className="size-4" />
               {t(language)}
             </a>
           </li>
         ))}
       </ul>
 
-      <section aria-label={t("preview")} className="mt-10 hidden md:block">
+      <section
+        aria-label={t("preview")}
+        className="module mt-10 hidden p-2 md:block"
+      >
         <object
           data={preview}
           type="application/pdf"
-          className="h-[80vh] w-full rounded-md border border-rule bg-white"
+          className="h-[80vh] w-full rounded-lg border border-rule bg-white"
         >
           <p className="p-6">{t("previewFallback")}</p>
         </object>
