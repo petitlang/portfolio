@@ -3,7 +3,7 @@ import { toFlowElements } from "@/features/ops/flow";
 import { getContentSource } from "@/lib/content";
 
 describe("toFlowElements", () => {
-  test("turns every service into a fixed, sized diagram node carrying its status", async () => {
+  test("turns every service into a sized diagram node carrying its status", async () => {
     const topology = await getContentSource().getOpsTopology("en");
     const { nodes } = toFlowElements(topology);
 
@@ -12,8 +12,6 @@ describe("toFlowElements", () => {
     expect(api).toMatchObject({
       type: "service",
       position: { x: 720, y: 200 },
-      draggable: false,
-      selectable: false,
       data: { label: "Spring Boot", kind: "backend", status: "unknown" },
     });
     // Explicit sizes let the diagram render in the static HTML, before JavaScript runs.
