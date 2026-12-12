@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { htmlLang } from "@/i18n/routing";
+import { CATEGORIES } from "@/lib/content/types";
 import en from "../../messages/en.json";
 import fr from "../../messages/fr.json";
 import zh from "../../messages/zh.json";
@@ -29,6 +30,16 @@ describe("messages", () => {
           );
         expect(String(value).length, `${name}:${k}`).toBeGreaterThan(0);
       }
+    }
+  });
+});
+
+describe("category labels", () => {
+  test("every category has a label in every language", () => {
+    for (const messages of [fr, en, zh]) {
+      expect(Object.keys(messages.categories).sort()).toEqual(
+        [...CATEGORIES].sort(),
+      );
     }
   });
 });
