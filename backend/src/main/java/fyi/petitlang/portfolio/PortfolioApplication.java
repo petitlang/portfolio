@@ -11,7 +11,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
  * module; {@code shared} is the small kernel every module may use.
  */
 @SpringBootApplication
-@Modulithic
+@Modulithic(sharedModules = "shared")
 @EnableScheduling
 public class PortfolioApplication {
 
