@@ -21,6 +21,23 @@ describe("toFlowElements", () => {
     expect(api?.height).toBeGreaterThan(0);
   });
 
+  test("gives every node its connection points so lines render in the static HTML", async () => {
+    const topology = await getContentSource().getOpsTopology("en");
+    const { nodes } = toFlowElements(topology);
+
+    for (const node of nodes) {
+      expect(node.handles).toEqual([
+        { type: "target", position: "left", x: 0, y: (node.height ?? 0) / 2 },
+        {
+          type: "source",
+          position: "right",
+          x: node.width,
+          y: (node.height ?? 0) / 2,
+        },
+      ]);
+    }
+  });
+
   test("animates every connection and keeps its label", async () => {
     const topology = await getContentSource().getOpsTopology("fr");
     const { edges } = toFlowElements(topology);
