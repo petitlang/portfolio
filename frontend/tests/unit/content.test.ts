@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, test } from "vitest";
 import { getContentSource, localize } from "@/lib/content";
 import { fixtureFiles } from "@/lib/content/schema";
+import { CATEGORIES } from "@/lib/content/types";
 
 const src = () => getContentSource();
 
@@ -64,6 +65,22 @@ describe("fixture ContentSource", () => {
     const zh = await src().getProject("gogodgo", "zh");
     const raw = fixtureFiles.projects.data.find((p) => p.slug === "gogodgo");
     expect(zh?.tagline).toBe(raw?.tagline.zh);
+  });
+
+  test("every project names one to three categories from the shared list", async () => {
+    for (const project of await src().getProjects("en")) {
+      expect(project.categories.length, project.slug).toBeGreaterThan(0);
+      expect(project.categories.length, project.slug).toBeLessThanOrEqual(3);
+      for (const category of project.categories) {
+        expect(CATEGORIES, project.slug).toContain(category);
+      }
+    }
+  });
+
+  test("a category outside the shared list is rejected", () => {
+    const [first] = fixtureFiles.projects.data as Record<string, unknown>[];
+    const bad = [{ ...first, categories: ["blockchain"] }];
+    expect(fixtureFiles.projects.schema.safeParse(bad).success).toBe(false);
   });
 
   test("confidential projects have no repo link", async () => {
