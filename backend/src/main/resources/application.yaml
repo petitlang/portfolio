@@ -16,3 +16,22 @@ spring:
 
 server:
   port: 8080
+
+# Actuator lives on its own port, which is never published; only the
+# liveness and readiness checks are also answered on the public port.
+management:
+  server:
+    port: 8081
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        liveness:
+          additional-path: "server:/livez"
+        readiness:
+          additional-path: "server:/readyz"
