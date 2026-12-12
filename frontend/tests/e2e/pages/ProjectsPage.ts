@@ -12,6 +12,21 @@ export class ProjectsPage {
     return this.cards.getByRole("heading", { level: 2 });
   }
 
+  card(title: string): Locator {
+    return this.cards.filter({
+      has: this.page.getByRole("heading", {
+        level: 2,
+        name: title,
+        exact: true,
+      }),
+    });
+  }
+
+  /** The category chips of a project card, in order. */
+  categories(title: string): Locator {
+    return this.card(title).getByTestId("categories").getByRole("listitem");
+  }
+
   get filter(): Locator {
     return this.page.getByRole("combobox");
   }

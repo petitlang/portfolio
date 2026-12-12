@@ -34,3 +34,12 @@ Then("these demos show:", async ({ home }, table) => {
     }
   }
 });
+
+const list = (text: string) => text.split(",").map((item) => item.trim());
+
+Then("the live demos carry these categories:", async ({ home }, table) => {
+  for (const row of table.hashes() as { demo: string; categories: string }[]) {
+    const card = home.demoCard(BOARD, row.demo);
+    await expect(home.categories(card)).toHaveText(list(row.categories));
+  }
+});

@@ -13,7 +13,12 @@ export class HomePage {
   }
 
   demoCards(boardTitle: string): Locator {
-    return this.board(boardTitle).getByRole("listitem");
+    return this.board(boardTitle).getByTestId("demo-card");
+  }
+
+  /** The category chips of a card, in order. */
+  categories(card: Locator): Locator {
+    return card.getByTestId("categories").getByRole("listitem");
   }
 
   demoCard(boardTitle: string, demoTitle: string): Locator {

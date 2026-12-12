@@ -18,3 +18,11 @@ Feature: The home page presents Mouzheng like a professional profile
       | AgendaX · restaurant scheduling    | Status unknown | https://agendax-test.petitlang.fyi |
       | petitlang.fyi · this website       | Status unknown | /en/ops/                           |
       | CampusMart · vulnerable shop (CTF) | Status unknown | none                               |
+
+  Scenario: Each live demo says at a glance what kind of project it is
+    When I open "/en/"
+    Then the live demos carry these categories:
+      | demo                               | categories         |
+      | AgendaX · restaurant scheduling    | Web, Java, AI      |
+      | petitlang.fyi · this website       | Web, Java, DevOps  |
+      | CampusMart · vulnerable shop (CTF) | Cybersecurity, Web |
