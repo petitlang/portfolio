@@ -53,7 +53,11 @@
   {
     "id": "software",
     "sortOrder": 5,
-    "name": { "fr": "Logiciel", "en": "Software", "zh": "软件" },
+    "name": {
+      "fr": "Logiciel et full-stack",
+      "en": "Software and full-stack",
+      "zh": "软件与全栈"
+    },
     "items": [
       "Python",
       "Java (Spring Boot)",
