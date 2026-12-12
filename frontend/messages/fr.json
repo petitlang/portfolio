@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "description": "Mouzheng LI, élève-ingénieur à l'ISEP : systèmes embarqués, IA embarquée et agents IA. Projets, démos en ligne et CV."
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "skipToContent": "Aller au contenu",
+    "home": "Accueil",
+    "projects": "Projets",
+    "ops": "Supervision",
+    "cv": "CV"
+  },
+  "language": {
+    "label": "Langue"
+  },
+  "footer": {
+    "contact": "Contact",
+    "email": "E-mail",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "source": "Code source de ce site",
+    "note": "Site statique, contenu mis à jour à chaque déploiement."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "body": "Cette adresse ne correspond à aucune page du site. Le lien est peut-être ancien ou mal recopié.",
+    "back": "Retour à l'accueil"
+  }
+}
