@@ -25,5 +25,30 @@
     "title": "Page not found",
     "body": "No page on this site lives at this address. The link may be old or mistyped.",
     "back": "Back to the home page"
+  },
+  "home": {
+    "openToLabel": "Looking for",
+    "emailMe": "Email me",
+    "viewCv": "View CV",
+    "languages": "Languages",
+    "liveTitle": "Running right now",
+    "liveIntro": "These projects run on my home server and you can try them. Each service's live status will show here.",
+    "open": "Open",
+    "linkSoon": "Link coming soon",
+    "details": "Project details",
+    "experience": "Experience",
+    "featured": "Featured projects",
+    "allProjects": "All projects",
+    "education": "Education",
+    "skills": "Skills",
+    "present": "present",
+    "listSeparator": ", "
+  },
+  "status": {
+    "unknown": "Status unknown",
+    "up": "Up",
+    "degraded": "Degraded",
+    "down": "Down",
+    "not-deployed": "Not deployed yet"
   }
 }
