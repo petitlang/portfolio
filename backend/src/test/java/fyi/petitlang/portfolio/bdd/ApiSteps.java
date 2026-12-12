@@ -81,6 +81,13 @@ public class ApiSteps {
         assertThat(items.stream().map(String::valueOf).toList()).as(path).isEqualTo(expected);
     }
 
+    @Then("every JSON value at {string} is {string}")
+    public void everyJsonValueAtIs(String path, String expected) {
+        List<?> items = JsonPath.read(last.body(), path);
+        assertThat(items).as(path).isNotEmpty();
+        assertThat(items.stream().map(String::valueOf).toList()).as(path).allMatch(expected::equals);
+    }
+
     @Then("the response is a problem with status {int} and title {string}")
     public void theResponseIsAProblem(int status, String title) {
         assertThat(last.status()).as("status of %s", last.body()).isEqualTo(status);
