@@ -116,6 +116,7 @@ export function TopologyDiagram({
 }) {
   return (
     <section
+      data-testid="ops-diagram"
       className="ops-canvas h-36 w-full sm:h-80 lg:h-[28rem]"
       aria-label={labels.diagram}
     >
