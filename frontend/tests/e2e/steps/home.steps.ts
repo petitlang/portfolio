@@ -3,6 +3,17 @@ import { Then } from "../fixtures";
 
 const BOARD = "Running right now";
 
+Then("the headline reads {string}", async ({ home }, headline: string) => {
+  await expect(home.headline).toHaveText(headline);
+});
+
+Then(
+  "the internship wanted mentions {string}",
+  async ({ home }, field: string) => {
+    await expect(home.openTo).toContainText(field);
+  },
+);
+
 Then(
   "the {string} link points to {string}",
   async ({ home }, name: string, href: string) => {

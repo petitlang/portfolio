@@ -23,6 +23,6 @@ Feature: Search engines and link previews understand the site
 
     Examples:
       | path                  | title                                                                   |
-      | /fr/                  | Mouzheng LI · Élève-ingénieur ISEP · Embarqué, IA embarquée & agents IA |
+      | /fr/                  | Mouzheng LI · Élève-ingénieur ISEP · Full-stack, embarqué & IA          |
       | /en/projects/agendax/ | AgendaX · restaurant scheduling · Mouzheng LI                           |
       | /zh/ops/              | 运维面板 · Mouzheng LI                                                  |
