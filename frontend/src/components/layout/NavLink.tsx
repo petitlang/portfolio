@@ -21,7 +21,7 @@ export function NavLink({
     <Link
       href={href}
       aria-current={current ? "page" : undefined}
-      className="text-muted no-underline hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-[0.4em]"
+      className="relative inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 sm:px-2.5 text-muted no-underline transition-colors hover:bg-raised hover:text-ink aria-[current=page]:text-ink after:absolute after:inset-x-2.5 after:-bottom-[0.95rem] after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none"
     >
       {children}
     </Link>

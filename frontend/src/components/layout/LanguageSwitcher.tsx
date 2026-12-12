@@ -19,7 +19,7 @@ export function LanguageSwitcher({ label }: { label: string }) {
 
   return (
     <nav aria-label={label}>
-      <ul className="flex gap-3 text-sm">
+      <ul className="flex rounded-md border border-rule p-0.5 text-sm">
         {routing.locales.map((locale) => (
           <li key={locale}>
             <Link
@@ -28,7 +28,7 @@ export function LanguageSwitcher({ label }: { label: string }) {
               hrefLang={locale}
               lang={locale === "zh" ? "zh-Hans" : locale}
               aria-current={locale === current ? "true" : undefined}
-              className="text-muted no-underline hover:text-ink aria-[current=true]:font-semibold aria-[current=true]:text-ink"
+              className="block rounded px-2 py-0.5 text-muted no-underline transition-colors hover:text-ink aria-[current=true]:bg-raised aria-[current=true]:font-semibold aria-[current=true]:text-accent-ink"
             >
               {LOCALE_NAMES[locale]}
             </Link>

@@ -1,42 +1,61 @@
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { ProjectSummary } from "@/lib/content/types";
 import { CategoryChips } from "./CategoryChips";
 
+/** A project as a module on the board; the whole card opens the project. */
 export function ProjectCard({
   project,
   liveDemoLabel,
-  separator,
+  headingLevel = 2,
 }: {
   project: ProjectSummary;
   liveDemoLabel: string;
-  separator: string;
+  headingLevel?: 2 | 3;
 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
-    <article className="flex h-full flex-col border-t-2 border-ink pt-4">
-      <p className="flex flex-wrap items-center gap-x-3 text-sm text-muted">
-        <span>{project.period}</span>
+    <article className="module group flex h-full flex-col p-5 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0">
+      <ArrowUpRight
+        aria-hidden
+        className="absolute top-5 right-5 size-5 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent motion-reduce:transition-none"
+      />
+      <p className="flex flex-wrap items-center gap-x-3 gap-y-1 pr-7 text-xs text-muted">
+        <span className="font-mono">{project.period}</span>
         {project.kind === "live-demo" ? (
-          <span className="inline-flex items-center gap-1.5 text-accent-ink">
-            <span aria-hidden className="size-2 rounded-full bg-accent" />
+          <span className="inline-flex items-center gap-1.5 font-medium text-led-up">
+            <span
+              aria-hidden
+              className="size-1.5 rounded-full bg-led-up shadow-[0_0_6px_var(--color-led-up)] motion-safe:animate-led"
+            />
             {liveDemoLabel}
           </span>
         ) : null}
       </p>
-      <h2 className="mt-2 text-lg leading-snug font-semibold">
+      <Heading className="mt-3 text-lg leading-snug font-semibold [font-stretch:108%]">
         <Link
           href={`/projects/${project.slug}`}
-          className="no-underline hover:text-accent-ink hover:underline"
+          className="no-underline after:absolute after:inset-0 after:rounded-lg after:content-[''] group-hover:text-accent-ink"
         >
           {project.title}
         </Link>
-      </h2>
+      </Heading>
       <div className="mt-3">
         <CategoryChips categories={project.categories} />
       </div>
-      <p className="mt-2 text-[0.95rem] leading-relaxed">{project.tagline}</p>
-      <p className="mt-auto pt-4 text-sm text-muted">
-        {project.tags.join(separator)}
+      <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">
+        {project.tagline}
       </p>
+      <ul className="mt-auto flex flex-wrap gap-1.5 pt-5">
+        {project.tags.map((tag) => (
+          <li
+            key={tag}
+            className="rounded border border-rule/70 bg-paper/50 px-1.5 py-0.5 font-mono text-[0.7rem] text-muted"
+          >
+            {tag}
+          </li>
+        ))}
+      </ul>
     </article>
   );
 }

@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { htmlLang, routing } from "@/i18n/routing";
 import { SITE_URL, siteName } from "@/lib/seo";
-import { archivo } from "../fonts";
+import { archivo, jetbrainsMono } from "../fonts";
 import "../globals.css";
 
 export const dynamicParams = false;
@@ -39,7 +39,10 @@ export default async function LocaleLayout({
   const t = await getTranslations({ locale, namespace: "nav" });
 
   return (
-    <html lang={htmlLang(locale)} className={archivo.variable}>
+    <html
+      lang={htmlLang(locale)}
+      className={`${archivo.variable} ${jetbrainsMono.variable}`}
+    >
       <body className="min-h-dvh flex flex-col antialiased">
         <a
           href="#main"

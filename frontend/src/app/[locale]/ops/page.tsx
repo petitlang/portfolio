@@ -1,5 +1,7 @@
+import { Activity } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { StatusLed } from "@/features/ops/StatusLed";
 import { StatusLegend } from "@/features/ops/StatusLegend";
 import { TopologyDiagram } from "@/features/ops/TopologyDiagram";
@@ -41,17 +43,14 @@ export default async function OpsPage({ params }: PageProps<"/[locale]/ops">) {
   return (
     <>
       <div className="mx-auto max-w-6xl px-5 pt-10 sm:px-8 lg:pt-14">
-        <h1 className="text-[2.6rem] leading-[1.05] font-bold tracking-tight [font-stretch:118%]">
-          {t("title")}
-        </h1>
-        <p className="mt-3 max-w-prose text-lg leading-relaxed text-muted">
+        <PageHeader icon={Activity} title={t("title")}>
           {t("intro")}
-        </p>
+        </PageHeader>
       </div>
 
       {/* The diagram gets more width than the text column so its labels stay legible. */}
       <div className="mx-auto mt-8 max-w-[88rem] px-3 sm:px-5">
-        <div className="rounded-lg bg-board p-3 sm:p-5">
+        <div className="rounded-xl border border-rule bg-board p-3 shadow-[0_0_70px_-40px_var(--color-accent)] sm:p-5">
           <TopologyDiagram
             topology={topology}
             labels={{ status: statusLabels, diagram: t("diagramLabel") }}

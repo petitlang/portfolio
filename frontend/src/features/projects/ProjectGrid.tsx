@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDown, SlidersHorizontal } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import type { ProjectSummary } from "@/lib/content/types";
@@ -9,7 +10,6 @@ import { ProjectCard } from "./ProjectCard";
 /** Project cards with a technology filter; filtering happens in the browser. */
 export function ProjectGrid({ projects }: { projects: ProjectSummary[] }) {
   const t = useTranslations("projects");
-  const th = useTranslations("home");
   const locale = useLocale();
   const selectId = useId();
   const [tag, setTag] = useState<string | null>(null);
@@ -19,36 +19,42 @@ export function ProjectGrid({ projects }: { projects: ProjectSummary[] }) {
     <>
       <div className="mt-8 flex flex-wrap items-end gap-x-6 gap-y-3">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor={selectId} className="text-sm font-semibold">
+          <label
+            htmlFor={selectId}
+            className="inline-flex items-center gap-2 text-sm font-semibold"
+          >
+            <SlidersHorizontal aria-hidden className="size-4 text-accent" />
             {t("filterLabel")}
           </label>
-          <select
-            id={selectId}
-            value={tag ?? ""}
-            onChange={(event) => setTag(event.target.value || null)}
-            className="min-w-64 rounded-md border border-ink/25 bg-paper px-3 py-2 hover:border-ink"
-          >
-            <option value="">{t("allTechnologies")}</option>
-            {tagOptions(projects, locale).map((option) => (
-              <option key={option.tag} value={option.tag}>
-                {option.tag} ({option.count})
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <select
+              id={selectId}
+              value={tag ?? ""}
+              onChange={(event) => setTag(event.target.value || null)}
+              className="min-w-64 appearance-none rounded-md border border-rule bg-panel py-2 pr-10 pl-3 transition-colors hover:border-accent"
+            >
+              <option value="">{t("allTechnologies")}</option>
+              {tagOptions(projects, locale).map((option) => (
+                <option key={option.tag} value={option.tag}>
+                  {option.tag} ({option.count})
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              aria-hidden
+              className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted"
+            />
+          </div>
         </div>
-        <p aria-live="polite" className="pb-2 text-sm text-muted">
+        <p aria-live="polite" className="pb-2 font-mono text-sm text-muted">
           {t("count", { count: shown.length })}
         </p>
       </div>
 
-      <ul className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((project) => (
           <li key={project.slug}>
-            <ProjectCard
-              project={project}
-              liveDemoLabel={t("liveDemo")}
-              separator={th("listSeparator")}
-            />
+            <ProjectCard project={project} liveDemoLabel={t("liveDemo")} />
           </li>
         ))}
       </ul>
