@@ -36,10 +36,4 @@ public class ProjectService {
                 .orElseThrow(() -> new NotFoundException("No published project '" + slug + "'"));
         return ProjectMapper.toDetail(project, metrics.findAllByProjectSlugOrderBySortOrderAsc(slug), lang);
     }
-
-    public List<String> publishedSlugs() {
-        return projects.findAllByPublishedTrueOrderBySortOrderAsc().stream()
-                .map(p -> ProjectMapper.toSummary(p, Lang.EN).slug())
-                .toList();
-    }
 }
