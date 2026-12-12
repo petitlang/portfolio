@@ -3,10 +3,13 @@ import type { Locator, Page, Response } from "@playwright/test";
 /** Parts every page shares: document language, header, hreflang links. */
 export class SitePage {
   lastResponse: Response | null = null;
+  lastDownload: { status: number; contentType: string; body: Buffer } | null =
+    null;
 
   constructor(readonly page: Page) {}
 
   async open(path: string) {
+    this.lastDownload = null;
     this.lastResponse = await this.page.goto(path);
     return this;
   }
