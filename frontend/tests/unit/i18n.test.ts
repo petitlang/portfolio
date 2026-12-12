@@ -1,0 +1,40 @@
+import { describe, expect, test } from "vitest";
+import { htmlLang } from "@/i18n/routing";
+import en from "../../messages/en.json";
+import fr from "../../messages/fr.json";
+import zh from "../../messages/zh.json";
+
+function keys(obj: object, prefix = ""): string[] {
+  return Object.entries(obj).flatMap(([k, v]) =>
+    v && typeof v === "object" ? keys(v, `${prefix}${k}.`) : [`${prefix}${k}`],
+  );
+}
+
+describe("messages", () => {
+  test("messages have identical key sets", () => {
+    const frKeys = keys(fr).sort();
+    expect(keys(en).sort()).toEqual(frKeys);
+    expect(keys(zh).sort()).toEqual(frKeys);
+  });
+
+  test("no message is empty", () => {
+    for (const [name, m] of Object.entries({ fr, en, zh })) {
+      const flat = keys(m);
+      for (const k of flat) {
+        const value = k.split(".").reduce<unknown>(
+          (o, part) => (o as Record<string, unknown>)[part],
+          m,
+        );
+        expect(String(value).length, `${name}:${k}`).toBeGreaterThan(0);
+      }
+    }
+  });
+});
+
+describe("htmlLang", () => {
+  test("maps zh to zh-Hans and keeps fr/en", () => {
+    expect(htmlLang("zh")).toBe("zh-Hans");
+    expect(htmlLang("fr")).toBe("fr");
+    expect(htmlLang("en")).toBe("en");
+  });
+});
