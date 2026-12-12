@@ -112,7 +112,7 @@ export function BoardArt({
 
       <circle cx={CX} cy={CY} r="190" fill="url(#halo)" />
 
-      {/* Copper traces, drawn in on load. */}
+      {/* Traces, drawn in on load. */}
       <g
         fill="none"
         stroke="var(--color-trace)"

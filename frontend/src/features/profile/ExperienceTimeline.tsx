@@ -4,7 +4,7 @@ import type { Experience, Locale } from "@/lib/content/types";
 import { formatMonth } from "@/lib/dates";
 import { SectionHeading } from "./SectionHeading";
 
-/** Jobs along a copper trace that fills in as the visitor scrolls. */
+/** Jobs along a lit trace that fills in as the visitor scrolls. */
 export async function ExperienceTimeline({
   experiences,
   locale,

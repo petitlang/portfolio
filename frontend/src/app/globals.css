@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 /*
- * A circuit board at night: solder-mask green for the ground, silkscreen white
- * for text, copper for links and signals, status LEDs for live state.
+ * A black board under a cyan signal: black ground, cool white text, cyan for
+ * links and running signals, status LEDs for live state.
  * Token names stay the same as the light theme (paper = ground, ink = text).
  */
 @theme {
-  --color-paper: #0a1612;
-  --color-panel: #0f211b;
-  --color-raised: #142b23;
-  --color-ink: #e9f1ec;
-  --color-muted: #9bb1a6;
-  --color-rule: #23463a;
-  --color-accent: #e3a564;
-  --color-accent-ink: #f2c592;
-  --color-board: #081310;
-  --color-trace: #2c5546;
-  --color-silk: #e9f1ec;
+  --color-paper: #050608;
+  --color-panel: #0b0e12;
+  --color-raised: #131920;
+  --color-ink: #e6ebf0;
+  --color-muted: #8b96a4;
+  --color-rule: #1d252f;
+  --color-accent: #22d3ee;
+  --color-accent-ink: #7ee8f8;
+  --color-board: #07090c;
+  --color-trace: #213040;
+  --color-silk: #e6ebf0;
   --color-led-up: #3ddc84;
   --color-led-degraded: #f2b33d;
   --color-led-down: #f2545b;
@@ -82,7 +82,7 @@
   body {
     background-image: radial-gradient(
       circle at 1px 1px,
-      rgb(233 241 236 / 0.05) 1px,
+      rgb(255 255 255 / 0.045) 1px,
       transparent 0
     );
     background-size: 22px 22px;
@@ -102,7 +102,7 @@
   }
 
   ::selection {
-    background: rgb(227 165 100 / 0.35);
+    background: rgb(34 211 238 / 0.3);
   }
 
   :focus-visible {
@@ -113,7 +113,7 @@
 }
 
 /*
- * A module on the board: a panel that lights its copper edge when pointed at,
+ * A module on the board: a panel that lights its cyan edge when pointed at,
  * with a signal running along its top. Hover motion answers the visitor.
  */
 @utility module {
@@ -121,7 +121,11 @@
   isolation: isolate;
   border: 1px solid var(--color-rule);
   border-radius: 0.5rem;
-  background: linear-gradient(180deg, rgb(20 43 35 / 0.9), rgb(15 33 27 / 0.9));
+  background: linear-gradient(
+    180deg,
+    rgb(17 22 28 / 0.92),
+    rgb(10 13 17 / 0.92)
+  );
   transition:
     border-color 0.25s ease,
     box-shadow 0.25s ease,
@@ -148,10 +152,10 @@
 
   &:hover,
   &:focus-within {
-    border-color: rgb(227 165 100 / 0.55);
+    border-color: rgb(34 211 238 / 0.5);
     box-shadow:
-      0 0 0 1px rgb(227 165 100 / 0.15),
-      0 12px 32px -18px rgb(227 165 100 / 0.45);
+      0 0 0 1px rgb(34 211 238 / 0.12),
+      0 12px 36px -18px rgb(34 211 238 / 0.45);
   }
 
   &:hover::before,
