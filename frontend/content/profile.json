@@ -36,7 +36,11 @@
     },
     {
       "name": { "fr": "Anglais", "en": "English", "zh": "英语" },
-      "level": { "fr": "TOEIC 780", "en": "TOEIC 780", "zh": "TOEIC 780" }
+      "level": {
+        "fr": "TOEIC 890/990",
+        "en": "TOEIC 890/990",
+        "zh": "TOEIC 890/990"
+      }
     }
   ]
 }
