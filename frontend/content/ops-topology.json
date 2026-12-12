@@ -1,0 +1,180 @@
+{
+  "nodes": [
+    {
+      "id": "visitor",
+      "kind": "external",
+      "publicUrl": null,
+      "position": { "x": 0, "y": 200 },
+      "label": { "fr": "Visiteur", "en": "Visitor", "zh": "访客" },
+      "sublabel": { "fr": "navigateur", "en": "browser", "zh": "浏览器" }
+    },
+    {
+      "id": "cloudflare",
+      "kind": "edge",
+      "publicUrl": "https://petitlang.fyi",
+      "position": { "x": 240, "y": 200 },
+      "label": { "fr": "Cloudflare", "en": "Cloudflare", "zh": "Cloudflare" },
+      "sublabel": {
+        "fr": "CDN · pages statiques",
+        "en": "CDN · static pages",
+        "zh": "CDN · 静态页面"
+      }
+    },
+    {
+      "id": "tunnel",
+      "kind": "edge",
+      "publicUrl": null,
+      "position": { "x": 480, "y": 200 },
+      "label": {
+        "fr": "cloudflared",
+        "en": "cloudflared",
+        "zh": "cloudflared"
+      },
+      "sublabel": {
+        "fr": "tunnel · api.petitlang.fyi",
+        "en": "tunnel · api.petitlang.fyi",
+        "zh": "隧道 · api.petitlang.fyi"
+      }
+    },
+    {
+      "id": "api",
+      "kind": "backend",
+      "publicUrl": null,
+      "position": { "x": 720, "y": 200 },
+      "label": {
+        "fr": "Spring Boot",
+        "en": "Spring Boot",
+        "zh": "Spring Boot"
+      },
+      "sublabel": {
+        "fr": "API · sondes · état",
+        "en": "API · probes · status",
+        "zh": "API · 探测 · 状态"
+      }
+    },
+    {
+      "id": "db",
+      "kind": "database",
+      "publicUrl": null,
+      "position": { "x": 960, "y": 120 },
+      "label": { "fr": "PostgreSQL", "en": "PostgreSQL", "zh": "PostgreSQL" },
+      "sublabel": {
+        "fr": "contenu · incidents",
+        "en": "content · incidents",
+        "zh": "内容 · 故障"
+      }
+    },
+    {
+      "id": "prometheus",
+      "kind": "monitoring",
+      "publicUrl": null,
+      "position": { "x": 960, "y": 300 },
+      "label": { "fr": "Prometheus", "en": "Prometheus", "zh": "Prometheus" },
+      "sublabel": {
+        "fr": "métriques · 30 jours",
+        "en": "metrics · 30 days",
+        "zh": "指标 · 30 天"
+      }
+    },
+    {
+      "id": "node-exporter",
+      "kind": "monitoring",
+      "publicUrl": null,
+      "position": { "x": 1200, "y": 240 },
+      "label": {
+        "fr": "node_exporter",
+        "en": "node_exporter",
+        "zh": "node_exporter"
+      },
+      "sublabel": { "fr": "hôte", "en": "host", "zh": "主机" }
+    },
+    {
+      "id": "cadvisor",
+      "kind": "monitoring",
+      "publicUrl": null,
+      "position": { "x": 1200, "y": 360 },
+      "label": { "fr": "cAdvisor", "en": "cAdvisor", "zh": "cAdvisor" },
+      "sublabel": { "fr": "conteneurs", "en": "containers", "zh": "容器" }
+    },
+    {
+      "id": "campusmart",
+      "kind": "demo",
+      "publicUrl": null,
+      "position": { "x": 480, "y": 40 },
+      "label": { "fr": "CampusMart", "en": "CampusMart", "zh": "CampusMart" },
+      "sublabel": {
+        "fr": "CTF · VM isolée",
+        "en": "CTF · isolated VM",
+        "zh": "靶场 · 隔离虚拟机"
+      }
+    },
+    {
+      "id": "agendax",
+      "kind": "demo",
+      "publicUrl": "https://agendax-test.petitlang.fyi",
+      "position": { "x": 480, "y": 360 },
+      "label": {
+        "fr": "agendax-test",
+        "en": "agendax-test",
+        "zh": "agendax-test"
+      },
+      "sublabel": { "fr": "démo", "en": "demo", "zh": "演示" }
+    }
+  ],
+  "edges": [
+    {
+      "id": "visit",
+      "source": "visitor",
+      "target": "cloudflare",
+      "label": { "fr": "HTTPS", "en": "HTTPS", "zh": "HTTPS" }
+    },
+    {
+      "id": "tunnel-in",
+      "source": "cloudflare",
+      "target": "tunnel",
+      "label": { "fr": "tunnel", "en": "tunnel", "zh": "隧道" }
+    },
+    {
+      "id": "to-api",
+      "source": "tunnel",
+      "target": "api",
+      "label": { "fr": "API", "en": "API", "zh": "API" }
+    },
+    {
+      "id": "api-db",
+      "source": "api",
+      "target": "db",
+      "label": { "fr": "SQL", "en": "SQL", "zh": "SQL" }
+    },
+    {
+      "id": "api-prom",
+      "source": "api",
+      "target": "prometheus",
+      "label": { "fr": "PromQL", "en": "PromQL", "zh": "PromQL" }
+    },
+    {
+      "id": "prom-node",
+      "source": "prometheus",
+      "target": "node-exporter",
+      "label": { "fr": "collecte", "en": "scrape", "zh": "抓取" }
+    },
+    {
+      "id": "prom-cadvisor",
+      "source": "prometheus",
+      "target": "cadvisor",
+      "label": { "fr": "collecte", "en": "scrape", "zh": "抓取" }
+    },
+    {
+      "id": "to-campusmart",
+      "source": "cloudflare",
+      "target": "campusmart",
+      "label": { "fr": "tunnel dédié", "en": "own tunnel", "zh": "独立隧道" }
+    },
+    {
+      "id": "to-agendax",
+      "source": "cloudflare",
+      "target": "agendax",
+      "label": { "fr": "sous-domaine", "en": "subdomain", "zh": "子域名" }
+    }
+  ]
+}

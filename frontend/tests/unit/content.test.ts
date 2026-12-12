@@ -1,0 +1,100 @@
+import { afterEach, describe, expect, test } from "vitest";
+import { getContentSource, localize } from "@/lib/content";
+import { fixtureFiles } from "@/lib/content/schema";
+
+const src = () => getContentSource();
+
+describe("content fixtures", () => {
+  test("every fixture file parses with its schema", () => {
+    expect(Object.keys(fixtureFiles).sort()).toEqual(
+      [
+        "education",
+        "experience",
+        "ops-topology",
+        "profile",
+        "projects",
+        "skills",
+      ].sort(),
+    );
+    for (const [name, { schema, data }] of Object.entries(fixtureFiles)) {
+      const result = schema.safeParse(data);
+      expect(result.success, `${name}: ${result.error?.message}`).toBe(true);
+    }
+  });
+
+  test("a translation left empty is rejected", () => {
+    const { schema, data } = fixtureFiles.profile;
+    const broken = structuredClone(data) as { headline: { zh: string } };
+    broken.headline.zh = "";
+    expect(schema.safeParse(broken).success).toBe(false);
+  });
+});
+
+describe("localize", () => {
+  test("returns the requested language", () => {
+    expect(localize({ fr: "a", en: "b", zh: "c" }, "zh")).toBe("c");
+    expect(localize({ fr: "a", en: "b", zh: "c" }, "fr")).toBe("a");
+  });
+});
+
+describe("fixture ContentSource", () => {
+  afterEach(() => {
+    delete process.env.CONTENT_SOURCE;
+  });
+
+  test("projects are sorted by sortOrder", async () => {
+    const projects = await src().getProjects("en");
+    const order = fixtureFiles.projects.data
+      .slice()
+      .sort((a, b) => a.sortOrder - b.sortOrder)
+      .map((p) => p.slug);
+    expect(projects.map((p) => p.slug)).toEqual(order);
+  });
+
+  test("experiences are newest first", async () => {
+    const starts = (await src().getExperiences("fr")).map((e) => e.start);
+    expect(starts).toEqual([...starts].sort().reverse());
+  });
+
+  test("getProject returns null for unknown slug", async () => {
+    expect(await src().getProject("nope", "fr")).toBeNull();
+  });
+
+  test("getProject localizes text fields", async () => {
+    const zh = await src().getProject("gogodgo", "zh");
+    const raw = fixtureFiles.projects.data.find((p) => p.slug === "gogodgo");
+    expect(zh?.tagline).toBe(raw?.tagline.zh);
+  });
+
+  test("confidential projects have no repo link", async () => {
+    for (const slug of await src().getProjectSlugs()) {
+      const p = await src().getProject(slug, "en");
+      if (p?.confidential) expect(p.repoUrl).toBeNull();
+    }
+    expect((await src().getProject("gogodgo", "en"))?.confidential).toBe(true);
+  });
+
+  test("team members carry only name and github handle", async () => {
+    for (const slug of await src().getProjectSlugs()) {
+      const p = await src().getProject(slug, "en");
+      for (const member of p?.team ?? []) {
+        expect(Object.keys(member).sort()).toEqual(["githubHandle", "name"]);
+      }
+    }
+  });
+
+  test("ops topology starts with every node in unknown status", async () => {
+    const { nodes, edges } = await src().getOpsTopology("fr");
+    expect(nodes.length).toBeGreaterThan(0);
+    expect(nodes.every((n) => n.status === "unknown")).toBe(true);
+    const ids = new Set(nodes.map((n) => n.id));
+    for (const e of edges) {
+      expect(ids.has(e.source) && ids.has(e.target), e.id).toBe(true);
+    }
+  });
+
+  test("getContentSource rejects unknown source", () => {
+    process.env.CONTENT_SOURCE = "api";
+    expect(() => getContentSource()).toThrow("Unknown CONTENT_SOURCE: api");
+  });
+});
