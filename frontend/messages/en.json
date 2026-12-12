@@ -67,5 +67,30 @@
     "sourceCode": "Source code",
     "confidential": "Client project: source code and hardware files are not public.",
     "allProjects": "All projects"
+  },
+  "ops": {
+    "title": "Ops panel",
+    "intro": "How this site and my demos run: Cloudflare serves the pages, a tunnel reaches my home server, and Prometheus watches the services. Live status will appear once the API is online.",
+    "diagramLabel": "Service diagram",
+    "legendTitle": "Legend",
+    "statusesTitle": "Status",
+    "kindsTitle": "Service type",
+    "listTitle": "Services",
+    "kinds": {
+      "edge": "Network and CDN",
+      "backend": "Backend",
+      "database": "Database",
+      "monitoring": "Monitoring",
+      "demo": "Demo",
+      "external": "External"
+    }
+  },
+  "cv": {
+    "title": "CV",
+    "intro": "My CV in French and English, updated in December 2026.",
+    "fr": "CV in French (PDF)",
+    "en": "CV in English (PDF)",
+    "preview": "CV preview",
+    "previewFallback": "Your browser cannot show the PDF here. Use the links above to open it."
   }
 }
