@@ -203,6 +203,64 @@
   --xy-background-color-default: transparent;
 }
 
+/* Zoom buttons in the board's colours. */
+.ops-canvas .react-flow {
+  --xy-controls-button-background-color: var(--color-panel);
+  --xy-controls-button-background-color-hover: var(--color-raised);
+  --xy-controls-button-color: var(--color-ink);
+  --xy-controls-button-color-hover: var(--color-accent-ink);
+  --xy-controls-button-border-color: var(--color-rule);
+  --xy-controls-box-shadow: 0 0 0 1px var(--color-rule);
+  --xy-edge-stroke-default: #46637a;
+  --xy-edge-stroke-width-default: 1.5;
+  --xy-edge-label-color-default: var(--color-ink);
+  --xy-edge-label-background-color-default: var(--color-panel);
+}
+
+/* React Flow's credit stays, in the board's quiet colours. */
+.ops-canvas .react-flow__attribution {
+  background: transparent;
+  padding: 0 4px;
+}
+
+.ops-canvas .react-flow__attribution a {
+  color: var(--color-muted);
+  font-size: 10px;
+}
+
+.ops-canvas .react-flow__node {
+  cursor: pointer;
+}
+
+.ops-canvas .react-flow__node.dragging {
+  cursor: grabbing;
+}
+
+/* Lines of the chosen or hovered service light up; the others step back. */
+.ops-canvas .react-flow__edge path.react-flow__edge-path {
+  transition:
+    stroke 0.2s,
+    stroke-width 0.2s;
+}
+
+.ops-canvas .react-flow__edge {
+  transition: opacity 0.2s;
+}
+
+.ops-canvas .react-flow__edge.ops-edge-lit path.react-flow__edge-path {
+  stroke: var(--color-accent);
+  stroke-width: 2.25;
+  filter: drop-shadow(0 0 4px rgb(34 211 238 / 0.6));
+}
+
+.ops-canvas .react-flow__edge.ops-edge-lit .react-flow__edge-text {
+  fill: var(--color-accent-ink);
+}
+
+.ops-canvas .react-flow__edge.ops-edge-dim {
+  opacity: 0.12;
+}
+
 /* The ops diagram's flowing edges stop when the visitor asks for less motion. */
 @media (prefers-reduced-motion: reduce) {
   .ops-canvas .react-flow__edge.animated path {

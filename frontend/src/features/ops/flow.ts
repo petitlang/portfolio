@@ -16,8 +16,8 @@ export type ServiceFlowNode = Node<ServiceNodeData, "service">;
 
 /**
  * Topology content → React Flow elements. Only `status` changes once the API
- * reports live data; positions and sizes stay fixed so the diagram also
- * renders in the static HTML.
+ * reports live data. Explicit sizes and handles let the diagram render in the
+ * static HTML; dragging and selecting are switched on by the board.
  */
 export function toFlowElements(topology: OpsTopology): {
   nodes: ServiceFlowNode[];
@@ -30,8 +30,6 @@ export function toFlowElements(topology: OpsTopology): {
       position: node.position,
       width: NODE_WIDTH,
       height: NODE_HEIGHT,
-      draggable: false,
-      selectable: false,
       connectable: false,
       // Where lines attach (left in, right out), so edges render before
       // JavaScript measures the nodes.

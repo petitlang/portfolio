@@ -130,6 +130,7 @@ export const fixtureSource: ContentSource = {
         id: n.id,
         label: localize(n.label, l),
         sublabel: localize(n.sublabel, l),
+        description: localize(n.description, l),
         kind: n.kind,
         publicUrl: n.publicUrl,
         position: n.position,

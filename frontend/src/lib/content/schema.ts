@@ -105,6 +105,7 @@ export const opsTopologyFile = z.object({
       id: z.string().min(1),
       label: i18nText,
       sublabel: i18nText,
+      description: i18nText,
       kind: z.enum([
         "edge",
         "backend",

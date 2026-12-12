@@ -6,7 +6,12 @@
       "publicUrl": null,
       "position": { "x": 0, "y": 200 },
       "label": { "fr": "Visiteur", "en": "Visitor", "zh": "访客" },
-      "sublabel": { "fr": "navigateur", "en": "browser", "zh": "浏览器" }
+      "sublabel": { "fr": "navigateur", "en": "browser", "zh": "浏览器" },
+      "description": {
+        "fr": "Vous, ou un recruteur, qui ouvrez petitlang.fyi dans un navigateur.",
+        "en": "You, or a recruiter, opening petitlang.fyi in a browser.",
+        "zh": "你（或者招聘方）在浏览器里打开 petitlang.fyi。"
+      }
     },
     {
       "id": "cloudflare",
@@ -18,6 +23,11 @@
         "fr": "CDN · pages statiques",
         "en": "CDN · static pages",
         "zh": "CDN · 静态页面"
+      },
+      "description": {
+        "fr": "Sert les pages statiques depuis son CDN et envoie chaque sous-domaine au bon service.",
+        "en": "Serves the static pages from its CDN and sends each subdomain to the right service.",
+        "zh": "从 CDN 提供静态页面，并把每个子域名转到对应的服务。"
       }
     },
     {
@@ -34,6 +44,11 @@
         "fr": "tunnel · api.petitlang.fyi",
         "en": "tunnel · api.petitlang.fyi",
         "zh": "隧道 · api.petitlang.fyi"
+      },
+      "description": {
+        "fr": "Tunnel sortant depuis mon serveur maison : aucun port n'est ouvert sur Internet.",
+        "en": "An outbound tunnel from my home server, so no port is open to the internet.",
+        "zh": "从家里服务器向外建立的隧道，不对公网开放任何端口。"
       }
     },
     {
@@ -50,6 +65,11 @@
         "fr": "API · sondes · état",
         "en": "API · probes · status",
         "zh": "API · 探测 · 状态"
+      },
+      "description": {
+        "fr": "API Java 25 : sert le contenu du site, sonde les démos et agrège leur état.",
+        "en": "Java 25 API: serves the site's content, probes the demos and aggregates their status.",
+        "zh": "Java 25 写的 API：提供网站内容，探测各个演示项目并汇总它们的状态。"
       }
     },
     {
@@ -62,6 +82,11 @@
         "fr": "contenu · incidents",
         "en": "content · incidents",
         "zh": "内容 · 故障"
+      },
+      "description": {
+        "fr": "Stocke le contenu du site et l'historique des incidents.",
+        "en": "Stores the site's content and the incident history.",
+        "zh": "保存网站内容和故障记录。"
       }
     },
     {
@@ -74,6 +99,11 @@
         "fr": "métriques · 30 jours",
         "en": "metrics · 30 days",
         "zh": "指标 · 30 天"
+      },
+      "description": {
+        "fr": "Collecte les métriques des services et en garde 30 jours d'historique.",
+        "en": "Collects the services' metrics and keeps 30 days of history.",
+        "zh": "采集各个服务的指标，保留 30 天历史。"
       }
     },
     {
@@ -86,7 +116,12 @@
         "en": "node_exporter",
         "zh": "node_exporter"
       },
-      "sublabel": { "fr": "hôte", "en": "host", "zh": "主机" }
+      "sublabel": { "fr": "hôte", "en": "host", "zh": "主机" },
+      "description": {
+        "fr": "Remonte le CPU, la mémoire, le disque et la température du serveur.",
+        "en": "Reports the server's CPU, memory, disk and temperature.",
+        "zh": "上报服务器的 CPU、内存、磁盘和温度。"
+      }
     },
     {
       "id": "cadvisor",
@@ -94,7 +129,12 @@
       "publicUrl": null,
       "position": { "x": 1200, "y": 360 },
       "label": { "fr": "cAdvisor", "en": "cAdvisor", "zh": "cAdvisor" },
-      "sublabel": { "fr": "conteneurs", "en": "containers", "zh": "容器" }
+      "sublabel": { "fr": "conteneurs", "en": "containers", "zh": "容器" },
+      "description": {
+        "fr": "Remonte le CPU et la mémoire utilisés par chaque conteneur.",
+        "en": "Reports the CPU and memory used by each container.",
+        "zh": "上报每个容器占用的 CPU 和内存。"
+      }
     },
     {
       "id": "campusmart",
@@ -106,6 +146,11 @@
         "fr": "CTF · VM isolée",
         "en": "CTF · isolated VM",
         "zh": "靶场 · 隔离虚拟机"
+      },
+      "description": {
+        "fr": "Boutique volontairement vulnérable pour s'entraîner au CTF, isolée dans sa propre machine virtuelle.",
+        "en": "A deliberately vulnerable shop for CTF practice, isolated in its own virtual machine.",
+        "zh": "故意留有漏洞的 CTF 练习商城，隔离在独立的虚拟机里。"
       }
     },
     {
@@ -118,7 +163,12 @@
         "en": "agendax-test",
         "zh": "agendax-test"
       },
-      "sublabel": { "fr": "démo", "en": "demo", "zh": "演示" }
+      "sublabel": { "fr": "démo", "en": "demo", "zh": "演示" },
+      "description": {
+        "fr": "Instance de test d'AgendaX, le SaaS de planning, ouverte à l'essai.",
+        "en": "Test instance of AgendaX, the scheduling SaaS, open for you to try.",
+        "zh": "AgendaX 排班 SaaS 的测试实例，可以直接试用。"
+      }
     }
   ],
   "edges": [
