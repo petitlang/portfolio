@@ -1,0 +1,47 @@
+import { expect } from "@playwright/test";
+import { Then, When } from "../fixtures";
+
+When(
+  "I filter the projects by {string}",
+  async ({ projects }, technology: string) => {
+    await projects.filterBy(technology);
+  },
+);
+
+Then("I see {int} projects", async ({ projects }, count: number) => {
+  await expect(projects.cards).toHaveCount(count);
+});
+
+Then("I see only these projects:", async ({ projects }, table) => {
+  const titles = (table.hashes() as { project: string }[]).map(
+    (row) => row.project,
+  );
+  await expect(projects.cardTitles).toHaveText(titles);
+});
+
+Then("the page has these sections:", async ({ page }, table) => {
+  for (const { section } of table.hashes() as { section: string }[]) {
+    await expect(
+      page.getByRole("main").getByRole("heading", { level: 2, name: section }),
+    ).toBeVisible();
+  }
+});
+
+Then(
+  "the main content has no link to {string}",
+  async ({ page }, host: string) => {
+    await expect(
+      page.getByRole("main").locator(`a[href*="${host}"]`),
+    ).toHaveCount(0);
+  },
+);
+
+Then("the page says {string}", async ({ page }, text: string) => {
+  await expect(
+    page.getByRole("main").getByText(text, { exact: true }),
+  ).toBeVisible();
+});
+
+Then("the server answers {int}", async ({ site }, status: number) => {
+  expect(site.lastResponse?.status()).toBe(status);
+});
