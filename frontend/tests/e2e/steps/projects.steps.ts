@@ -43,5 +43,5 @@ Then("the page says {string}", async ({ page }, text: string) => {
 });
 
 Then("the server answers {int}", async ({ site }, status: number) => {
-  expect(site.lastResponse?.status()).toBe(status);
+  expect(site.lastDownload?.status ?? site.lastResponse?.status()).toBe(status);
 });
