@@ -23,6 +23,31 @@ describe("content fixtures", () => {
     }
   });
 
+  test("live demos name the ops node that shows their status", () => {
+    const nodeIds = new Set(
+      fixtureFiles["ops-topology"].data.nodes.map((n) => n.id),
+    );
+    const projects = fixtureFiles.projects.data as {
+      slug: string;
+      kind: string;
+      opsNodeId?: string | null;
+    }[];
+    for (const p of projects) {
+      if (p.opsNodeId != null)
+        expect(nodeIds.has(p.opsNodeId), p.slug).toBe(true);
+    }
+    const liveDemos = Object.fromEntries(
+      projects
+        .filter((p) => p.kind === "live-demo")
+        .map((p) => [p.slug, p.opsNodeId]),
+    );
+    expect(liveDemos).toEqual({
+      agendax: "agendax",
+      "petitlang-fyi": "api",
+      campusmart: "campusmart",
+    });
+  });
+
   test("a translation left empty is rejected", () => {
     const { schema, data } = fixtureFiles.profile;
     const broken = structuredClone(data) as { headline: { zh: string } };

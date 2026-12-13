@@ -51,3 +51,10 @@ test("output is LF-only and says it is generated", () => {
   assert.ok(!sql.includes("\r"));
   assert.ok(sql.startsWith("-- generated"));
 });
+
+test("projects keep the ops node that shows their status", () => {
+  const row = (slug) => seedRows().find((r) => r.table === "project" && r.values.slug === slug);
+  assert.equal(row("agendax").values.ops_node_key, "agendax");
+  assert.equal(row("petitlang-fyi").values.ops_node_key, "api");
+  assert.equal(row("gogodgo").values.ops_node_key, null);
+});

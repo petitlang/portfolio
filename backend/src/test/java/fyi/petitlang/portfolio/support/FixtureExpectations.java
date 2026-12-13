@@ -176,6 +176,7 @@ public final class FixtureExpectations {
         o.set("kind", p.get("kind"));
         o.set("featured", p.get("featured"));
         o.set("demoUrl", p.get("demoUrl"));
+        o.set("opsNodeId", p.get("opsNodeId"));
         return o;
     }
 
