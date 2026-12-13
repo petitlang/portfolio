@@ -42,6 +42,8 @@ management:
 
 # Admin sign-in: passkeys for petitlang.fyi; the setup token is empty (setup off) unless set.
 portfolio:
+  ops:
+    prometheus-url: ${PROMETHEUS_URL:http://portfolio-prometheus:9090}
   security:
     rp-id: ${WEBAUTHN_RP_ID:petitlang.fyi}
     allowed-origins: ${WEBAUTHN_ALLOWED_ORIGINS:https://petitlang.fyi}

@@ -3,3 +3,4 @@
 .env*
 !.env.example
 backend/target/
+infra/.deployed-tag
