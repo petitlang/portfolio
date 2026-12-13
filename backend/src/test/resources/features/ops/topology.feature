@@ -11,9 +11,10 @@ Feature: The ops topology is served in every language
     And the JSON at "$.nodes[3].position.x" is "720"
     And the JSON at "$.nodes[9].publicUrl" is "https://agendax-test.petitlang.fyi"
 
-  Scenario: Before any check runs, every service is in unknown status
+  Scenario: A service nothing watches stays in unknown status
     When I GET "/api/v1/ops/topology?lang=en"
-    Then every JSON value at "$.nodes[*].status" is "unknown"
+    Then the JSON at "$.nodes[0].id" is "visitor"
+    And the JSON at "$.nodes[0].status" is "unknown"
 
   Scenario: Labels follow the requested language
     When I GET "/api/v1/ops/topology?lang=zh"
