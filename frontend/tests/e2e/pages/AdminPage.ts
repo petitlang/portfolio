@@ -1,0 +1,24 @@
+import type { Locator, Page } from "@playwright/test";
+
+/** The private admin page and what the mocked admin API received. */
+export class AdminPage {
+  /** The last profile PUT, as the admin API received it. */
+  savedProfile: { headers: Record<string, string>; body: unknown } | null =
+    null;
+  refusal: { field: string; message: string } | null = null;
+
+  constructor(readonly page: Page) {}
+
+  field(label: string): Locator {
+    return this.page.getByLabel(label, { exact: true });
+  }
+
+  /** The block around a field: its input and the message shown for it. */
+  fieldBlock(label: string): Locator {
+    return this.page.locator("[data-field]").filter({ has: this.field(label) });
+  }
+
+  get saveButton(): Locator {
+    return this.page.getByRole("button", { name: "Save", exact: true });
+  }
+}
