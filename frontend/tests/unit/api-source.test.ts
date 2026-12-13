@@ -17,7 +17,8 @@ function fakeApi(route: (path: string) => Reply) {
     const path = url.pathname + url.search;
     requests.push(path);
     const { status, body } = route(path);
-    const type = status >= 400 ? "application/problem+json" : "application/json";
+    const type =
+      status >= 400 ? "application/problem+json" : "application/json";
     return new Response(JSON.stringify(body), {
       status,
       headers: { "content-type": type },
