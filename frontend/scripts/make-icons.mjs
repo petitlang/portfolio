@@ -42,8 +42,9 @@ try {
   };
 
   const favicon = [];
-  for (const size of [16, 32, 48])
+  for (const size of [16, 32, 48]) {
     favicon.push({ size, png: await draw(size) });
+  }
   const appleIcon = await draw(180, { square: true });
 
   writeFileSync(new URL("favicon.ico", app), ico(favicon));
