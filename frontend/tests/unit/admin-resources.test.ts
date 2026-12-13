@@ -1,16 +1,16 @@
 import { describe, expect, test } from "vitest";
-import education from "../../content/education.json";
-import experience from "../../content/experience.json";
-import topology from "../../content/ops-topology.json";
-import profile from "../../content/profile.json";
-import projects from "../../content/projects.json";
-import skills from "../../content/skills.json";
 import {
   fromFormValues,
   RESOURCE_NAMES,
   type ResourceName,
   toFormValues,
 } from "@/features/admin/resources";
+import education from "../../content/education.json";
+import experience from "../../content/experience.json";
+import topology from "../../content/ops-topology.json";
+import profile from "../../content/profile.json";
+import projects from "../../content/projects.json";
+import skills from "../../content/skills.json";
 
 /** Admin API shapes, built from the real content files. */
 const samples: Record<ResourceName, unknown[]> = {
