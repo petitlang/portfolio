@@ -30,6 +30,7 @@
     "kind": "case-study",
     "featured": true,
     "demoUrl": null,
+    "demoAccess": "public",
     "opsNodeId": null,
     "role": {
       "fr": "Responsable technique embarqué : hardware, firmware, IA embarquée et outils de production.",
@@ -154,6 +155,7 @@
     "kind": "live-demo",
     "featured": true,
     "demoUrl": "https://agendax-test.petitlang.fyi",
+    "demoAccess": "public",
     "opsNodeId": "agendax",
     "role": {
       "fr": "Développeur full-stack et principal contributeur.",
@@ -247,6 +249,7 @@
     "kind": "live-demo",
     "featured": true,
     "demoUrl": "/ops/",
+    "demoAccess": "public",
     "opsNodeId": "api",
     "role": {
       "fr": "Conception, développement et exploitation.",
@@ -321,6 +324,7 @@
     "kind": "live-demo",
     "featured": false,
     "demoUrl": "https://ctf2.petitlang.fyi",
+    "demoAccess": "on-request",
     "opsNodeId": "campusmart",
     "role": {
       "fr": "Projet de groupe du cours de sécurité logicielle à l'ISEP.",
@@ -368,6 +372,7 @@
     "kind": "case-study",
     "featured": false,
     "demoUrl": null,
+    "demoAccess": "public",
     "opsNodeId": null,
     "role": {
       "fr": "Projet du cours d'architecture distribuée.",
@@ -404,6 +409,7 @@
     "kind": "case-study",
     "featured": false,
     "demoUrl": null,
+    "demoAccess": "public",
     "opsNodeId": null,
     "role": {
       "fr": "Projet du cours d'architecture distribuée.",
@@ -440,6 +446,7 @@
     "kind": "case-study",
     "featured": false,
     "demoUrl": null,
+    "demoAccess": "public",
     "opsNodeId": null,
     "role": {
       "fr": "Projet du cours de big data.",
@@ -476,6 +483,7 @@
     "kind": "case-study",
     "featured": false,
     "demoUrl": null,
+    "demoAccess": "public",
     "opsNodeId": null,
     "role": {
       "fr": "Projet personnel.",
@@ -516,6 +524,7 @@
     "kind": "case-study",
     "featured": false,
     "demoUrl": null,
+    "demoAccess": "public",
     "opsNodeId": null,
     "role": {
       "fr": "Projet d'électronique à l'ISEP.",
@@ -552,6 +561,7 @@
     "kind": "case-study",
     "featured": false,
     "demoUrl": null,
+    "demoAccess": "public",
     "opsNodeId": null,
     "role": {
       "fr": "Projet à l'INSA Lyon.",

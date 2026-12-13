@@ -96,6 +96,11 @@ class OpenApiContractTest {
         // An optional ?category= must not make every project's categories nullable.
         assertThat(doc.at("/components/schemas/Category/type").toString()).isEqualTo("\"string\"");
 
+        List<String> access = new ArrayList<>();
+        doc.at("/components/schemas/DemoAccess/enum").values().forEach(v -> access.add(v.asString()));
+        assertThat(access).containsExactlyInAnyOrder("public", "on-request");
+        assertThat(doc.at("/components/schemas/ProjectSummary/required").toString()).contains("\"demoAccess\"");
+
         List<String> statuses = new ArrayList<>();
         doc.at("/components/schemas/NodeStatus/enum").values().forEach(v -> statuses.add(v.asString()));
         assertThat(statuses).containsExactlyInAnyOrder("unknown", "up", "degraded", "down", "not-deployed");

@@ -60,6 +60,18 @@ describe("admin forms", () => {
     }
   });
 
+  test("a project's demo access survives a save", () => {
+    const campusmart = samples.projects.find(
+      (p) => (p as { slug: string }).slug === "campusmart",
+    );
+    const form = toFormValues("projects", campusmart);
+    expect(form.demoAccess).toBe("on-request");
+    const result = fromFormValues("projects", form);
+    expect(result.ok && (result.value as { demoAccess: unknown }).demoAccess).toBe(
+      "on-request",
+    );
+  });
+
   test("an empty optional field means null", () => {
     const form = toFormValues("experiences", experience[0]);
     form.end = "";

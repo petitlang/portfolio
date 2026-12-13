@@ -108,6 +108,28 @@ describe("fixture ContentSource", () => {
     expect(fixtureFiles.projects.schema.safeParse(bad).success).toBe(false);
   });
 
+  test("only CampusMart's demo needs access on request", async () => {
+    const projects = await src().getProjects("en");
+    const onRequest = projects.filter((p) => p.demoAccess === "on-request");
+    expect(onRequest.map((p) => p.slug)).toEqual(["campusmart"]);
+    for (const p of projects) {
+      if (p.slug !== "campusmart") expect(p.demoAccess, p.slug).toBe("public");
+    }
+    expect((await src().getProject("campusmart", "fr"))?.demoAccess).toBe(
+      "on-request",
+    );
+  });
+
+  test("a demo is either public or on request, and says which", () => {
+    const [first] = fixtureFiles.projects.data as Record<string, unknown>[];
+    const { schema } = fixtureFiles.projects;
+    expect(schema.safeParse([{ ...first, demoAccess: "invite-only" }]).success).toBe(
+      false,
+    );
+    const { demoAccess: _demoAccess, ...unsaid } = first;
+    expect(schema.safeParse([unsaid]).success).toBe(false);
+  });
+
   test("confidential projects have no repo link", async () => {
     for (const slug of await src().getProjectSlugs()) {
       const p = await src().getProject(slug, "en");
