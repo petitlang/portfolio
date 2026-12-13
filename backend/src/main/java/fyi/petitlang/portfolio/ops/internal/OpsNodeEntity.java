@@ -28,6 +28,9 @@ public class OpsNodeEntity {
     int positionX;
     @Column(name = "position_y")
     int positionY;
+    /** The Docker container to watch; never shown to visitors. */
+    @Nullable String containerName;
+    boolean deployed;
 
     protected OpsNodeEntity() {
     }

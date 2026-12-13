@@ -66,6 +66,14 @@ class StatusRulesTest {
     }
 
     @Test
+    void aServiceAnswersWhenItsLatestCheckSucceeds() {
+        assertThat(StatusRules.answering(probed(ok(100), failed("timeout"), failed("timeout")))).isTrue();
+        assertThat(StatusRules.answering(probed(failed("timeout")))).isFalse();
+        assertThat(StatusRules.answering(container(new ContainerHealth(true, false, false), 40))).isTrue();
+        assertThat(StatusRules.answering(container(new ContainerHealth(false, false, false), 40))).isFalse();
+    }
+
+    @Test
     void healthyServicesHaveNoCause() {
         assertThat(StatusRules.cause(probed(ok(100), ok(90), ok(80)))).isEmpty();
     }

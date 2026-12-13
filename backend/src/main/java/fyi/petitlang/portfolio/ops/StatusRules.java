@@ -47,6 +47,18 @@ public final class StatusRules {
         };
     }
 
+    /**
+     * Whether the service answers again: its latest check succeeded, or, when it
+     * is not checked, its container runs. An incident closes only then, so a
+     * restarted monitor that has seen one failed check does not close it.
+     */
+    public static boolean answering(NodeSignals s) {
+        if (s.probed()) {
+            return !s.lastProbes().isEmpty() && s.lastProbes().getFirst().ok();
+        }
+        return containerRunning(s);
+    }
+
     private static @Nullable String degradedCause(NodeSignals s) {
         if (!s.lastProbes().isEmpty() && s.lastProbes().getFirst().ok()
                 && s.lastProbes().getFirst().latency().compareTo(SLOW) >= 0) {
