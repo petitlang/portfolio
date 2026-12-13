@@ -93,6 +93,8 @@ class OpenApiContractTest {
         doc.at("/components/schemas/Category/enum").values().forEach(v -> categories.add(v.asString()));
         assertThat(categories).containsExactlyInAnyOrder(
                 "web", "java", "python", "ai", "embedded", "security", "distributed", "data", "devops", "testing");
+        // An optional ?category= must not make every project's categories nullable.
+        assertThat(doc.at("/components/schemas/Category/type").toString()).isEqualTo("\"string\"");
 
         List<String> statuses = new ArrayList<>();
         doc.at("/components/schemas/NodeStatus/enum").values().forEach(v -> statuses.add(v.asString()));
