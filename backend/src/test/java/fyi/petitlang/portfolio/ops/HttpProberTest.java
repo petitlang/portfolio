@@ -8,11 +8,16 @@ import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.URI;
+import java.net.URLDecoder;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.concurrent.Executors;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 /** Real HTTP checks against a local server: every failure is a short reason, never an exception. */
 class HttpProberTest {
@@ -35,6 +40,13 @@ class HttpProberTest {
         });
         server.createContext("/moved", exchange -> {
             exchange.getResponseHeaders().add("Location", "/ok");
+            exchange.sendResponseHeaders(302, -1);
+            exchange.close();
+        });
+        // Answers 302 to wherever ?to= says, as Cloudflare Access does to its login page.
+        server.createContext("/redirect", exchange -> {
+            String target = exchange.getRequestURI().getRawQuery().substring("to=".length());
+            exchange.getResponseHeaders().add("Location", URLDecoder.decode(target, StandardCharsets.UTF_8));
             exchange.sendResponseHeaders(302, -1);
             exchange.close();
         });
@@ -68,6 +80,34 @@ class HttpProberTest {
         var outcome = prober.probe(URI.create(base + "/moved"));
         assertThat(outcome.ok()).isTrue();
         assertThat(outcome.httpStatus()).isEqualTo(302);
+    }
+
+    static URI redirectTo(String target) {
+        return URI.create(base + "/redirect?to=" + URLEncoder.encode(target, StandardCharsets.UTF_8));
+    }
+
+    /** Access answers a protected demo with its login page: the demo itself was never reached. */
+    @Test
+    void aRedirectToTheCloudflareAccessLoginIsAFailure() {
+        var outcome = prober.probe(redirectTo(
+                "https://petitlang.cloudflareaccess.com/cdn-cgi/access/login/ctf2.petitlang.fyi?kid=1&redirect_url=%2F"));
+        assertThat(outcome.ok()).isFalse();
+        assertThat(outcome.httpStatus()).isEqualTo(302);
+        assertThat(outcome.failure()).isEqualTo("access login");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+        "https://example.com/elsewhere",
+        // Look-alikes: the host must end with ".cloudflareaccess.com".
+        "https://cloudflareaccess.com.example.net/login",
+        "https://notcloudflareaccess.com/login",
+        "/ok"})
+    void anyOtherRedirectCountsAsOk(String target) {
+        var outcome = prober.probe(redirectTo(target));
+        assertThat(outcome.ok()).isTrue();
+        assertThat(outcome.httpStatus()).isEqualTo(302);
+        assertThat(outcome.failure()).isNull();
     }
 
     @Test
