@@ -53,3 +53,7 @@ portfolio:
     secret-access-key: ${R2_SECRET_ACCESS_KEY:}
     bucket: ${R2_BUCKET:}
     public-base-url: ${ASSETS_PUBLIC_BASE_URL:https://assets.petitlang.fyi}
+  # A repository_dispatch per burst of admin saves rebuilds the static site; empty token = off.
+  publish:
+    github-token: ${GITHUB_DISPATCH_TOKEN:}
+    repository: ${GITHUB_DISPATCH_REPO:petitlang/portfolio}

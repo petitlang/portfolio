@@ -3,6 +3,7 @@ package fyi.petitlang.portfolio;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.modulith.Modulithic;
+import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
 /**
@@ -13,6 +14,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @SpringBootApplication
 @Modulithic(sharedModules = "shared")
 @EnableScheduling
+@EnableAsync
 public class PortfolioApplication {
 
     public static void main(String[] args) {

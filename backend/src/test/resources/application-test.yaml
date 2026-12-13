@@ -8,6 +8,10 @@ portfolio:
     setup-token: test-setup-token
   assets:
     public-base-url: https://assets.example.test
+  publish:
+    schedule:
+      # Tests decide when to check for due rebuilds.
+      enabled: false
 spring:
   flyway:
     # Scenarios tagged @mutates reset the database with clean + migrate.
