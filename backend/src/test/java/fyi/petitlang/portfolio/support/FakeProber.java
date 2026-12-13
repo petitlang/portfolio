@@ -14,10 +14,17 @@ public class FakeProber implements Prober {
 
     private final Map<URI, Deque<ProbeOutcome>> scripts = new ConcurrentHashMap<>();
     private final Map<URI, Duration> delays = new ConcurrentHashMap<>();
+    private final Map<URI, RuntimeException> failures = new ConcurrentHashMap<>();
 
     public void reset() {
         scripts.clear();
         delays.clear();
+        failures.clear();
+    }
+
+    /** Makes every check of this URL throw, as a broken HTTP client would. */
+    public void blowUp(URI url, RuntimeException error) {
+        failures.put(url, error);
     }
 
     public void answer(URI url, ProbeOutcome outcome, int times) {
@@ -36,6 +43,10 @@ public class FakeProber implements Prober {
 
     @Override
     public ProbeOutcome probe(URI url) {
+        RuntimeException failure = failures.get(url);
+        if (failure != null) {
+            throw failure;
+        }
         Duration delay = delays.get(url);
         if (delay != null) {
             try {
