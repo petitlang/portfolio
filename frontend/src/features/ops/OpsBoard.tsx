@@ -59,6 +59,8 @@ function usePrecisePointer() {
 type BoardProps = {
   topology: OpsTopology;
   labels: BoardLabels;
+  /** Services whose public link leads to a demo behind a sign-in. */
+  onRequest?: string[];
   children?: ReactNode;
 };
 
@@ -82,6 +84,7 @@ function diagramElements(topology: OpsTopology, labels: BoardLabels) {
 function Board({
   topology: staticTopology,
   labels,
+  onRequest = [],
   children,
   initial,
 }: BoardProps & { initial: ReturnType<typeof diagramElements> }) {
@@ -232,6 +235,7 @@ function Board({
         <div ref={detailsRef}>
           <ServiceDetails
             service={selected}
+            onRequest={selected ? onRequest.includes(selected.id) : false}
             connections={selected ? connectionsOf(topology, selected.id) : []}
             names={names}
             labels={labels.details}

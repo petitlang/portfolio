@@ -37,7 +37,16 @@ export default async function OpsPage({ params }: PageProps<"/[locale]/ops">) {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "ops" });
   const ts = await getTranslations({ locale, namespace: "status" });
-  const topology = await getContentSource().getOpsTopology(locale);
+  const taccess = await getTranslations({ locale, namespace: "demoAccess" });
+  const content = getContentSource();
+  const [topology, projects] = await Promise.all([
+    content.getOpsTopology(locale),
+    content.getProjects(locale),
+  ]);
+  // A service whose demo sits behind a sign-in says so on its link, as its project does.
+  const onRequest = projects.flatMap((p) =>
+    p.demoAccess === "on-request" && p.opsNodeId ? [p.opsNodeId] : [],
+  );
   const statusLabels = Object.fromEntries(
     STATUSES.map((s) => [s, ts(s)]),
   ) as Record<NodeStatus, string>;
@@ -59,6 +68,7 @@ export default async function OpsPage({ params }: PageProps<"/[locale]/ops">) {
         <div className="rounded-xl border border-rule bg-board p-3 shadow-[0_0_70px_-40px_var(--color-accent)] sm:p-5">
           <OpsBoard
             topology={topology}
+            onRequest={onRequest}
             labels={{
               status: statusLabels,
               diagram: t("diagramLabel"),
@@ -79,6 +89,7 @@ export default async function OpsPage({ params }: PageProps<"/[locale]/ops">) {
                 from: t("details.from"),
                 to: t("details.to"),
                 open: t.raw("details.open") as string,
+                onRequest: taccess("onRequest"),
                 close: t("details.close"),
                 kinds: kindLabels,
                 status: statusLabels,

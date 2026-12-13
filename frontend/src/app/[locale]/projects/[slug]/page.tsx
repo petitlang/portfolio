@@ -32,7 +32,17 @@ export default async function ProjectPage({
 }: PageProps<"/[locale]/projects/[slug]">) {
   const { locale, slug } = (await params) as { locale: Locale; slug: string };
   setRequestLocale(locale);
-  const project = await getContentSource().getProject(slug, locale);
+  const content = getContentSource();
+  const [project, profile] = await Promise.all([
+    content.getProject(slug, locale),
+    content.getProfile(locale),
+  ]);
   if (!project) notFound();
-  return <ProjectDetail project={project} locale={locale} />;
+  return (
+    <ProjectDetail
+      project={project}
+      locale={locale}
+      contactEmail={profile.email}
+    />
+  );
 }

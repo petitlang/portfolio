@@ -57,6 +57,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <DemoCards
           projects={projects.filter((p) => p.kind === "live-demo")}
           locale={locale}
+          contactEmail={profile.email}
         />
         <ExperienceTimeline experiences={experiences} locale={locale} />
         <FeaturedProjects
