@@ -102,7 +102,8 @@
       "monitoring": "监控",
       "demo": "演示项目",
       "external": "外部"
-    }
+    },
+    "offline": "n100 离线：暂时无法获取实时状态。"
   },
   "cv": {
     "title": "简历",

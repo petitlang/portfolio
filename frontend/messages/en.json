@@ -102,7 +102,8 @@
       "monitoring": "Monitoring",
       "demo": "Demo",
       "external": "External"
-    }
+    },
+    "offline": "n100 offline: live status is unavailable."
   },
   "cv": {
     "title": "CV",

@@ -10,7 +10,7 @@ type Pages = {
   projects: ProjectsPage;
   ops: OpsPage;
   /** Cuts the site off from the real API; scenarios answer for it when they need to. */
-  offlineApi: void;
+  offlineApi: undefined;
 };
 
 /**
@@ -26,7 +26,7 @@ export const test = base.extend<Pages>({
   offlineApi: [
     async ({ page }, use) => {
       await page.route("**/api/v1/**", (route) => route.abort());
-      await use();
+      await use(undefined);
     },
     { auto: true },
   ],

@@ -17,6 +17,8 @@ import {
   useSyncExternalStore,
 } from "react";
 import type { NodeKind, OpsTopology } from "@/lib/content/types";
+import { withStatuses } from "@/lib/ops/status";
+import { useOpsStatus } from "@/lib/ops/useOpsStatus";
 import { connectionsOf, highlightFor } from "./explore";
 import { toFlowElements } from "./flow";
 import { KIND_COLOR, KINDS } from "./kinds";
@@ -78,12 +80,14 @@ function diagramElements(topology: OpsTopology, labels: BoardLabels) {
 }
 
 function Board({
-  topology,
+  topology: staticTopology,
   labels,
   children,
   initial,
 }: BoardProps & { initial: ReturnType<typeof diagramElements> }) {
   const base = initial;
+  const { statuses } = useOpsStatus();
+  const topology = withStatuses(staticTopology, statuses);
   const [nodes, setNodes, onNodesChange] = useNodesState<DiagramNode>(
     initial.nodes,
   );
@@ -129,9 +133,18 @@ function Board({
 
   const shownNodes = nodes.map((node) => {
     const dimmed = lit ? !lit.nodes.has(node.id) : false;
-    return node.data.dimmed === dimmed
+    const status = statuses.get(node.id) ?? "unknown";
+    return node.data.dimmed === dimmed && node.data.status === status
       ? node
-      : { ...node, data: { ...node.data, dimmed } };
+      : {
+          ...node,
+          data: {
+            ...node.data,
+            dimmed,
+            status,
+            statusLabel: labels.status[status],
+          },
+        };
   });
   const shownEdges = base.edges.map((edge): Edge => {
     const dimmed = lit ? !lit.edges.has(edge.id) : false;
