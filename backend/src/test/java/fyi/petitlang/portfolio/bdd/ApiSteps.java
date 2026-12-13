@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
+import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.web.client.RestClient;
 
 /**
@@ -26,7 +27,11 @@ public class ApiSteps {
     private Response last;
 
     public ApiSteps(@Value("${local.server.port}") int port) {
-        this.client = RestClient.builder().baseUrl("http://localhost:" + port).build();
+        // The JDK client, whatever else is on the classpath: no connection pool to wait on.
+        this.client = RestClient.builder()
+                .baseUrl("http://localhost:" + port)
+                .requestFactory(new JdkClientHttpRequestFactory())
+                .build();
     }
 
     /** Sends a request and keeps the response, whatever its status. */

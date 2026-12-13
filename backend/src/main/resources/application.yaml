@@ -13,6 +13,10 @@ spring:
   mvc:
     problemdetails:
       enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
 
 server:
   port: 8080
@@ -42,3 +46,10 @@ portfolio:
     rp-id: ${WEBAUTHN_RP_ID:petitlang.fyi}
     allowed-origins: ${WEBAUTHN_ALLOWED_ORIGINS:https://petitlang.fyi}
     setup-token: ${ADMIN_SETUP_TOKEN:}
+  # Uploads go to Cloudflare R2 (S3 API); empty means uploads are off.
+  assets:
+    account-id: ${R2_ACCOUNT_ID:}
+    access-key-id: ${R2_ACCESS_KEY_ID:}
+    secret-access-key: ${R2_SECRET_ACCESS_KEY:}
+    bucket: ${R2_BUCKET:}
+    public-base-url: ${ASSETS_PUBLIC_BASE_URL:https://assets.petitlang.fyi}

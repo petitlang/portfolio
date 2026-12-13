@@ -950,6 +950,25 @@
         "required" : [ "githubHandle", "name" ],
         "type" : "object"
       },
+      "UploadedAsset" : {
+        "properties" : {
+          "contentType" : {
+            "type" : "string"
+          },
+          "key" : {
+            "type" : "string"
+          },
+          "size" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "url" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "contentType", "key", "size", "url" ],
+        "type" : "object"
+      },
       "Uptime" : {
         "properties" : {
           "days" : {
@@ -976,6 +995,40 @@
   },
   "openapi" : "3.1.0",
   "paths" : {
+    "/api/v1/admin/assets" : {
+      "post" : {
+        "operationId" : "upload",
+        "requestBody" : {
+          "content" : {
+            "multipart/form-data" : {
+              "schema" : {
+                "properties" : {
+                  "file" : {
+                    "format" : "binary",
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "file" ],
+                "type" : "object"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UploadedAsset"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "assets-admin-controller" ]
+      }
+    },
     "/api/v1/admin/csrf" : {
       "get" : {
         "operationId" : "csrf",

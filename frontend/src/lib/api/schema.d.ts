@@ -4,6 +4,22 @@
  */
 
 export interface paths {
+    "/api/v1/admin/assets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["upload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/csrf": {
         parameters: {
             query?: never;
@@ -723,6 +739,13 @@ export interface components {
             githubHandle: string | null;
             name: string;
         };
+        UploadedAsset: {
+            contentType: string;
+            key: string;
+            /** Format: int64 */
+            size: number;
+            url: string;
+        };
         Uptime: {
             /** Format: int32 */
             days: number;
@@ -739,6 +762,33 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    upload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["UploadedAsset"];
+                };
+            };
+        };
+    };
     csrf: {
         parameters: {
             query?: never;
