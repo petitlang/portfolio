@@ -1,11 +1,11 @@
 # Migrations
 
-`V1`–`V5` may still change until the first production deploy: only throwaway
-test databases have applied them so far.
+`V1`–`V5` have been frozen since the first production deploy on 2026-12-13:
+production has applied them, so never edit them (Flyway would refuse to start).
 
-From the first production deploy on, they are frozen:
-
-- every schema change is a new migration (`V6__...`);
-- stop regenerating `V2__seed_content.sql`: content then lives in the database
-  and is edited in `/admin`, so `frontend/content/*.json` is no longer the truth;
-- at the same time, drop the seed `--check` step from `.github/workflows/backend.yml`.
+- every schema change is a new migration (`V6__...`, `V7__...`);
+- content changes go in a new migration or through `/admin`: content now lives
+  in the database, so `V2__seed_content.sql` is no longer regenerated from
+  `frontend/content/*.json` and CI no longer runs the seed `--check`;
+- a content migration also updates `frontend/content/*.json`, so the fixture
+  equivalence tests keep checking the API against what the static site shows.

@@ -71,7 +71,7 @@
   },
   "ops": {
     "title": "运维面板",
-    "intro": "这个网站和我的演示项目是怎么跑起来的：Cloudflare 提供页面，隧道连到我家里的服务器，Prometheus 监控各个服务。后端上线后，这里会显示实时状态。",
+    "intro": "这个网站和我的演示项目是怎么跑起来的：Cloudflare 提供页面，隧道连到我家里的服务器，Prometheus 监控各个服务。每个服务都会显示实时状态。",
     "diagramLabel": "服务拓扑图",
     "legendTitle": "图例",
     "statusesTitle": "状态",

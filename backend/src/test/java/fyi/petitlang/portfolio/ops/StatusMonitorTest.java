@@ -92,9 +92,9 @@ class StatusMonitorTest {
         monitor.runRound();
         monitor.runRound();
 
-        // Only cloudflare and agendax have a public URL in the seed.
-        assertThat(count("select count(*) from probe_result")).isEqualTo(4);
-        assertThat(count("select count(distinct node_key) from probe_result")).isEqualTo(2);
+        // Only cloudflare, campusmart and agendax have a public URL in the seed.
+        assertThat(count("select count(*) from probe_result")).isEqualTo(6);
+        assertThat(count("select count(distinct node_key) from probe_result")).isEqualTo(3);
     }
 
     @Test

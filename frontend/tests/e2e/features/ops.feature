@@ -80,6 +80,8 @@ Feature: The ops panel shows how the services fit together
     When I open "/en/ops/"
     And I click the service "agendax-test"
     Then the "Open agendax-test" link in the details panel points to "https://agendax-test.petitlang.fyi"
+    When I click the service "CampusMart"
+    Then the "Open CampusMart" link in the details panel points to "https://ctf2.petitlang.fyi"
 
   Scenario: Choosing a service type highlights only those services
     When I open "/en/ops/"

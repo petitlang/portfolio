@@ -71,7 +71,7 @@
   },
   "ops": {
     "title": "Ops panel",
-    "intro": "How this site and my demos run: Cloudflare serves the pages, a tunnel reaches my home server, and Prometheus watches the services. Live status will appear once the API is online.",
+    "intro": "How this site and my demos run: Cloudflare serves the pages, a tunnel reaches my home server, and Prometheus watches the services. Each service shows its live status.",
     "diagramLabel": "Service diagram",
     "legendTitle": "Legend",
     "statusesTitle": "Status",

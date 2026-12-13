@@ -71,7 +71,7 @@
   },
   "ops": {
     "title": "Supervision",
-    "intro": "Comment ce site et mes démos tournent : Cloudflare sert les pages, un tunnel rejoint mon serveur maison et Prometheus surveille les services. L'état en direct s'affichera quand l'API sera en ligne.",
+    "intro": "Comment ce site et mes démos tournent : Cloudflare sert les pages, un tunnel rejoint mon serveur maison et Prometheus surveille les services. Chaque service affiche son état en direct.",
     "diagramLabel": "Schéma des services",
     "legendTitle": "Légende",
     "statusesTitle": "État",

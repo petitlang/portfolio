@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Builds the Flyway seed (V2__seed_content.sql) from frontend/content/*.json,
 // so the database starts with exactly the content the static site shows.
+// V2 has been frozen since the first production deploy on 2026-12-13: do not
+// write it again (see src/main/resources/db/migration/README.md).
 //
 //   node backend/scripts/generate-seed.mjs          write the migration
 //   node backend/scripts/generate-seed.mjs --check  exit 1 if it is out of date
