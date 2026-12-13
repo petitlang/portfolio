@@ -1,6 +1,184 @@
 {
   "components" : {
     "schemas" : {
+      "AdminEducation" : {
+        "properties" : {
+          "degree" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "detail" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "end" : {
+            "minLength" : 1,
+            "pattern" : "^\\d{4}$",
+            "type" : "string"
+          },
+          "id" : {
+            "minLength" : 1,
+            "pattern" : "^[a-z0-9-]+$",
+            "type" : "string"
+          },
+          "school" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "start" : {
+            "minLength" : 1,
+            "pattern" : "^\\d{4}$",
+            "type" : "string"
+          }
+        },
+        "required" : [ "degree", "detail", "end", "id", "school", "start" ],
+        "type" : "object"
+      },
+      "AdminExperience" : {
+        "properties" : {
+          "bullets" : {
+            "items" : {
+              "$ref" : "#/components/schemas/I18nText"
+            },
+            "minItems" : 1,
+            "type" : "array"
+          },
+          "end" : {
+            "pattern" : "^\\d{4}-\\d{2}$",
+            "type" : [ "string", "null" ]
+          },
+          "id" : {
+            "minLength" : 1,
+            "pattern" : "^[a-z0-9-]+$",
+            "type" : "string"
+          },
+          "location" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "organization" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "organizationNote" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "role" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "start" : {
+            "minLength" : 1,
+            "pattern" : "^\\d{4}-\\d{2}$",
+            "type" : "string"
+          }
+        },
+        "required" : [ "bullets", "end", "id", "location", "organization", "organizationNote", "role", "start" ],
+        "type" : "object"
+      },
+      "AdminLanguage" : {
+        "properties" : {
+          "level" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "name" : {
+            "$ref" : "#/components/schemas/I18nText"
+          }
+        },
+        "required" : [ "level", "name" ],
+        "type" : "object"
+      },
+      "AdminPhoto" : {
+        "properties" : {
+          "alt" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "src" : {
+            "minLength" : 1,
+            "pattern" : "^/\\S*$",
+            "type" : "string"
+          }
+        },
+        "required" : [ "alt", "src" ],
+        "type" : "object"
+      },
+      "AdminProfile" : {
+        "properties" : {
+          "about" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "email" : {
+            "format" : "email",
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "fullName" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "githubUrl" : {
+            "minLength" : 1,
+            "pattern" : "^https://\\S+$",
+            "type" : "string"
+          },
+          "headline" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "languages" : {
+            "items" : {
+              "$ref" : "#/components/schemas/AdminLanguage"
+            },
+            "minItems" : 1,
+            "type" : "array"
+          },
+          "linkedinUrl" : {
+            "minLength" : 1,
+            "pattern" : "^https://\\S+$",
+            "type" : "string"
+          },
+          "location" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "openTo" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "phone" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "photo" : {
+            "oneOf" : [ {
+              "$ref" : "#/components/schemas/AdminPhoto"
+            }, {
+              "type" : "null"
+            } ]
+          }
+        },
+        "required" : [ "about", "email", "fullName", "githubUrl", "headline", "languages", "linkedinUrl", "location", "openTo", "phone", "photo" ],
+        "type" : "object"
+      },
+      "AdminSkillGroup" : {
+        "properties" : {
+          "id" : {
+            "minLength" : 1,
+            "pattern" : "^[a-z0-9-]+$",
+            "type" : "string"
+          },
+          "items" : {
+            "items" : {
+              "minLength" : 1,
+              "type" : "string"
+            },
+            "minItems" : 1,
+            "type" : "array"
+          },
+          "name" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "sortOrder" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "id", "items", "name", "sortOrder" ],
+        "type" : "object"
+      },
       "Category" : {
         "enum" : [ "web", "java", "python", "ai", "embedded", "security", "distributed", "data", "devops", "testing" ],
         "type" : "string"
@@ -72,6 +250,24 @@
           }
         },
         "required" : [ "bullets", "end", "id", "location", "organization", "organizationNote", "role", "start" ],
+        "type" : "object"
+      },
+      "I18nText" : {
+        "properties" : {
+          "en" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "fr" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "zh" : {
+            "minLength" : 1,
+            "type" : "string"
+          }
+        },
+        "required" : [ "en", "fr", "zh" ],
         "type" : "object"
       },
       "Incident" : {
@@ -570,6 +766,206 @@
         "tags" : [ "admin-session-controller" ]
       }
     },
+    "/api/v1/admin/education" : {
+      "get" : {
+        "operationId" : "education",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/AdminEducation"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      },
+      "post" : {
+        "operationId" : "createEducation",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminEducation"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminEducation"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/education/{id}" : {
+      "delete" : {
+        "operationId" : "deleteEducation",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      },
+      "put" : {
+        "operationId" : "updateEducation",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminEducation"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminEducation"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/experiences" : {
+      "get" : {
+        "operationId" : "experiences",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/AdminExperience"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      },
+      "post" : {
+        "operationId" : "createExperience",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminExperience"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminExperience"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/experiences/{id}" : {
+      "delete" : {
+        "operationId" : "deleteExperience",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      },
+      "put" : {
+        "operationId" : "updateExperience",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminExperience"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminExperience"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      }
+    },
     "/api/v1/admin/me" : {
       "get" : {
         "operationId" : "me",
@@ -586,6 +982,50 @@
           }
         },
         "tags" : [ "admin-session-controller" ]
+      }
+    },
+    "/api/v1/admin/profile" : {
+      "get" : {
+        "operationId" : "profile",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminProfile"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      },
+      "put" : {
+        "operationId" : "updateProfile",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminProfile"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminProfile"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
       }
     },
     "/api/v1/admin/setup" : {
@@ -605,6 +1045,106 @@
           }
         },
         "tags" : [ "admin-session-controller" ]
+      }
+    },
+    "/api/v1/admin/skills" : {
+      "get" : {
+        "operationId" : "skills",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/AdminSkillGroup"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      },
+      "post" : {
+        "operationId" : "createSkillGroup",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminSkillGroup"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminSkillGroup"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/skills/{id}" : {
+      "delete" : {
+        "operationId" : "deleteSkillGroup",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      },
+      "put" : {
+        "operationId" : "updateSkillGroup",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminSkillGroup"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminSkillGroup"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
       }
     },
     "/api/v1/ops/incidents" : {
@@ -762,7 +1302,7 @@
     },
     "/api/v1/profile" : {
       "get" : {
-        "operationId" : "profile",
+        "operationId" : "profile_1",
         "parameters" : [ {
           "in" : "query",
           "name" : "lang",
