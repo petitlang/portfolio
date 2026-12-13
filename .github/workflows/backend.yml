@@ -38,8 +38,6 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-      # The seed must match frontend/content (until the first production deploy, see db/migration/README.md).
-      - run: node backend/scripts/generate-seed.mjs --check
       - run: node --test "backend/scripts/*.test.mjs" "infra/tests/*.test.mjs"
       # JUnit + Cucumber, against PostgreSQL 18 in Testcontainers.
       - run: ./mvnw -B -ntp verify

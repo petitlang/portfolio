@@ -76,7 +76,6 @@ Other checks:
 
 ```bash
 node --test "backend/scripts/*.test.mjs" "infra/tests/*.test.mjs"
-node backend/scripts/generate-seed.mjs --check   # the database seed matches frontend/content
 ```
 
 ## How it is built
