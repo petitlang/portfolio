@@ -23,6 +23,10 @@ public class HttpProber implements Prober {
     private final Duration timeout;
     private final HttpClient client;
 
+    public HttpProber(Duration timeout, ServiceToken accessToken) {
+        this(timeout);
+    }
+
     public HttpProber(Duration timeout) {
         this.timeout = timeout;
         this.client = HttpClient.newBuilder()

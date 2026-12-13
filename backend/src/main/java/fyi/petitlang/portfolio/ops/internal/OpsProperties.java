@@ -2,6 +2,7 @@ package fyi.petitlang.portfolio.ops.internal;
 
 import java.net.URI;
 import java.time.Duration;
+import java.util.List;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
@@ -18,5 +19,12 @@ public record OpsProperties(
         @DefaultValue("15s") Duration probeInterval,
         @DefaultValue("5s") Duration probeTimeout,
         @DefaultValue("30d") Duration retention,
-        @DefaultValue("http://portfolio-prometheus:9090") URI prometheusUrl) {
+        @DefaultValue("http://portfolio-prometheus:9090") URI prometheusUrl,
+        @DefaultValue("") String accessClientId,
+        @DefaultValue("") String accessClientSecret,
+        @DefaultValue List<String> accessHosts) {
+
+    public ServiceToken serviceToken() {
+        throw new UnsupportedOperationException("not yet");
+    }
 }
