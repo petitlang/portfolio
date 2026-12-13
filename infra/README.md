@@ -27,11 +27,15 @@ scrapes and nothing publishes.
      deletes objects under `postgres/` after 14 days.
 4. GitHub: a fine-grained token with "Contents: read and write" on `petitlang/portfolio`
    (`GITHUB_DISPATCH_TOKEN`), so saving content in `/admin` rebuilds the site.
-5. If the GHCR package is private: `docker login ghcr.io` on the server with a read-only token.
-6. Start everything: `docker compose up -d`, then `./deploy.sh <git sha>` for the API.
-7. Open `https://petitlang.fyi/admin/`, use "First visit" with `ADMIN_SETUP_TOKEN` to
+5. Demos behind Cloudflare Access (CampusMart at `ctf2.petitlang.fyi`): a service token
+   allowed by the application's Access policy (`OPS_ACCESS_CLIENT_ID`, `OPS_ACCESS_CLIENT_SECRET`),
+   so the status checks reach the demo rather than the Access login. Only the hosts in
+   `OPS_ACCESS_HOSTS` get it; without it, a check that lands on the login counts as down.
+6. If the GHCR package is private: `docker login ghcr.io` on the server with a read-only token.
+7. Start everything: `docker compose up -d`, then `./deploy.sh <git sha>` for the API.
+8. Open `https://petitlang.fyi/admin/`, use "First visit" with `ADMIN_SETUP_TOKEN` to
    register a passkey, then empty `ADMIN_SETUP_TOKEN` in `.env` and redeploy.
-8. Nightly backup, with cron:
+9. Nightly backup, with cron:
 
    ```
    0 3 * * * <checkout>/infra/backup.sh >> <checkout>/infra/backup.log 2>&1

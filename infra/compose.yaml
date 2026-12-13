@@ -32,6 +32,9 @@ services:
       R2_BUCKET: ${R2_BUCKET:-}
       ASSETS_PUBLIC_BASE_URL: ${ASSETS_PUBLIC_BASE_URL:-}
       PROMETHEUS_URL: ${PROMETHEUS_URL:-http://portfolio-prometheus:9090}
+      OPS_ACCESS_CLIENT_ID: ${OPS_ACCESS_CLIENT_ID:-}
+      OPS_ACCESS_CLIENT_SECRET: ${OPS_ACCESS_CLIENT_SECRET:-}
+      OPS_ACCESS_HOSTS: ${OPS_ACCESS_HOSTS:-}
     depends_on:
       postgres:
         condition: service_healthy

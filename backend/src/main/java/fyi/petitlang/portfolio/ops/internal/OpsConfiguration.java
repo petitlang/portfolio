@@ -23,7 +23,7 @@ class OpsConfiguration {
 
     @Bean
     Prober httpProber(OpsProperties properties) {
-        return new HttpProber(properties.probeTimeout());
+        return new HttpProber(properties.probeTimeout(), properties.serviceToken());
     }
 
     @Bean

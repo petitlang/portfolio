@@ -44,6 +44,11 @@ management:
 portfolio:
   ops:
     prometheus-url: ${PROMETHEUS_URL:http://portfolio-prometheus:9090}
+    # Cloudflare Access service token for demos behind Access, sent only to these hosts
+    # (comma-separated); an empty id or secret sends no token.
+    access-client-id: ${OPS_ACCESS_CLIENT_ID:}
+    access-client-secret: ${OPS_ACCESS_CLIENT_SECRET:}
+    access-hosts: ${OPS_ACCESS_HOSTS:}
   security:
     rp-id: ${WEBAUTHN_RP_ID:petitlang.fyi}
     allowed-origins: ${WEBAUTHN_ALLOWED_ORIGINS:https://petitlang.fyi}
