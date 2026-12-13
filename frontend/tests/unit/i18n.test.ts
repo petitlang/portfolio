@@ -34,6 +34,17 @@ describe("messages", () => {
   });
 });
 
+describe("ops panel intro", () => {
+  // The API is live: the intro must not promise live status for later.
+  test.each([
+    ["fr", fr, "quand l'API sera en ligne"],
+    ["en", en, "once the API is online"],
+    ["zh", zh, "后端上线后"],
+  ])("%s no longer says live status will come later", (_, messages, stale) => {
+    expect(messages.ops.intro).not.toContain(stale);
+  });
+});
+
 describe("category labels", () => {
   test("every category has a label in every language", () => {
     for (const messages of [fr, en, zh]) {
