@@ -41,6 +41,7 @@ function toSummary(p: ProjectRow, l: Locale): ProjectSummary {
     kind: p.kind,
     featured: p.featured,
     demoUrl: p.demoUrl,
+    demoAccess: p.demoAccess,
     opsNodeId: p.opsNodeId,
   };
 }

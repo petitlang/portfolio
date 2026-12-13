@@ -14,6 +14,7 @@ public record ProjectDetail(
         ProjectKind kind,
         boolean featured,
         @Nullable String demoUrl,
+        DemoAccess demoAccess,
         @Nullable String opsNodeId,
         String role,
         String context,

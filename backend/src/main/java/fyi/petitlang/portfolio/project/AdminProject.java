@@ -23,6 +23,8 @@ public record AdminProject(
         @NotNull ProjectKind kind,
         boolean featured,
         @Nullable @Pattern(regexp = "^(https://\\S+|/\\S*)$") String demoUrl,
+        // Required: an editor that leaves it out must not quietly open a protected demo to everyone.
+        @NotNull DemoAccess demoAccess,
         @Nullable @Pattern(regexp = Patterns.ID) String opsNodeId,
         @Valid @NotNull I18nText role,
         @Valid @NotNull I18nText context,

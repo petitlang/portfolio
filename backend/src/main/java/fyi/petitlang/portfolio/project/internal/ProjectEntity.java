@@ -38,6 +38,8 @@ public class ProjectEntity {
     String kind;
     boolean featured;
     @Nullable String demoUrl;
+    /** "public" or "on-request", as in the frontend fixtures. */
+    String demoAccess;
     /** The ops node whose status this project shows. */
     @Nullable String opsNodeKey;
     @JdbcTypeCode(SqlTypes.JSON)

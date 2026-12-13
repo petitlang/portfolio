@@ -17,6 +17,10 @@ export const CATEGORIES = [
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 
+/** Whether anyone can open a demo, or it sits behind a sign-in and access is on request. */
+export const DEMO_ACCESS = ["public", "on-request"] as const;
+export type DemoAccess = (typeof DEMO_ACCESS)[number];
+
 export interface Profile {
   fullName: string;
   headline: string;
@@ -70,6 +74,7 @@ export interface ProjectSummary {
   featured: boolean;
   /** Absolute URL, or an in-site path starting with "/" (gets the locale prefix). */
   demoUrl: string | null;
+  demoAccess: DemoAccess;
   /** The ops node whose live status this project shows, if any. */
   opsNodeId: string | null;
 }

@@ -123,9 +123,9 @@ describe("fixture ContentSource", () => {
   test("a demo is either public or on request, and says which", () => {
     const [first] = fixtureFiles.projects.data as Record<string, unknown>[];
     const { schema } = fixtureFiles.projects;
-    expect(schema.safeParse([{ ...first, demoAccess: "invite-only" }]).success).toBe(
-      false,
-    );
+    expect(
+      schema.safeParse([{ ...first, demoAccess: "invite-only" }]).success,
+    ).toBe(false);
     const { demoAccess: _demoAccess, ...unsaid } = first;
     expect(schema.safeParse([unsaid]).success).toBe(false);
   });

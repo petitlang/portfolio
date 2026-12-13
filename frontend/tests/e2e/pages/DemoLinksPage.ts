@@ -13,7 +13,11 @@ export class DemoLinksPage {
   /** A card of the live demos board, found by its title. */
   demoCard(title: string): Locator {
     return this.page.getByTestId("demo-card").filter({
-      has: this.page.getByRole("heading", { level: 3, name: title, exact: true }),
+      has: this.page.getByRole("heading", {
+        level: 3,
+        name: title,
+        exact: true,
+      }),
     });
   }
 

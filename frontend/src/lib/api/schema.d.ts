@@ -529,6 +529,7 @@ export interface components {
             categories: components["schemas"]["Category"][];
             confidential: boolean;
             context: components["schemas"]["I18nText"];
+            demoAccess: components["schemas"]["DemoAccess"];
             demoUrl: string | null;
             featured: boolean;
             kind: components["schemas"]["ProjectKind"];
@@ -567,6 +568,8 @@ export interface components {
             headerName: string;
             token: string;
         };
+        /** @enum {string} */
+        DemoAccess: "public" | "on-request";
         Education: {
             degree: string;
             detail: string;
@@ -661,6 +664,7 @@ export interface components {
             categories: components["schemas"]["Category"][];
             confidential: boolean;
             context: string;
+            demoAccess: components["schemas"]["DemoAccess"];
             demoUrl: string | null;
             featured: boolean;
             kind: components["schemas"]["ProjectKind"];
@@ -684,6 +688,7 @@ export interface components {
         };
         ProjectSummary: {
             categories: components["schemas"]["Category"][];
+            demoAccess: components["schemas"]["DemoAccess"];
             demoUrl: string | null;
             featured: boolean;
             kind: components["schemas"]["ProjectKind"];

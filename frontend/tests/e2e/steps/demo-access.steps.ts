@@ -1,6 +1,6 @@
 import { expect, type Locator } from "@playwright/test";
-import type { DemoLinksPage } from "../pages/DemoLinksPage";
 import { Then } from "../fixtures";
+import type { DemoLinksPage } from "../pages/DemoLinksPage";
 
 async function expectLock(
   demoLinks: DemoLinksPage,
@@ -24,7 +24,11 @@ Then(
   "the demo {string} opens {string} with a lock marked {string}",
   async ({ demoLinks }, demo: string, href: string, marker: string) => {
     demoLinks.around = demoLinks.demoCard(demo);
-    await expectLock(demoLinks, demoLinks.linkTo(demoLinks.around, href), marker);
+    await expectLock(
+      demoLinks,
+      demoLinks.linkTo(demoLinks.around, href),
+      marker,
+    );
   },
 );
 
