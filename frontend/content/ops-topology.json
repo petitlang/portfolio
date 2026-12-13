@@ -139,7 +139,7 @@
     {
       "id": "campusmart",
       "kind": "demo",
-      "publicUrl": null,
+      "publicUrl": "https://ctf2.petitlang.fyi",
       "position": { "x": 480, "y": 40 },
       "label": { "fr": "CampusMart", "en": "CampusMart", "zh": "CampusMart" },
       "sublabel": {

@@ -320,7 +320,7 @@
     "tags": ["Node.js", "Express", "SQLite", "Security", "CTF"],
     "kind": "live-demo",
     "featured": false,
-    "demoUrl": null,
+    "demoUrl": "https://ctf2.petitlang.fyi",
     "opsNodeId": "campusmart",
     "role": {
       "fr": "Projet de groupe du cours de sécurité logicielle à l'ISEP.",

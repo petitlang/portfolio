@@ -28,7 +28,7 @@ Feature: The home page presents Mouzheng like a professional profile
       | demo                               | status         | open link                          |
       | AgendaX · restaurant scheduling    | Status unknown | https://agendax-test.petitlang.fyi |
       | petitlang.fyi · this website       | Status unknown | /en/ops/                           |
-      | CampusMart · vulnerable shop (CTF) | Status unknown | none                               |
+      | CampusMart · vulnerable shop (CTF) | Status unknown | https://ctf2.petitlang.fyi         |
 
   Scenario: The demos board shows each demo's live status
     Given the API reports these statuses:
