@@ -111,7 +111,7 @@ describe("fixture ContentSource", () => {
   });
 
   test("getContentSource rejects unknown source", () => {
-    process.env.CONTENT_SOURCE = "api";
-    expect(() => getContentSource()).toThrow("Unknown CONTENT_SOURCE: api");
+    process.env.CONTENT_SOURCE = "nope";
+    expect(() => getContentSource()).toThrow("Unknown CONTENT_SOURCE: nope");
   });
 });
