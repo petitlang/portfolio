@@ -30,6 +30,15 @@ Feature: The home page presents Mouzheng like a professional profile
       | petitlang.fyi · this website       | Status unknown | /en/ops/                           |
       | CampusMart · vulnerable shop (CTF) | Status unknown | none                               |
 
+  Scenario: The demos board shows each demo's live status
+    Given the API reports these statuses:
+      | node    | status |
+      | agendax | up     |
+    When I open "/en/"
+    Then these demos show:
+      | demo                            | status | open link                          |
+      | AgendaX · restaurant scheduling | Up     | https://agendax-test.petitlang.fyi |
+
   Scenario: Each live demo says at a glance what kind of project it is
     When I open "/en/"
     Then the live demos carry these categories:

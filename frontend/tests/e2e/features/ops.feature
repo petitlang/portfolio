@@ -20,6 +20,21 @@ Feature: The ops panel shows how the services fit together
       | agendax-test  |
     And every service shows the status "Status unknown"
 
+  Scenario: Live statuses replace the unknown lights
+    Given the API reports these statuses:
+      | node    | status   |
+      | api     | up       |
+      | agendax | degraded |
+    When I open "/en/ops/"
+    Then the service "Spring Boot" shows the status "Up"
+    And the service "agendax-test" shows the status "Degraded"
+    And the service "PostgreSQL" shows the status "Status unknown"
+
+  Scenario: The panel says when the home server is offline
+    When I open "/en/ops/"
+    Then the page shows the notice "n100 offline: live status is unavailable."
+    And every service shows the status "Status unknown"
+
   Scenario: The legend explains every status light
     When I open "/en/ops/"
     Then the legend lists these statuses:

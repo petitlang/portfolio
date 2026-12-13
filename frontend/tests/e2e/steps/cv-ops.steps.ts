@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { Then, When } from "../fixtures";
+import { Given, Then, When } from "../fixtures";
 
 When("I download {string}", async ({ site, request }, path: string) => {
   site.lastResponse = null;
@@ -177,3 +177,29 @@ Then(
     );
   },
 );
+
+Given("the API reports these statuses:", async ({ page }, table) => {
+  const nodes = (table.hashes() as { node: string; status: string }[]).map(
+    (row) => ({ id: row.node, status: row.status }),
+  );
+  await page.route("**/api/v1/ops/status", (route) =>
+    route.fulfill({
+      json: { checkedAt: "2026-12-01T10:00:00Z", nodes },
+    }),
+  );
+});
+
+Then(
+  "the service {string} shows the status {string}",
+  async ({ ops }, name: string, status: string) => {
+    await expect(ops.service(name).getByTestId("service-status")).toHaveText(
+      status,
+    );
+  },
+);
+
+Then("the page shows the notice {string}", async ({ page }, text: string) => {
+  await expect(
+    page.getByRole("status").filter({ hasText: text }),
+  ).toBeVisible();
+});

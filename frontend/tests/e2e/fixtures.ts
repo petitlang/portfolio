@@ -9,6 +9,8 @@ type Pages = {
   home: HomePage;
   projects: ProjectsPage;
   ops: OpsPage;
+  /** Cuts the site off from the real API; scenarios answer for it when they need to. */
+  offlineApi: void;
 };
 
 /**
@@ -21,6 +23,13 @@ export const test = base.extend<Pages>({
   home: async ({ page }, use) => use(new HomePage(page)),
   projects: async ({ page }, use) => use(new ProjectsPage(page)),
   ops: async ({ page }, use) => use(new OpsPage(page)),
+  offlineApi: [
+    async ({ page }, use) => {
+      await page.route("**/api/v1/**", (route) => route.abort());
+      await use();
+    },
+    { auto: true },
+  ],
 });
 
 export const { Given, When, Then } = createBdd(test);
