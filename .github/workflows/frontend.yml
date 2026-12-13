@@ -4,11 +4,16 @@ on:
   push:
     paths:
       - "frontend/**"
+      - "contracts/**"
       - ".github/workflows/frontend.yml"
   pull_request:
     paths:
       - "frontend/**"
+      - "contracts/**"
       - ".github/workflows/frontend.yml"
+  # Sent by the API when the admin saves content: rebuild and redeploy the site.
+  repository_dispatch:
+    types: [content-changed]
 
 permissions:
   contents: read
@@ -36,6 +41,13 @@ jobs:
           cache: pnpm
           cache-dependency-path: frontend/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
+      - name: src/lib/api/schema.d.ts matches contracts/openapi.json
+        run: |
+          pnpm gen:api
+          git diff --exit-code src/lib/api/schema.d.ts || {
+            echo "::error::src/lib/api/schema.d.ts is out of date: run pnpm gen:api and commit it"
+            exit 1
+          }
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
@@ -56,7 +68,9 @@ jobs:
 
   deploy:
     needs: test
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: >-
+      (github.ref == 'refs/heads/main' && github.event_name == 'push')
+      || github.event_name == 'repository_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -73,7 +87,13 @@ jobs:
           cache: pnpm
           cache-dependency-path: frontend/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
+      # Built from the API once the repository variable CONTENT_SOURCE is "api"; fixtures until then.
+      # Live status stays off (no polling, no "offline" banner) until LIVE_STATUS is "on".
       - run: pnpm build
+        env:
+          CONTENT_SOURCE: ${{ vars.CONTENT_SOURCE || 'fixtures' }}
+          NEXT_PUBLIC_API_BASE_URL: ${{ vars.API_BASE_URL || 'https://api.petitlang.fyi' }}
+          NEXT_PUBLIC_LIVE_STATUS: ${{ vars.LIVE_STATUS || 'off' }}
       # Deploys only once the Cloudflare token has been added to the repository secrets.
       - if: env.CLOUDFLARE_API_TOKEN != ''
         run: pnpm exec wrangler deploy

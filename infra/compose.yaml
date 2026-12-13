@@ -1,0 +1,123 @@
+# petitlang.fyi on the home server: the API, its database and its monitoring.
+# Only the API publishes a port, on 127.0.0.1; Cloudflare Tunnel reaches it there.
+name: portfolio
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  api:
+    container_name: portfolio-api
+    image: ${API_IMAGE:-ghcr.io/petitlang/portfolio-api}:${API_IMAGE_TAG:-main}
+    restart: unless-stopped
+    mem_limit: 768m
+    ports:
+      - "127.0.0.1:${API_PORT:?set API_PORT in .env}:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:postgresql://portfolio-postgres:5432/${POSTGRES_DB:?}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:?}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?}
+      WEBAUTHN_RP_ID: ${WEBAUTHN_RP_ID:-petitlang.fyi}
+      WEBAUTHN_ALLOWED_ORIGINS: ${WEBAUTHN_ALLOWED_ORIGINS:-https://petitlang.fyi}
+      ADMIN_SETUP_TOKEN: ${ADMIN_SETUP_TOKEN:-}
+      GITHUB_DISPATCH_TOKEN: ${GITHUB_DISPATCH_TOKEN:-}
+      GITHUB_DISPATCH_REPO: ${GITHUB_DISPATCH_REPO:-petitlang/portfolio}
+      R2_ACCOUNT_ID: ${R2_ACCOUNT_ID:-}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
+      R2_BUCKET: ${R2_BUCKET:-}
+      ASSETS_PUBLIC_BASE_URL: ${ASSETS_PUBLIC_BASE_URL:-}
+      PROMETHEUS_URL: ${PROMETHEUS_URL:-http://portfolio-prometheus:9090}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/readyz"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 60s
+    networks: [back, monitoring]
+    logging: *logging
+
+  postgres:
+    container_name: portfolio-postgres
+    image: postgres:18
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?}
+      POSTGRES_USER: ${POSTGRES_USER:?}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    networks: [back]
+    logging: *logging
+
+  prometheus:
+    container_name: portfolio-prometheus
+    image: prom/prometheus:v3.13.7
+    restart: unless-stopped
+    mem_limit: 512m
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=30d
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    networks: [monitoring]
+    logging: *logging
+
+  node-exporter:
+    container_name: portfolio-node-exporter
+    image: prom/node-exporter:v1.13.1
+    restart: unless-stopped
+    mem_limit: 64m
+    command:
+      - --path.rootfs=/host
+    volumes:
+      - /:/host:ro,rslave
+    networks: [monitoring]
+    logging: *logging
+
+  cadvisor:
+    container_name: portfolio-cadvisor
+    image: ghcr.io/google/cadvisor:v0.61.1
+    restart: unless-stopped
+    mem_limit: 256m
+    privileged: true
+    devices:
+      - /dev/kmsg
+    command:
+      - --docker_only=true
+      - --housekeeping_interval=15s
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+    networks: [monitoring]
+    logging: *logging
+
+networks:
+  # The API and its database; a plain bridge so the API can reach the Internet
+  # (checks of public URLs, GitHub, R2). The database publishes nothing.
+  back: {}
+  # Prometheus and the exporters: no Internet at all.
+  monitoring:
+    internal: true
+
+volumes:
+  postgres-data: {}
+  prometheus-data: {}

@@ -1,14 +1,24 @@
 import { ArrowUpRight, Radio } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { StatusLed } from "@/features/ops/StatusLed";
+import { LiveStatusLed } from "@/features/ops/LiveStatusLed";
+import { OfflineBanner } from "@/features/ops/OfflineBanner";
 import { CategoryChips } from "@/features/projects/CategoryChips";
 import { Link } from "@/i18n/navigation";
 import type { Locale, NodeStatus, ProjectSummary } from "@/lib/content/types";
+
+const STATUSES: NodeStatus[] = [
+  "up",
+  "degraded",
+  "down",
+  "unknown",
+  "not-deployed",
+];
+
 import { SectionHeading } from "./SectionHeading";
 
 /**
- * The live-systems board: projects visitors can try right now. Statuses stay
- * "unknown" until the API reports them.
+ * The live-systems board: projects visitors can try right now, each with the
+ * live status of its ops node, polled from the API in the browser.
  */
 export async function DemoCards({
   projects,
@@ -19,7 +29,10 @@ export async function DemoCards({
 }) {
   const t = await getTranslations({ locale, namespace: "home" });
   const ts = await getTranslations({ locale, namespace: "status" });
-  const status: NodeStatus = "unknown";
+  const tops = await getTranslations({ locale, namespace: "ops" });
+  const statusLabels = Object.fromEntries(
+    STATUSES.map((s) => [s, ts(s)]),
+  ) as Record<NodeStatus, string>;
 
   return (
     <section aria-labelledby="live-title">
@@ -27,6 +40,7 @@ export async function DemoCards({
         {t("liveTitle")}
       </SectionHeading>
       <p className="mt-3 max-w-prose text-muted">{t("liveIntro")}</p>
+      <OfflineBanner message={tops("offline")} />
 
       <ul className="mt-6 grid gap-4 md:grid-cols-3">
         {projects.map((project) => (
@@ -36,7 +50,7 @@ export async function DemoCards({
             className="module flex flex-col p-5"
           >
             <div className="flex items-center justify-between gap-3">
-              <StatusLed status={status} label={ts(status)} />
+              <LiveStatusLed nodeId={project.opsNodeId} labels={statusLabels} />
               <span className="font-mono text-xs text-muted">
                 {project.period}
               </span>

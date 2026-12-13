@@ -1,4 +1,5 @@
 import { test as base, createBdd } from "playwright-bdd";
+import { AdminPage } from "./pages/AdminPage";
 import { HomePage } from "./pages/HomePage";
 import { OpsPage } from "./pages/OpsPage";
 import { ProjectsPage } from "./pages/ProjectsPage";
@@ -9,6 +10,9 @@ type Pages = {
   home: HomePage;
   projects: ProjectsPage;
   ops: OpsPage;
+  admin: AdminPage;
+  /** Cuts the site off from the real API; scenarios answer for it when they need to. */
+  offlineApi: undefined;
 };
 
 /**
@@ -21,6 +25,14 @@ export const test = base.extend<Pages>({
   home: async ({ page }, use) => use(new HomePage(page)),
   projects: async ({ page }, use) => use(new ProjectsPage(page)),
   ops: async ({ page }, use) => use(new OpsPage(page)),
+  admin: async ({ page }, use) => use(new AdminPage(page)),
+  offlineApi: [
+    async ({ page }, use) => {
+      await page.route("**/api/v1/**", (route) => route.abort());
+      await use(undefined);
+    },
+    { auto: true },
+  ],
 });
 
 export const { Given, When, Then } = createBdd(test);

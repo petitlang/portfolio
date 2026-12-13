@@ -8,7 +8,7 @@
 
 **Tech Stack:** Next.js 16.5、React 19.3、TypeScript、Tailwind CSS 4.3 + shadcn/ui、next-intl 4、@xyflow/react 13.1、Zod 4、Biome 2.6、Vitest 5、Playwright 1.66、pnpm、wrangler。
 
-**Spec:** 设计文档（Claude Doc，私有）https://claude.ai/artifact/7ai6Y78b44XSCT8pND2tDm ，以其中「页面结构」「技术栈」「数据模型」「项目结构」四节为准。文档含服务器细节，不放进本仓库。
+**Spec:** 设计文档（私有，不在本仓库），以其中「页面结构」「技术栈」「数据模型」「项目结构」四节为准。文档含服务器细节，不放进本仓库。
 
 ## Global Constraints
 

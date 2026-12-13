@@ -17,7 +17,8 @@
       "!test-results",
       "!playwright-report",
       "!.features-gen",
-      "!.wrangler"
+      "!.wrangler",
+      "!src/lib/api/schema.d.ts"
     ]
   },
   "formatter": {

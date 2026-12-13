@@ -3,8 +3,9 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { KINDS } from "@/features/ops/kinds";
+import { LiveStatusLed } from "@/features/ops/LiveStatusLed";
+import { OfflineBanner } from "@/features/ops/OfflineBanner";
 import { OpsBoard } from "@/features/ops/OpsBoard";
-import { StatusLed } from "@/features/ops/StatusLed";
 import { StatusLegend } from "@/features/ops/StatusLegend";
 import { getContentSource } from "@/lib/content";
 import type { Locale, NodeKind, NodeStatus } from "@/lib/content/types";
@@ -50,6 +51,7 @@ export default async function OpsPage({ params }: PageProps<"/[locale]/ops">) {
         <PageHeader icon={Activity} title={t("title")}>
           {t("intro")}
         </PageHeader>
+        <OfflineBanner message={t("offline")} />
       </div>
 
       {/* The diagram gets more width than the text column so its labels stay legible. */}
@@ -106,10 +108,7 @@ export default async function OpsPage({ params }: PageProps<"/[locale]/ops">) {
                   <p className="font-semibold">{node.label}</p>
                   <p className="text-sm text-muted">{node.sublabel}</p>
                 </div>
-                <StatusLed
-                  status={node.status}
-                  label={statusLabels[node.status]}
-                />
+                <LiveStatusLed nodeId={node.id} labels={statusLabels} />
               </li>
             ))}
           </ul>

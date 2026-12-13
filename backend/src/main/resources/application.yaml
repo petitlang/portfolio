@@ -1,0 +1,61 @@
+# Settings shared by every environment. Secrets and addresses come from
+# environment variables only (SPRING_DATASOURCE_URL, _USERNAME, _PASSWORD, ...).
+spring:
+  application:
+    name: portfolio-api
+  threads:
+    virtual:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  mvc:
+    problemdetails:
+      enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+server:
+  port: 8080
+
+# Actuator lives on its own port, which is never published; only the
+# liveness and readiness checks are also answered on the public port.
+management:
+  server:
+    port: 8081
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        liveness:
+          additional-path: "server:/livez"
+        readiness:
+          additional-path: "server:/readyz"
+
+# Admin sign-in: passkeys for petitlang.fyi; the setup token is empty (setup off) unless set.
+portfolio:
+  ops:
+    prometheus-url: ${PROMETHEUS_URL:http://portfolio-prometheus:9090}
+  security:
+    rp-id: ${WEBAUTHN_RP_ID:petitlang.fyi}
+    allowed-origins: ${WEBAUTHN_ALLOWED_ORIGINS:https://petitlang.fyi}
+    setup-token: ${ADMIN_SETUP_TOKEN:}
+  # Uploads go to Cloudflare R2 (S3 API); empty means uploads are off.
+  assets:
+    account-id: ${R2_ACCOUNT_ID:}
+    access-key-id: ${R2_ACCESS_KEY_ID:}
+    secret-access-key: ${R2_SECRET_ACCESS_KEY:}
+    bucket: ${R2_BUCKET:}
+    public-base-url: ${ASSETS_PUBLIC_BASE_URL:https://assets.petitlang.fyi}
+  # A repository_dispatch per burst of admin saves rebuilds the static site; empty token = off.
+  publish:
+    github-token: ${GITHUB_DISPATCH_TOKEN:}
+    repository: ${GITHUB_DISPATCH_REPO:petitlang/portfolio}

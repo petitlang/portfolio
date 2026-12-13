@@ -1,0 +1,7 @@
+#!/bin/sh
+# Stand-in for docker in deploy tests: records each call, and which tag is "up".
+echo "docker $* tag=${API_IMAGE_TAG:-}" >> "$STUB_LOG"
+case "$*" in
+  *"up -d api"*) echo "${API_IMAGE_TAG:-}" > "$STUB_STATE" ;;
+esac
+exit 0

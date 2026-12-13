@@ -1,0 +1,44 @@
+package fyi.petitlang.portfolio.ops;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+
+import fyi.petitlang.portfolio.TestcontainersConfiguration;
+import fyi.petitlang.portfolio.shared.Lang;
+import fyi.petitlang.portfolio.support.FixtureExpectations;
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
+import org.skyscreamer.jsonassert.JSONAssert;
+import org.skyscreamer.jsonassert.JSONCompareMode;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.context.annotation.Import;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+
+/** The ops topology API serves exactly the diagram the static site draws. */
+@SpringBootTest
+@AutoConfigureMockMvc
+@Import(TestcontainersConfiguration.class)
+@ActiveProfiles("test")
+class TopologyFixtureEquivalenceTest {
+
+    @Autowired
+    MockMvc mvc;
+
+    @ParameterizedTest
+    @EnumSource(Lang.class)
+    void topologyEqualsTheFixture(Lang lang) throws Exception {
+        var response = mvc.perform(get("/api/v1/ops/topology").param("lang", lang.name().toLowerCase(Locale.ROOT)))
+                .andReturn().getResponse();
+
+        assertThat(response.getStatus()).isEqualTo(200);
+        JSONAssert.assertEquals(
+                FixtureExpectations.opsTopology(lang).toString(),
+                response.getContentAsString(StandardCharsets.UTF_8),
+                JSONCompareMode.STRICT);
+    }
+}

@@ -1,0 +1,7 @@
+#!/bin/sh
+# Stand-in for curl in deploy tests: the API is ready unless the running tag is the bad one.
+tag=$(cat "$STUB_STATE" 2>/dev/null)
+if [ -n "${STUB_BAD_TAG:-}" ] && [ "$tag" = "$STUB_BAD_TAG" ]; then
+  exit 7
+fi
+exit 0

@@ -1,0 +1,2214 @@
+{
+  "components" : {
+    "schemas" : {
+      "AdminEdge" : {
+        "properties" : {
+          "id" : {
+            "minLength" : 1,
+            "pattern" : "^[a-z0-9-]+$",
+            "type" : "string"
+          },
+          "label" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "sortOrder" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "source" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "target" : {
+            "minLength" : 1,
+            "type" : "string"
+          }
+        },
+        "required" : [ "id", "label", "sortOrder", "source", "target" ],
+        "type" : "object"
+      },
+      "AdminEducation" : {
+        "properties" : {
+          "degree" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "detail" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "end" : {
+            "minLength" : 1,
+            "pattern" : "^\\d{4}$",
+            "type" : "string"
+          },
+          "id" : {
+            "minLength" : 1,
+            "pattern" : "^[a-z0-9-]+$",
+            "type" : "string"
+          },
+          "school" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "start" : {
+            "minLength" : 1,
+            "pattern" : "^\\d{4}$",
+            "type" : "string"
+          }
+        },
+        "required" : [ "degree", "detail", "end", "id", "school", "start" ],
+        "type" : "object"
+      },
+      "AdminExperience" : {
+        "properties" : {
+          "bullets" : {
+            "items" : {
+              "$ref" : "#/components/schemas/I18nText"
+            },
+            "minItems" : 1,
+            "type" : "array"
+          },
+          "end" : {
+            "pattern" : "^\\d{4}-\\d{2}$",
+            "type" : [ "string", "null" ]
+          },
+          "id" : {
+            "minLength" : 1,
+            "pattern" : "^[a-z0-9-]+$",
+            "type" : "string"
+          },
+          "location" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "organization" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "organizationNote" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "role" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "start" : {
+            "minLength" : 1,
+            "pattern" : "^\\d{4}-\\d{2}$",
+            "type" : "string"
+          }
+        },
+        "required" : [ "bullets", "end", "id", "location", "organization", "organizationNote", "role", "start" ],
+        "type" : "object"
+      },
+      "AdminLanguage" : {
+        "properties" : {
+          "level" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "name" : {
+            "$ref" : "#/components/schemas/I18nText"
+          }
+        },
+        "required" : [ "level", "name" ],
+        "type" : "object"
+      },
+      "AdminMetric" : {
+        "properties" : {
+          "id" : {
+            "format" : "int64",
+            "type" : [ "integer", "null" ]
+          },
+          "label" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "sortOrder" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "value" : {
+            "$ref" : "#/components/schemas/I18nText"
+          }
+        },
+        "required" : [ "id", "label", "sortOrder", "value" ],
+        "type" : "object"
+      },
+      "AdminNode" : {
+        "properties" : {
+          "containerName" : {
+            "pattern" : "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "type" : [ "string", "null" ]
+          },
+          "deployed" : {
+            "type" : "boolean"
+          },
+          "description" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "id" : {
+            "minLength" : 1,
+            "pattern" : "^[a-z0-9-]+$",
+            "type" : "string"
+          },
+          "kind" : {
+            "$ref" : "#/components/schemas/NodeKind"
+          },
+          "label" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "position" : {
+            "$ref" : "#/components/schemas/Position"
+          },
+          "publicUrl" : {
+            "pattern" : "^https://\\S+$",
+            "type" : [ "string", "null" ]
+          },
+          "sortOrder" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "sublabel" : {
+            "$ref" : "#/components/schemas/I18nText"
+          }
+        },
+        "required" : [ "containerName", "deployed", "description", "id", "kind", "label", "position", "publicUrl", "sortOrder", "sublabel" ],
+        "type" : "object"
+      },
+      "AdminPhoto" : {
+        "properties" : {
+          "alt" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "src" : {
+            "minLength" : 1,
+            "pattern" : "^/\\S*$",
+            "type" : "string"
+          }
+        },
+        "required" : [ "alt", "src" ],
+        "type" : "object"
+      },
+      "AdminProfile" : {
+        "properties" : {
+          "about" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "email" : {
+            "format" : "email",
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "fullName" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "githubUrl" : {
+            "minLength" : 1,
+            "pattern" : "^https://\\S+$",
+            "type" : "string"
+          },
+          "headline" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "languages" : {
+            "items" : {
+              "$ref" : "#/components/schemas/AdminLanguage"
+            },
+            "minItems" : 1,
+            "type" : "array"
+          },
+          "linkedinUrl" : {
+            "minLength" : 1,
+            "pattern" : "^https://\\S+$",
+            "type" : "string"
+          },
+          "location" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "openTo" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "phone" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "photo" : {
+            "oneOf" : [ {
+              "$ref" : "#/components/schemas/AdminPhoto"
+            }, {
+              "type" : "null"
+            } ]
+          }
+        },
+        "required" : [ "about", "email", "fullName", "githubUrl", "headline", "languages", "linkedinUrl", "location", "openTo", "phone", "photo" ],
+        "type" : "object"
+      },
+      "AdminProject" : {
+        "properties" : {
+          "categories" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Category"
+            },
+            "maxItems" : 3,
+            "minItems" : 1,
+            "type" : "array"
+          },
+          "confidential" : {
+            "type" : "boolean"
+          },
+          "context" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "demoUrl" : {
+            "pattern" : "^(https://\\S+|/\\S*)$",
+            "type" : [ "string", "null" ]
+          },
+          "featured" : {
+            "type" : "boolean"
+          },
+          "kind" : {
+            "$ref" : "#/components/schemas/ProjectKind"
+          },
+          "opsNodeId" : {
+            "pattern" : "^[a-z0-9-]+$",
+            "type" : [ "string", "null" ]
+          },
+          "period" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "published" : {
+            "type" : "boolean"
+          },
+          "repoUrl" : {
+            "pattern" : "^https://\\S+$",
+            "type" : [ "string", "null" ]
+          },
+          "role" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "sections" : {
+            "items" : {
+              "$ref" : "#/components/schemas/AdminSection"
+            },
+            "type" : "array"
+          },
+          "slug" : {
+            "minLength" : 1,
+            "pattern" : "^[a-z0-9-]+$",
+            "type" : "string"
+          },
+          "sortOrder" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "tagline" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "tags" : {
+            "items" : {
+              "minLength" : 1,
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "team" : {
+            "items" : {
+              "$ref" : "#/components/schemas/AdminTeamMember"
+            },
+            "type" : "array"
+          },
+          "title" : {
+            "$ref" : "#/components/schemas/I18nText"
+          }
+        },
+        "required" : [ "categories", "confidential", "context", "demoUrl", "featured", "kind", "opsNodeId", "period", "published", "repoUrl", "role", "sections", "slug", "sortOrder", "tagline", "tags", "team", "title" ],
+        "type" : "object"
+      },
+      "AdminSection" : {
+        "properties" : {
+          "heading" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "paragraphs" : {
+            "items" : {
+              "$ref" : "#/components/schemas/I18nText"
+            },
+            "minItems" : 1,
+            "type" : "array"
+          }
+        },
+        "required" : [ "heading", "paragraphs" ],
+        "type" : "object"
+      },
+      "AdminSkillGroup" : {
+        "properties" : {
+          "id" : {
+            "minLength" : 1,
+            "pattern" : "^[a-z0-9-]+$",
+            "type" : "string"
+          },
+          "items" : {
+            "items" : {
+              "minLength" : 1,
+              "type" : "string"
+            },
+            "minItems" : 1,
+            "type" : "array"
+          },
+          "name" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "sortOrder" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "id", "items", "name", "sortOrder" ],
+        "type" : "object"
+      },
+      "AdminTeamMember" : {
+        "properties" : {
+          "githubHandle" : {
+            "type" : [ "string", "null" ]
+          },
+          "name" : {
+            "minLength" : 1,
+            "type" : "string"
+          }
+        },
+        "required" : [ "githubHandle", "name" ],
+        "type" : "object"
+      },
+      "Category" : {
+        "enum" : [ "web", "java", "python", "ai", "embedded", "security", "distributed", "data", "devops", "testing" ],
+        "type" : "string"
+      },
+      "CsrfTokenResponse" : {
+        "properties" : {
+          "headerName" : {
+            "type" : "string"
+          },
+          "token" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "headerName", "token" ],
+        "type" : "object"
+      },
+      "Education" : {
+        "properties" : {
+          "degree" : {
+            "type" : "string"
+          },
+          "detail" : {
+            "type" : "string"
+          },
+          "end" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "school" : {
+            "type" : "string"
+          },
+          "start" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "degree", "detail", "end", "id", "school", "start" ],
+        "type" : "object"
+      },
+      "Experience" : {
+        "properties" : {
+          "bullets" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "end" : {
+            "type" : [ "string", "null" ]
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "location" : {
+            "type" : "string"
+          },
+          "organization" : {
+            "type" : "string"
+          },
+          "organizationNote" : {
+            "type" : "string"
+          },
+          "role" : {
+            "type" : "string"
+          },
+          "start" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "bullets", "end", "id", "location", "organization", "organizationNote", "role", "start" ],
+        "type" : "object"
+      },
+      "I18nText" : {
+        "properties" : {
+          "en" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "fr" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "zh" : {
+            "minLength" : 1,
+            "type" : "string"
+          }
+        },
+        "required" : [ "en", "fr", "zh" ],
+        "type" : "object"
+      },
+      "Incident" : {
+        "properties" : {
+          "cause" : {
+            "type" : "string"
+          },
+          "endedAt" : {
+            "format" : "date-time",
+            "type" : [ "string", "null" ]
+          },
+          "nodeId" : {
+            "type" : "string"
+          },
+          "startedAt" : {
+            "format" : "date-time",
+            "type" : "string"
+          }
+        },
+        "required" : [ "cause", "endedAt", "nodeId", "startedAt" ],
+        "type" : "object"
+      },
+      "LayoutUpdate" : {
+        "properties" : {
+          "positions" : {
+            "items" : {
+              "$ref" : "#/components/schemas/NodePosition"
+            },
+            "minItems" : 1,
+            "type" : "array"
+          }
+        },
+        "required" : [ "positions" ],
+        "type" : "object"
+      },
+      "Me" : {
+        "properties" : {
+          "username" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "username" ],
+        "type" : "object"
+      },
+      "NodeKind" : {
+        "enum" : [ "edge", "backend", "database", "monitoring", "demo", "external" ],
+        "type" : "string"
+      },
+      "NodePosition" : {
+        "properties" : {
+          "id" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "x" : {
+            "format" : "double",
+            "type" : "number"
+          },
+          "y" : {
+            "format" : "double",
+            "type" : "number"
+          }
+        },
+        "required" : [ "id", "x", "y" ],
+        "type" : "object"
+      },
+      "NodeStatus" : {
+        "enum" : [ "unknown", "up", "degraded", "down", "not-deployed" ],
+        "type" : "string"
+      },
+      "NodeStatusEntry" : {
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "status" : {
+            "$ref" : "#/components/schemas/NodeStatus"
+          }
+        },
+        "required" : [ "id", "status" ],
+        "type" : "object"
+      },
+      "OpsStatus" : {
+        "properties" : {
+          "checkedAt" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "nodes" : {
+            "items" : {
+              "$ref" : "#/components/schemas/NodeStatusEntry"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [ "checkedAt", "nodes" ],
+        "type" : "object"
+      },
+      "OpsTopology" : {
+        "properties" : {
+          "edges" : {
+            "items" : {
+              "$ref" : "#/components/schemas/ServiceEdge"
+            },
+            "type" : "array"
+          },
+          "nodes" : {
+            "items" : {
+              "$ref" : "#/components/schemas/ServiceNode"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [ "edges", "nodes" ],
+        "type" : "object"
+      },
+      "Photo" : {
+        "properties" : {
+          "alt" : {
+            "type" : "string"
+          },
+          "src" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "alt", "src" ],
+        "type" : "object"
+      },
+      "Position" : {
+        "properties" : {
+          "x" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "y" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "x", "y" ],
+        "type" : "object"
+      },
+      "Profile" : {
+        "properties" : {
+          "about" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "fullName" : {
+            "type" : "string"
+          },
+          "githubUrl" : {
+            "type" : "string"
+          },
+          "headline" : {
+            "type" : "string"
+          },
+          "languages" : {
+            "items" : {
+              "$ref" : "#/components/schemas/SpokenLanguage"
+            },
+            "type" : "array"
+          },
+          "linkedinUrl" : {
+            "type" : "string"
+          },
+          "location" : {
+            "type" : "string"
+          },
+          "openTo" : {
+            "type" : "string"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "photo" : {
+            "oneOf" : [ {
+              "$ref" : "#/components/schemas/Photo"
+            }, {
+              "type" : "null"
+            } ]
+          }
+        },
+        "required" : [ "about", "email", "fullName", "githubUrl", "headline", "languages", "linkedinUrl", "location", "openTo", "phone", "photo" ],
+        "type" : "object"
+      },
+      "ProfilePage" : {
+        "properties" : {
+          "education" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Education"
+            },
+            "type" : "array"
+          },
+          "experiences" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Experience"
+            },
+            "type" : "array"
+          },
+          "profile" : {
+            "$ref" : "#/components/schemas/Profile"
+          },
+          "skills" : {
+            "items" : {
+              "$ref" : "#/components/schemas/SkillGroup"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [ "education", "experiences", "profile", "skills" ],
+        "type" : "object"
+      },
+      "ProjectDetail" : {
+        "properties" : {
+          "categories" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Category"
+            },
+            "type" : "array"
+          },
+          "confidential" : {
+            "type" : "boolean"
+          },
+          "context" : {
+            "type" : "string"
+          },
+          "demoUrl" : {
+            "type" : [ "string", "null" ]
+          },
+          "featured" : {
+            "type" : "boolean"
+          },
+          "kind" : {
+            "$ref" : "#/components/schemas/ProjectKind"
+          },
+          "metrics" : {
+            "items" : {
+              "$ref" : "#/components/schemas/ProjectMetric"
+            },
+            "type" : "array"
+          },
+          "opsNodeId" : {
+            "type" : [ "string", "null" ]
+          },
+          "period" : {
+            "type" : "string"
+          },
+          "repoUrl" : {
+            "type" : [ "string", "null" ]
+          },
+          "role" : {
+            "type" : "string"
+          },
+          "sections" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Section"
+            },
+            "type" : "array"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "tagline" : {
+            "type" : "string"
+          },
+          "tags" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "team" : {
+            "items" : {
+              "$ref" : "#/components/schemas/TeamMember"
+            },
+            "type" : "array"
+          },
+          "title" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "categories", "confidential", "context", "demoUrl", "featured", "kind", "metrics", "opsNodeId", "period", "repoUrl", "role", "sections", "slug", "tagline", "tags", "team", "title" ],
+        "type" : "object"
+      },
+      "ProjectKind" : {
+        "enum" : [ "live-demo", "case-study" ],
+        "type" : "string"
+      },
+      "ProjectMetric" : {
+        "properties" : {
+          "label" : {
+            "type" : "string"
+          },
+          "value" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "label", "value" ],
+        "type" : "object"
+      },
+      "ProjectSummary" : {
+        "properties" : {
+          "categories" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Category"
+            },
+            "type" : "array"
+          },
+          "demoUrl" : {
+            "type" : [ "string", "null" ]
+          },
+          "featured" : {
+            "type" : "boolean"
+          },
+          "kind" : {
+            "$ref" : "#/components/schemas/ProjectKind"
+          },
+          "opsNodeId" : {
+            "type" : [ "string", "null" ]
+          },
+          "period" : {
+            "type" : "string"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "tagline" : {
+            "type" : "string"
+          },
+          "tags" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "title" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "categories", "demoUrl", "featured", "kind", "opsNodeId", "period", "slug", "tagline", "tags", "title" ],
+        "type" : "object"
+      },
+      "Section" : {
+        "properties" : {
+          "heading" : {
+            "type" : "string"
+          },
+          "paragraphs" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [ "heading", "paragraphs" ],
+        "type" : "object"
+      },
+      "Series" : {
+        "properties" : {
+          "metric" : {
+            "type" : "string"
+          },
+          "nodeId" : {
+            "type" : "string"
+          },
+          "points" : {
+            "items" : {
+              "$ref" : "#/components/schemas/SeriesPoint"
+            },
+            "type" : "array"
+          },
+          "unit" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "metric", "nodeId", "points", "unit" ],
+        "type" : "object"
+      },
+      "SeriesPoint" : {
+        "properties" : {
+          "t" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "v" : {
+            "format" : "double",
+            "type" : "number"
+          }
+        },
+        "required" : [ "t", "v" ],
+        "type" : "object"
+      },
+      "ServiceEdge" : {
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "label" : {
+            "type" : "string"
+          },
+          "source" : {
+            "type" : "string"
+          },
+          "target" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "id", "label", "source", "target" ],
+        "type" : "object"
+      },
+      "ServiceNode" : {
+        "properties" : {
+          "description" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "$ref" : "#/components/schemas/NodeKind"
+          },
+          "label" : {
+            "type" : "string"
+          },
+          "position" : {
+            "$ref" : "#/components/schemas/Position"
+          },
+          "publicUrl" : {
+            "type" : [ "string", "null" ]
+          },
+          "status" : {
+            "$ref" : "#/components/schemas/NodeStatus"
+          },
+          "sublabel" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "description", "id", "kind", "label", "position", "publicUrl", "status", "sublabel" ],
+        "type" : "object"
+      },
+      "SkillGroup" : {
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "items" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "id", "items", "name" ],
+        "type" : "object"
+      },
+      "SpokenLanguage" : {
+        "properties" : {
+          "level" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "level", "name" ],
+        "type" : "object"
+      },
+      "TeamMember" : {
+        "properties" : {
+          "githubHandle" : {
+            "type" : [ "string", "null" ]
+          },
+          "name" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "githubHandle", "name" ],
+        "type" : "object"
+      },
+      "UploadedAsset" : {
+        "properties" : {
+          "contentType" : {
+            "type" : "string"
+          },
+          "key" : {
+            "type" : "string"
+          },
+          "size" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "url" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "contentType", "key", "size", "url" ],
+        "type" : "object"
+      },
+      "Uptime" : {
+        "properties" : {
+          "days" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "nodeId" : {
+            "type" : "string"
+          },
+          "percent" : {
+            "format" : "double",
+            "type" : "number"
+          }
+        },
+        "required" : [ "days", "nodeId", "percent" ],
+        "type" : "object"
+      }
+    }
+  },
+  "info" : {
+    "description" : "Content, live service status and admin API behind https://petitlang.fyi",
+    "title" : "petitlang.fyi API",
+    "version" : "v1"
+  },
+  "openapi" : "3.1.0",
+  "paths" : {
+    "/api/v1/admin/assets" : {
+      "post" : {
+        "operationId" : "upload",
+        "requestBody" : {
+          "content" : {
+            "multipart/form-data" : {
+              "schema" : {
+                "properties" : {
+                  "file" : {
+                    "format" : "binary",
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "file" ],
+                "type" : "object"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UploadedAsset"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "assets-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/csrf" : {
+      "get" : {
+        "operationId" : "csrf",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CsrfTokenResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "admin-session-controller" ]
+      }
+    },
+    "/api/v1/admin/education" : {
+      "get" : {
+        "operationId" : "education",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/AdminEducation"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      },
+      "post" : {
+        "operationId" : "createEducation",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminEducation"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminEducation"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/education/{id}" : {
+      "delete" : {
+        "operationId" : "deleteEducation",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      },
+      "put" : {
+        "operationId" : "updateEducation",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminEducation"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminEducation"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/experiences" : {
+      "get" : {
+        "operationId" : "experiences",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/AdminExperience"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      },
+      "post" : {
+        "operationId" : "createExperience",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminExperience"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminExperience"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/experiences/{id}" : {
+      "delete" : {
+        "operationId" : "deleteExperience",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      },
+      "put" : {
+        "operationId" : "updateExperience",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminExperience"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminExperience"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/me" : {
+      "get" : {
+        "operationId" : "me",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Me"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "admin-session-controller" ]
+      }
+    },
+    "/api/v1/admin/ops/edges" : {
+      "get" : {
+        "operationId" : "edges",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/AdminEdge"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ops-admin-controller" ]
+      },
+      "post" : {
+        "operationId" : "createEdge",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminEdge"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminEdge"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "ops-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/ops/edges/{id}" : {
+      "delete" : {
+        "operationId" : "deleteEdge",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "ops-admin-controller" ]
+      },
+      "get" : {
+        "operationId" : "edge",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminEdge"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ops-admin-controller" ]
+      },
+      "put" : {
+        "operationId" : "updateEdge",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminEdge"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminEdge"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ops-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/ops/layout" : {
+      "put" : {
+        "operationId" : "saveLayout",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LayoutUpdate"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "ops-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/ops/nodes" : {
+      "get" : {
+        "operationId" : "nodes",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/AdminNode"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ops-admin-controller" ]
+      },
+      "post" : {
+        "operationId" : "createNode",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminNode"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminNode"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "ops-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/ops/nodes/{key}" : {
+      "delete" : {
+        "operationId" : "deleteNode",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "key",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "ops-admin-controller" ]
+      },
+      "get" : {
+        "operationId" : "node",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "key",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminNode"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ops-admin-controller" ]
+      },
+      "put" : {
+        "operationId" : "updateNode",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "key",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminNode"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminNode"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ops-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/profile" : {
+      "get" : {
+        "operationId" : "profile",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminProfile"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      },
+      "put" : {
+        "operationId" : "updateProfile",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminProfile"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminProfile"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/projects" : {
+      "get" : {
+        "operationId" : "projects",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/AdminProject"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "project-admin-controller" ]
+      },
+      "post" : {
+        "operationId" : "create",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminProject"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminProject"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "project-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/projects/{slug}" : {
+      "delete" : {
+        "operationId" : "delete",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "project-admin-controller" ]
+      },
+      "get" : {
+        "operationId" : "project",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminProject"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "project-admin-controller" ]
+      },
+      "put" : {
+        "operationId" : "update",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminProject"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminProject"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "project-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/projects/{slug}/metrics" : {
+      "get" : {
+        "operationId" : "metrics",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/AdminMetric"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "project-admin-controller" ]
+      },
+      "post" : {
+        "operationId" : "createMetric",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminMetric"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminMetric"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "project-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/projects/{slug}/metrics/{id}" : {
+      "delete" : {
+        "operationId" : "deleteMetric",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "project-admin-controller" ]
+      },
+      "put" : {
+        "operationId" : "updateMetric",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminMetric"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminMetric"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "project-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/setup" : {
+      "post" : {
+        "operationId" : "setup",
+        "parameters" : [ {
+          "in" : "header",
+          "name" : "X-Setup-Token",
+          "required" : false,
+          "schema" : {
+            "type" : [ "string", "null" ]
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "admin-session-controller" ]
+      }
+    },
+    "/api/v1/admin/skills" : {
+      "get" : {
+        "operationId" : "skills",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/AdminSkillGroup"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      },
+      "post" : {
+        "operationId" : "createSkillGroup",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminSkillGroup"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminSkillGroup"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/skills/{id}" : {
+      "delete" : {
+        "operationId" : "deleteSkillGroup",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      },
+      "put" : {
+        "operationId" : "updateSkillGroup",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminSkillGroup"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminSkillGroup"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "profile-admin-controller" ]
+      }
+    },
+    "/api/v1/ops/incidents" : {
+      "get" : {
+        "operationId" : "incidents",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "default" : 10,
+            "format" : "int32",
+            "maximum" : 50,
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/Incident"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ops-controller" ]
+      }
+    },
+    "/api/v1/ops/nodes/{key}/series" : {
+      "get" : {
+        "operationId" : "series",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "key",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "metric",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "range",
+          "required" : false,
+          "schema" : {
+            "default" : "24h",
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Series"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ops-controller" ]
+      }
+    },
+    "/api/v1/ops/status" : {
+      "get" : {
+        "operationId" : "status",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OpsStatus"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ops-controller" ]
+      }
+    },
+    "/api/v1/ops/topology" : {
+      "get" : {
+        "operationId" : "topology",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "lang",
+          "required" : false,
+          "schema" : {
+            "default" : "fr",
+            "enum" : [ "fr", "en", "zh" ],
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OpsTopology"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ops-controller" ]
+      }
+    },
+    "/api/v1/ops/uptime" : {
+      "get" : {
+        "operationId" : "uptime",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "days",
+          "required" : false,
+          "schema" : {
+            "default" : 30,
+            "format" : "int32",
+            "maximum" : 30,
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/Uptime"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ops-controller" ]
+      }
+    },
+    "/api/v1/profile" : {
+      "get" : {
+        "operationId" : "profile_1",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "lang",
+          "required" : false,
+          "schema" : {
+            "default" : "fr",
+            "enum" : [ "fr", "en", "zh" ],
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProfilePage"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "profile-controller" ]
+      }
+    },
+    "/api/v1/projects" : {
+      "get" : {
+        "operationId" : "list",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "lang",
+          "required" : false,
+          "schema" : {
+            "default" : "fr",
+            "enum" : [ "fr", "en", "zh" ],
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "category",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/components/schemas/Category"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/ProjectSummary"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "project-controller" ]
+      }
+    },
+    "/api/v1/projects/{slug}" : {
+      "get" : {
+        "operationId" : "detail",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "lang",
+          "required" : false,
+          "schema" : {
+            "default" : "fr",
+            "enum" : [ "fr", "en", "zh" ],
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProjectDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "project-controller" ]
+      }
+    }
+  },
+  "servers" : [ {
+    "url" : "https://api.petitlang.fyi"
+  } ]
+}
