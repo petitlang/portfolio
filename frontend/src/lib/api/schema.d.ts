@@ -4,6 +4,54 @@
  */
 
 export interface paths {
+    "/api/v1/ops/incidents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["incidents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ops/nodes/{key}/series": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["series"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ops/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["status"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/ops/topology": {
         parameters: {
             query?: never;
@@ -12,6 +60,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["topology"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ops/uptime": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["uptime"];
         put?: never;
         post?: never;
         delete?: never;
@@ -92,10 +156,27 @@ export interface components {
             role: string;
             start: string;
         };
+        Incident: {
+            cause: string;
+            /** Format: date-time */
+            endedAt: string | null;
+            nodeId: string;
+            /** Format: date-time */
+            startedAt: string;
+        };
         /** @enum {string} */
         NodeKind: "edge" | "backend" | "database" | "monitoring" | "demo" | "external";
         /** @enum {string} */
         NodeStatus: "unknown" | "up" | "degraded" | "down" | "not-deployed";
+        NodeStatusEntry: {
+            id: string;
+            status: components["schemas"]["NodeStatus"];
+        };
+        OpsStatus: {
+            /** Format: date-time */
+            checkedAt: string;
+            nodes: components["schemas"]["NodeStatusEntry"][];
+        };
         OpsTopology: {
             edges: components["schemas"]["ServiceEdge"][];
             nodes: components["schemas"]["ServiceNode"][];
@@ -168,6 +249,18 @@ export interface components {
             heading: string;
             paragraphs: string[];
         };
+        Series: {
+            metric: string;
+            nodeId: string;
+            points: components["schemas"]["SeriesPoint"][];
+            unit: string;
+        };
+        SeriesPoint: {
+            /** Format: date-time */
+            t: string;
+            /** Format: double */
+            v: number;
+        };
         ServiceEdge: {
             id: string;
             label: string;
@@ -197,6 +290,13 @@ export interface components {
             githubHandle: string | null;
             name: string;
         };
+        Uptime: {
+            /** Format: int32 */
+            days: number;
+            nodeId: string;
+            /** Format: double */
+            percent: number;
+        };
     };
     responses: never;
     parameters: never;
@@ -206,6 +306,73 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    incidents: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Incident"][];
+                };
+            };
+        };
+    };
+    series: {
+        parameters: {
+            query: {
+                metric: string;
+                range?: string;
+            };
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Series"];
+                };
+            };
+        };
+    };
+    status: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OpsStatus"];
+                };
+            };
+        };
+    };
     topology: {
         parameters: {
             query?: {
@@ -224,6 +391,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["OpsTopology"];
+                };
+            };
+        };
+    };
+    uptime: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Uptime"][];
                 };
             };
         };

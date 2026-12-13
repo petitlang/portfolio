@@ -62,6 +62,26 @@
         "required" : [ "bullets", "end", "id", "location", "organization", "organizationNote", "role", "start" ],
         "type" : "object"
       },
+      "Incident" : {
+        "properties" : {
+          "cause" : {
+            "type" : "string"
+          },
+          "endedAt" : {
+            "format" : "date-time",
+            "type" : [ "string", "null" ]
+          },
+          "nodeId" : {
+            "type" : "string"
+          },
+          "startedAt" : {
+            "format" : "date-time",
+            "type" : "string"
+          }
+        },
+        "required" : [ "cause", "endedAt", "nodeId", "startedAt" ],
+        "type" : "object"
+      },
       "NodeKind" : {
         "enum" : [ "edge", "backend", "database", "monitoring", "demo", "external" ],
         "type" : "string"
@@ -69,6 +89,34 @@
       "NodeStatus" : {
         "enum" : [ "unknown", "up", "degraded", "down", "not-deployed" ],
         "type" : "string"
+      },
+      "NodeStatusEntry" : {
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "status" : {
+            "$ref" : "#/components/schemas/NodeStatus"
+          }
+        },
+        "required" : [ "id", "status" ],
+        "type" : "object"
+      },
+      "OpsStatus" : {
+        "properties" : {
+          "checkedAt" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "nodes" : {
+            "items" : {
+              "$ref" : "#/components/schemas/NodeStatusEntry"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [ "checkedAt", "nodes" ],
+        "type" : "object"
       },
       "OpsTopology" : {
         "properties" : {
@@ -326,6 +374,41 @@
         "required" : [ "heading", "paragraphs" ],
         "type" : "object"
       },
+      "Series" : {
+        "properties" : {
+          "metric" : {
+            "type" : "string"
+          },
+          "nodeId" : {
+            "type" : "string"
+          },
+          "points" : {
+            "items" : {
+              "$ref" : "#/components/schemas/SeriesPoint"
+            },
+            "type" : "array"
+          },
+          "unit" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "metric", "nodeId", "points", "unit" ],
+        "type" : "object"
+      },
+      "SeriesPoint" : {
+        "properties" : {
+          "t" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "v" : {
+            "format" : "double",
+            "type" : "number"
+          }
+        },
+        "required" : [ "t", "v" ],
+        "type" : "object"
+      },
       "ServiceEdge" : {
         "properties" : {
           "id" : {
@@ -415,6 +498,23 @@
         },
         "required" : [ "githubHandle", "name" ],
         "type" : "object"
+      },
+      "Uptime" : {
+        "properties" : {
+          "days" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "nodeId" : {
+            "type" : "string"
+          },
+          "percent" : {
+            "format" : "double",
+            "type" : "number"
+          }
+        },
+        "required" : [ "days", "nodeId", "percent" ],
+        "type" : "object"
       }
     }
   },
@@ -425,6 +525,98 @@
   },
   "openapi" : "3.1.0",
   "paths" : {
+    "/api/v1/ops/incidents" : {
+      "get" : {
+        "operationId" : "incidents",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "default" : 10,
+            "format" : "int32",
+            "maximum" : 50,
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/Incident"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ops-controller" ]
+      }
+    },
+    "/api/v1/ops/nodes/{key}/series" : {
+      "get" : {
+        "operationId" : "series",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "key",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "metric",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "range",
+          "required" : false,
+          "schema" : {
+            "default" : "24h",
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Series"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ops-controller" ]
+      }
+    },
+    "/api/v1/ops/status" : {
+      "get" : {
+        "operationId" : "status",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OpsStatus"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ops-controller" ]
+      }
+    },
     "/api/v1/ops/topology" : {
       "get" : {
         "operationId" : "topology",
@@ -444,6 +636,39 @@
               "*/*" : {
                 "schema" : {
                   "$ref" : "#/components/schemas/OpsTopology"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ops-controller" ]
+      }
+    },
+    "/api/v1/ops/uptime" : {
+      "get" : {
+        "operationId" : "uptime",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "days",
+          "required" : false,
+          "schema" : {
+            "default" : 30,
+            "format" : "int32",
+            "maximum" : 30,
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/Uptime"
+                  },
+                  "type" : "array"
                 }
               }
             },

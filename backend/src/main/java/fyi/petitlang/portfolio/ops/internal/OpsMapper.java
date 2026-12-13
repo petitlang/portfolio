@@ -1,5 +1,6 @@
 package fyi.petitlang.portfolio.ops.internal;
 
+import fyi.petitlang.portfolio.ops.Incident;
 import fyi.petitlang.portfolio.ops.NodeKind;
 import fyi.petitlang.portfolio.ops.NodeStatus;
 import fyi.petitlang.portfolio.ops.Position;
@@ -27,5 +28,9 @@ public final class OpsMapper {
 
     public static ServiceEdge toEdge(OpsEdgeEntity e, Lang lang) {
         return new ServiceEdge(e.id, e.source, e.target, e.label.in(lang));
+    }
+
+    public static Incident toIncident(IncidentEntity e) {
+        return new Incident(e.nodeKey, e.startedAt, e.endedAt, e.cause);
     }
 }

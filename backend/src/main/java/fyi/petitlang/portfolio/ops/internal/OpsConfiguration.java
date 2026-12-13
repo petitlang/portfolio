@@ -15,6 +15,12 @@ class OpsConfiguration {
 
     private static final Duration PROMETHEUS_TIMEOUT = Duration.ofSeconds(3);
 
+    /** Metric series cost Prometheus queries: 30 a minute per visitor. */
+    @Bean
+    RateLimiter seriesRateLimiter() {
+        return new RateLimiter(30, Duration.ofMinutes(1));
+    }
+
     @Bean
     Prober httpProber(OpsProperties properties) {
         return new HttpProber(properties.probeTimeout());
