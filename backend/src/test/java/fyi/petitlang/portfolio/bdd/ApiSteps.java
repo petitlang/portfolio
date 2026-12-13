@@ -51,6 +51,25 @@ public class ApiSteps {
         send(HttpMethod.GET, path, new HttpHeaders(), null);
     }
 
+    @When("I GET {string} {int} times with header {string} set to {string}")
+    public void iGetTimesWithHeader(String path, int times, String header, String value) {
+        var headers = new HttpHeaders();
+        headers.add(header, value);
+        for (int i = 0; i < times; i++) {
+            send(HttpMethod.GET, path, headers, null);
+        }
+    }
+
+    @Then("the response header {string} is {string}")
+    public void theResponseHeaderIs(String header, String expected) {
+        assertThat(last.headers().getFirst(header)).as(header).isEqualTo(expected);
+    }
+
+    @Then("the response has a {string} header")
+    public void theResponseHasAHeader(String header) {
+        assertThat(last.headers().getFirst(header)).as(header).isNotBlank();
+    }
+
     @Then("the response status is {int}")
     public void theResponseStatusIs(int status) {
         assertThat(last.status()).as("status of %s", last.body()).isEqualTo(status);
