@@ -14,7 +14,10 @@ import java.time.Duration;
 import java.util.concurrent.Executors;
 import javax.net.ssl.SSLException;
 
-/** Checks a URL with one GET; 200–399 is a success, redirects are not followed. */
+/**
+ * Checks a URL with one GET; 200–399 is a success, redirects are not followed,
+ * except that a redirect to the Cloudflare Access login is a failure.
+ */
 public class HttpProber implements Prober {
 
     private final Duration timeout;
@@ -38,7 +41,11 @@ public class HttpProber implements Prober {
                     .header("User-Agent", "petitlang-status")
                     .GET()
                     .build();
-            int status = client.send(request, HttpResponse.BodyHandlers.discarding()).statusCode();
+            var response = client.send(request, HttpResponse.BodyHandlers.discarding());
+            int status = response.statusCode();
+            if (status >= 300 && status < 400 && toAccessLogin(response)) {
+                return new ProbeOutcome(false, since(started), status, "access login");
+            }
             boolean ok = status >= 200 && status < 400;
             return new ProbeOutcome(ok, since(started), status, ok ? null : "HTTP " + status);
         } catch (InterruptedException e) {
@@ -47,6 +54,18 @@ public class HttpProber implements Prober {
         } catch (IOException | RuntimeException e) {
             return new ProbeOutcome(false, since(started), null, reason(e));
         }
+    }
+
+    /** Cloudflare Access sends visitors without a session to its login page: the service was never reached. */
+    private static boolean toAccessLogin(HttpResponse<?> response) {
+        return response.headers().firstValue("Location").map(location -> {
+            try {
+                String host = URI.create(location).getHost();
+                return host != null && host.endsWith(".cloudflareaccess.com");
+            } catch (IllegalArgumentException e) {
+                return false;
+            }
+        }).orElse(false);
     }
 
     private static Duration since(long started) {
