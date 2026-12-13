@@ -72,6 +72,13 @@ describe("admin forms", () => {
     ).toBe("on-request");
   });
 
+  // The list shows its first option when the value is empty: saving must send that option.
+  test("a new project's choices start at the option the form shows", () => {
+    const form = toFormValues("projects", {});
+    expect(form.kind).toBe("live-demo");
+    expect(form.demoAccess).toBe("public");
+  });
+
   test("an empty optional field means null", () => {
     const form = toFormValues("experiences", experience[0]);
     form.end = "";
