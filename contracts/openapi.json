@@ -1,6 +1,32 @@
 {
   "components" : {
     "schemas" : {
+      "AdminEdge" : {
+        "properties" : {
+          "id" : {
+            "minLength" : 1,
+            "pattern" : "^[a-z0-9-]+$",
+            "type" : "string"
+          },
+          "label" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "sortOrder" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "source" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "target" : {
+            "minLength" : 1,
+            "type" : "string"
+          }
+        },
+        "required" : [ "id", "label", "sortOrder", "source", "target" ],
+        "type" : "object"
+      },
       "AdminEducation" : {
         "properties" : {
           "degree" : {
@@ -102,6 +128,47 @@
           }
         },
         "required" : [ "id", "label", "sortOrder", "value" ],
+        "type" : "object"
+      },
+      "AdminNode" : {
+        "properties" : {
+          "containerName" : {
+            "pattern" : "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+            "type" : [ "string", "null" ]
+          },
+          "deployed" : {
+            "type" : "boolean"
+          },
+          "description" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "id" : {
+            "minLength" : 1,
+            "pattern" : "^[a-z0-9-]+$",
+            "type" : "string"
+          },
+          "kind" : {
+            "$ref" : "#/components/schemas/NodeKind"
+          },
+          "label" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "position" : {
+            "$ref" : "#/components/schemas/Position"
+          },
+          "publicUrl" : {
+            "pattern" : "^https://\\S+$",
+            "type" : [ "string", "null" ]
+          },
+          "sortOrder" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "sublabel" : {
+            "$ref" : "#/components/schemas/I18nText"
+          }
+        },
+        "required" : [ "containerName", "deployed", "description", "id", "kind", "label", "position", "publicUrl", "sortOrder", "sublabel" ],
         "type" : "object"
       },
       "AdminPhoto" : {
@@ -420,6 +487,19 @@
         "required" : [ "cause", "endedAt", "nodeId", "startedAt" ],
         "type" : "object"
       },
+      "LayoutUpdate" : {
+        "properties" : {
+          "positions" : {
+            "items" : {
+              "$ref" : "#/components/schemas/NodePosition"
+            },
+            "minItems" : 1,
+            "type" : "array"
+          }
+        },
+        "required" : [ "positions" ],
+        "type" : "object"
+      },
       "Me" : {
         "properties" : {
           "username" : {
@@ -432,6 +512,24 @@
       "NodeKind" : {
         "enum" : [ "edge", "backend", "database", "monitoring", "demo", "external" ],
         "type" : "string"
+      },
+      "NodePosition" : {
+        "properties" : {
+          "id" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "x" : {
+            "format" : "double",
+            "type" : "number"
+          },
+          "y" : {
+            "format" : "double",
+            "type" : "number"
+          }
+        },
+        "required" : [ "id", "x", "y" ],
+        "type" : "object"
       },
       "NodeStatus" : {
         "enum" : [ "unknown", "up", "degraded", "down", "not-deployed" ],
@@ -1112,6 +1210,275 @@
           }
         },
         "tags" : [ "admin-session-controller" ]
+      }
+    },
+    "/api/v1/admin/ops/edges" : {
+      "get" : {
+        "operationId" : "edges",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/AdminEdge"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ops-admin-controller" ]
+      },
+      "post" : {
+        "operationId" : "createEdge",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminEdge"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminEdge"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "ops-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/ops/edges/{id}" : {
+      "delete" : {
+        "operationId" : "deleteEdge",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "ops-admin-controller" ]
+      },
+      "get" : {
+        "operationId" : "edge",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminEdge"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ops-admin-controller" ]
+      },
+      "put" : {
+        "operationId" : "updateEdge",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminEdge"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminEdge"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ops-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/ops/layout" : {
+      "put" : {
+        "operationId" : "saveLayout",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LayoutUpdate"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "ops-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/ops/nodes" : {
+      "get" : {
+        "operationId" : "nodes",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/AdminNode"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ops-admin-controller" ]
+      },
+      "post" : {
+        "operationId" : "createNode",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminNode"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminNode"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "ops-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/ops/nodes/{key}" : {
+      "delete" : {
+        "operationId" : "deleteNode",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "key",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "ops-admin-controller" ]
+      },
+      "get" : {
+        "operationId" : "node",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "key",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminNode"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ops-admin-controller" ]
+      },
+      "put" : {
+        "operationId" : "updateNode",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "key",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminNode"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminNode"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ops-admin-controller" ]
       }
     },
     "/api/v1/admin/profile" : {
