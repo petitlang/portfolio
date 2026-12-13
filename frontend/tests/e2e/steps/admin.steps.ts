@@ -4,6 +4,13 @@ import { Given, Then, When } from "../fixtures";
 
 const CSRF = "csrf-test-token";
 const profile = JSON.parse(readFileSync("content/profile.json", "utf8"));
+/** Projects as the admin API lists them: the content file without metrics, all published. */
+const adminProjects = (
+  JSON.parse(readFileSync("content/projects.json", "utf8")) as Record<
+    string,
+    unknown
+  >[]
+).map(({ metrics: _metrics, ...project }) => ({ ...project, published: true }));
 
 Then("the page asks search engines not to index it", async ({ page }) => {
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
@@ -49,7 +56,33 @@ Given("the admin API answers as signed in", async ({ page, admin }) => {
     }
     return route.fulfill({ json: admin.savedProfile.body });
   });
+  await page.route("**/api/v1/admin/projects", (route) =>
+    route.fulfill({ json: adminProjects }),
+  );
+  await page.route("**/api/v1/admin/projects/*", (route) => {
+    admin.savedProject = route.request().postDataJSON();
+    return route.fulfill({ json: admin.savedProject });
+  });
 });
+
+When("I edit the project {string}", async ({ admin }, title: string) => {
+  await admin.editProject(title);
+});
+
+Then(
+  "the {string} field reads {string}",
+  async ({ admin }, label: string, value: string) => {
+    await expect(admin.field(label)).toHaveValue(value);
+  },
+);
+
+Then(
+  "the admin API received a project whose {string} is {string}",
+  async ({ admin }, key: string, value: string) => {
+    await expect.poll(() => admin.savedProject).not.toBeNull();
+    expect((admin.savedProject as Record<string, unknown>)[key]).toBe(value);
+  },
+);
 
 Given(
   "the admin API refuses profile saves because {string} {string}",

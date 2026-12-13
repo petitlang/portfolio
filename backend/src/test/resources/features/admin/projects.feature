@@ -12,6 +12,18 @@ Feature: The admin manages projects and their metrics
     When I GET "/api/v1/projects/campusmart?lang=en"
     Then the response is a problem with status 404 and title "Not Found"
 
+  Scenario: The admin opens a protected demo to everyone
+    When I set "$.demoAccess" to "public" in "/api/v1/admin/projects/campusmart" as the admin
+    Then the response status is 200
+    When I GET "/api/v1/projects/campusmart?lang=en"
+    Then the JSON at "$.demoAccess" is "public"
+
+  Scenario: A demo is either public or on request
+    When I set "$.demoAccess" to "invite-only" in "/api/v1/admin/projects/campusmart" as the admin
+    Then the response is a problem with status 400 and title "Bad Request"
+    When I GET "/api/v1/projects/campusmart?lang=en"
+    Then the JSON at "$.demoAccess" is "on-request"
+
   Scenario: A confidential project cannot link a repository
     When I set "$.repoUrl" to "https://github.com/petitlang/secret" in "/api/v1/admin/projects/gogodgo" as the admin
     Then the response is a problem with status 400 and title "Bad Request"

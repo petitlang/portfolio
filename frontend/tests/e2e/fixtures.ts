@@ -1,5 +1,6 @@
 import { test as base, createBdd } from "playwright-bdd";
 import { AdminPage } from "./pages/AdminPage";
+import { DemoLinksPage } from "./pages/DemoLinksPage";
 import { HomePage } from "./pages/HomePage";
 import { OpsPage } from "./pages/OpsPage";
 import { ProjectsPage } from "./pages/ProjectsPage";
@@ -11,6 +12,7 @@ type Pages = {
   projects: ProjectsPage;
   ops: OpsPage;
   admin: AdminPage;
+  demoLinks: DemoLinksPage;
   /** Cuts the site off from the real API; scenarios answer for it when they need to. */
   offlineApi: undefined;
 };
@@ -26,6 +28,7 @@ export const test = base.extend<Pages>({
   projects: async ({ page }, use) => use(new ProjectsPage(page)),
   ops: async ({ page }, use) => use(new OpsPage(page)),
   admin: async ({ page }, use) => use(new AdminPage(page)),
+  demoLinks: async ({ page }, use) => use(new DemoLinksPage(page)),
   offlineApi: [
     async ({ page }, use) => {
       await page.route("**/api/v1/**", (route) => route.abort());
