@@ -1,0 +1,561 @@
+{
+  "components" : {
+    "schemas" : {
+      "Category" : {
+        "enum" : [ "web", "java", "python", "ai", "embedded", "security", "distributed", "data", "devops", "testing" ],
+        "type" : [ "string", "null" ]
+      },
+      "Education" : {
+        "properties" : {
+          "degree" : {
+            "type" : "string"
+          },
+          "detail" : {
+            "type" : "string"
+          },
+          "end" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "school" : {
+            "type" : "string"
+          },
+          "start" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "degree", "detail", "end", "id", "school", "start" ],
+        "type" : "object"
+      },
+      "Experience" : {
+        "properties" : {
+          "bullets" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "end" : {
+            "type" : [ "string", "null" ]
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "location" : {
+            "type" : "string"
+          },
+          "organization" : {
+            "type" : "string"
+          },
+          "organizationNote" : {
+            "type" : "string"
+          },
+          "role" : {
+            "type" : "string"
+          },
+          "start" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "bullets", "end", "id", "location", "organization", "organizationNote", "role", "start" ],
+        "type" : "object"
+      },
+      "NodeKind" : {
+        "enum" : [ "edge", "backend", "database", "monitoring", "demo", "external" ],
+        "type" : "string"
+      },
+      "NodeStatus" : {
+        "enum" : [ "unknown", "up", "degraded", "down", "not-deployed" ],
+        "type" : "string"
+      },
+      "OpsTopology" : {
+        "properties" : {
+          "edges" : {
+            "items" : {
+              "$ref" : "#/components/schemas/ServiceEdge"
+            },
+            "type" : "array"
+          },
+          "nodes" : {
+            "items" : {
+              "$ref" : "#/components/schemas/ServiceNode"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [ "edges", "nodes" ],
+        "type" : "object"
+      },
+      "Photo" : {
+        "properties" : {
+          "alt" : {
+            "type" : "string"
+          },
+          "src" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "alt", "src" ],
+        "type" : "object"
+      },
+      "Position" : {
+        "properties" : {
+          "x" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "y" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "x", "y" ],
+        "type" : "object"
+      },
+      "Profile" : {
+        "properties" : {
+          "about" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "fullName" : {
+            "type" : "string"
+          },
+          "githubUrl" : {
+            "type" : "string"
+          },
+          "headline" : {
+            "type" : "string"
+          },
+          "languages" : {
+            "items" : {
+              "$ref" : "#/components/schemas/SpokenLanguage"
+            },
+            "type" : "array"
+          },
+          "linkedinUrl" : {
+            "type" : "string"
+          },
+          "location" : {
+            "type" : "string"
+          },
+          "openTo" : {
+            "type" : "string"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "photo" : {
+            "oneOf" : [ {
+              "$ref" : "#/components/schemas/Photo"
+            }, {
+              "type" : "null"
+            } ]
+          }
+        },
+        "required" : [ "about", "email", "fullName", "githubUrl", "headline", "languages", "linkedinUrl", "location", "openTo", "phone", "photo" ],
+        "type" : "object"
+      },
+      "ProfilePage" : {
+        "properties" : {
+          "education" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Education"
+            },
+            "type" : "array"
+          },
+          "experiences" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Experience"
+            },
+            "type" : "array"
+          },
+          "profile" : {
+            "$ref" : "#/components/schemas/Profile"
+          },
+          "skills" : {
+            "items" : {
+              "$ref" : "#/components/schemas/SkillGroup"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [ "education", "experiences", "profile", "skills" ],
+        "type" : "object"
+      },
+      "ProjectDetail" : {
+        "properties" : {
+          "categories" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Category"
+            },
+            "type" : "array"
+          },
+          "confidential" : {
+            "type" : "boolean"
+          },
+          "context" : {
+            "type" : "string"
+          },
+          "demoUrl" : {
+            "type" : [ "string", "null" ]
+          },
+          "featured" : {
+            "type" : "boolean"
+          },
+          "kind" : {
+            "$ref" : "#/components/schemas/ProjectKind"
+          },
+          "metrics" : {
+            "items" : {
+              "$ref" : "#/components/schemas/ProjectMetric"
+            },
+            "type" : "array"
+          },
+          "period" : {
+            "type" : "string"
+          },
+          "repoUrl" : {
+            "type" : [ "string", "null" ]
+          },
+          "role" : {
+            "type" : "string"
+          },
+          "sections" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Section"
+            },
+            "type" : "array"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "tagline" : {
+            "type" : "string"
+          },
+          "tags" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "team" : {
+            "items" : {
+              "$ref" : "#/components/schemas/TeamMember"
+            },
+            "type" : "array"
+          },
+          "title" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "categories", "confidential", "context", "demoUrl", "featured", "kind", "metrics", "period", "repoUrl", "role", "sections", "slug", "tagline", "tags", "team", "title" ],
+        "type" : "object"
+      },
+      "ProjectKind" : {
+        "enum" : [ "live-demo", "case-study" ],
+        "type" : "string"
+      },
+      "ProjectMetric" : {
+        "properties" : {
+          "label" : {
+            "type" : "string"
+          },
+          "value" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "label", "value" ],
+        "type" : "object"
+      },
+      "ProjectSummary" : {
+        "properties" : {
+          "categories" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Category"
+            },
+            "type" : "array"
+          },
+          "demoUrl" : {
+            "type" : [ "string", "null" ]
+          },
+          "featured" : {
+            "type" : "boolean"
+          },
+          "kind" : {
+            "$ref" : "#/components/schemas/ProjectKind"
+          },
+          "period" : {
+            "type" : "string"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "tagline" : {
+            "type" : "string"
+          },
+          "tags" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "title" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "categories", "demoUrl", "featured", "kind", "period", "slug", "tagline", "tags", "title" ],
+        "type" : "object"
+      },
+      "Section" : {
+        "properties" : {
+          "heading" : {
+            "type" : "string"
+          },
+          "paragraphs" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [ "heading", "paragraphs" ],
+        "type" : "object"
+      },
+      "ServiceEdge" : {
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "label" : {
+            "type" : "string"
+          },
+          "source" : {
+            "type" : "string"
+          },
+          "target" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "id", "label", "source", "target" ],
+        "type" : "object"
+      },
+      "ServiceNode" : {
+        "properties" : {
+          "description" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "$ref" : "#/components/schemas/NodeKind"
+          },
+          "label" : {
+            "type" : "string"
+          },
+          "position" : {
+            "$ref" : "#/components/schemas/Position"
+          },
+          "publicUrl" : {
+            "type" : [ "string", "null" ]
+          },
+          "status" : {
+            "$ref" : "#/components/schemas/NodeStatus"
+          },
+          "sublabel" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "description", "id", "kind", "label", "position", "publicUrl", "status", "sublabel" ],
+        "type" : "object"
+      },
+      "SkillGroup" : {
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "items" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "id", "items", "name" ],
+        "type" : "object"
+      },
+      "SpokenLanguage" : {
+        "properties" : {
+          "level" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "level", "name" ],
+        "type" : "object"
+      },
+      "TeamMember" : {
+        "properties" : {
+          "githubHandle" : {
+            "type" : [ "string", "null" ]
+          },
+          "name" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "githubHandle", "name" ],
+        "type" : "object"
+      }
+    }
+  },
+  "info" : {
+    "description" : "Content, live service status and admin API behind https://petitlang.fyi",
+    "title" : "petitlang.fyi API",
+    "version" : "v1"
+  },
+  "openapi" : "3.1.0",
+  "paths" : {
+    "/api/v1/ops/topology" : {
+      "get" : {
+        "operationId" : "topology",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "lang",
+          "required" : false,
+          "schema" : {
+            "default" : "fr",
+            "enum" : [ "fr", "en", "zh" ],
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OpsTopology"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "ops-controller" ]
+      }
+    },
+    "/api/v1/profile" : {
+      "get" : {
+        "operationId" : "profile",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "lang",
+          "required" : false,
+          "schema" : {
+            "default" : "fr",
+            "enum" : [ "fr", "en", "zh" ],
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProfilePage"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "profile-controller" ]
+      }
+    },
+    "/api/v1/projects" : {
+      "get" : {
+        "operationId" : "list",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "lang",
+          "required" : false,
+          "schema" : {
+            "default" : "fr",
+            "enum" : [ "fr", "en", "zh" ],
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "category",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/components/schemas/Category"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/ProjectSummary"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "project-controller" ]
+      }
+    },
+    "/api/v1/projects/{slug}" : {
+      "get" : {
+        "operationId" : "detail",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "lang",
+          "required" : false,
+          "schema" : {
+            "default" : "fr",
+            "enum" : [ "fr", "en", "zh" ],
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProjectDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "project-controller" ]
+      }
+    }
+  },
+  "servers" : [ {
+    "url" : "https://api.petitlang.fyi"
+  } ]
+}

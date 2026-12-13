@@ -1,10 +1,12 @@
 package fyi.petitlang.portfolio.project;
 
 import com.fasterxml.jackson.annotation.JsonValue;
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
 /** What kind of project something is; mirrors {@code CATEGORIES} in frontend/src/lib/content/types.ts. */
+@Schema(enumAsRef = true)
 public enum Category {
     WEB("web"),
     JAVA("java"),

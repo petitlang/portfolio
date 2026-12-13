@@ -1,9 +1,11 @@
 package fyi.petitlang.portfolio.project;
 
 import com.fasterxml.jackson.annotation.JsonValue;
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.Arrays;
 
 /** A demo visitors can open, or a write-up of past work. */
+@Schema(enumAsRef = true)
 public enum ProjectKind {
     LIVE_DEMO("live-demo"),
     CASE_STUDY("case-study");

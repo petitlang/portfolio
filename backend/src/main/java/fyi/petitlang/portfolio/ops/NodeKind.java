@@ -1,9 +1,11 @@
 package fyi.petitlang.portfolio.ops;
 
 import com.fasterxml.jackson.annotation.JsonValue;
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.Arrays;
 
 /** What role a service plays in the diagram; mirrors {@code NodeKind} in types.ts. */
+@Schema(enumAsRef = true)
 public enum NodeKind {
     EDGE("edge"),
     BACKEND("backend"),
