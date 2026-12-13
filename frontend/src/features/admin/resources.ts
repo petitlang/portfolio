@@ -284,6 +284,13 @@ export function toFormValues(name: ResourceName, item: unknown): FormValues {
       case "json":
         form[field.path] = JSON.stringify(value ?? null, null, 2);
         break;
+      case "select":
+        // An empty list shows its first option: start from that option, so a save sends it.
+        form[field.path] =
+          value === null || value === undefined
+            ? (field.options?.[0] ?? "")
+            : String(value);
+        break;
       default:
         form[field.path] =
           value === null || value === undefined ? "" : String(value);
