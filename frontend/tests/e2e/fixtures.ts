@@ -5,6 +5,7 @@ import { HomePage } from "./pages/HomePage";
 import { OpsPage } from "./pages/OpsPage";
 import { ProjectsPage } from "./pages/ProjectsPage";
 import { SitePage } from "./pages/SitePage";
+import { TabIconsPage } from "./pages/TabIconsPage";
 
 type Pages = {
   site: SitePage;
@@ -13,6 +14,7 @@ type Pages = {
   ops: OpsPage;
   admin: AdminPage;
   demoLinks: DemoLinksPage;
+  tabIcons: TabIconsPage;
   /** Cuts the site off from the real API; scenarios answer for it when they need to. */
   offlineApi: undefined;
 };
@@ -29,6 +31,7 @@ export const test = base.extend<Pages>({
   ops: async ({ page }, use) => use(new OpsPage(page)),
   admin: async ({ page }, use) => use(new AdminPage(page)),
   demoLinks: async ({ page }, use) => use(new DemoLinksPage(page)),
+  tabIcons: async ({ page }, use) => use(new TabIconsPage(page)),
   offlineApi: [
     async ({ page }, use) => {
       await page.route("**/api/v1/**", (route) => route.abort());
