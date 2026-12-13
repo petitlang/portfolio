@@ -45,6 +45,25 @@ describe("ops panel intro", () => {
   });
 });
 
+describe("demos on request", () => {
+  test.each([
+    [
+      "fr",
+      fr,
+      "Accès sur demande",
+      "Démo protégée : écrivez-moi pour obtenir un accès.",
+    ],
+    ["en", en, "Access on request", "Protected demo: email me for access."],
+    ["zh", zh, "需申请访问", "受保护的演示：发邮件给我获取访问权限。"],
+  ])(
+    "%s marks the demo and says how to ask for access",
+    (_, messages, marker, note) => {
+      expect(messages).toHaveProperty("demoAccess.onRequest", marker);
+      expect(messages).toHaveProperty("demoAccess.note", note);
+    },
+  );
+});
+
 describe("category labels", () => {
   test("every category has a label in every language", () => {
     for (const messages of [fr, en, zh]) {

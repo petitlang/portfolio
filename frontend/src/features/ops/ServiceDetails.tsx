@@ -7,6 +7,7 @@ import {
   MousePointerClick,
   X,
 } from "lucide-react";
+import { AccessLock } from "@/features/projects/DemoAccess";
 import type { NodeKind, NodeStatus, ServiceNode } from "@/lib/content/types";
 import type { Connection } from "./explore";
 import { KIND_COLOR } from "./kinds";
@@ -20,6 +21,8 @@ export type DetailsLabels = {
   to: string;
   /** "Open {name}" with the placeholder kept for the client to fill. */
   open: string;
+  /** Tooltip of a link to a demo behind a sign-in. */
+  onRequest: string;
   close: string;
   kinds: Record<NodeKind, string>;
   status: Record<NodeStatus, string>;
@@ -28,6 +31,7 @@ export type DetailsLabels = {
 /** What a chosen service does and what it talks to; empty until one is chosen. */
 export function ServiceDetails({
   service,
+  onRequest,
   connections,
   names,
   labels,
@@ -35,6 +39,8 @@ export function ServiceDetails({
   onClose,
 }: {
   service: ServiceNode | null;
+  /** The service's public link leads to a demo behind a sign-in. */
+  onRequest: boolean;
   connections: Connection[];
   names: Record<string, string>;
   labels: DetailsLabels;
@@ -129,10 +135,12 @@ export function ServiceDetails({
           {service.publicUrl ? (
             <a
               href={service.publicUrl}
+              title={onRequest ? labels.onRequest : undefined}
               className="mt-5 inline-flex items-center gap-2 rounded-md border border-accent/60 px-3 py-2 text-sm font-semibold text-accent-ink no-underline transition-colors hover:bg-accent hover:text-paper"
             >
               <ExternalLink aria-hidden className="size-4" />
               {labels.open.replace("{name}", service.label)}
+              {onRequest ? <AccessLock /> : null}
             </a>
           ) : null}
         </div>

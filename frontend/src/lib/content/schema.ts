@@ -5,7 +5,7 @@ import opsTopology from "../../../content/ops-topology.json";
 import profile from "../../../content/profile.json";
 import projects from "../../../content/projects.json";
 import skills from "../../../content/skills.json";
-import { CATEGORIES } from "./types";
+import { CATEGORIES, DEMO_ACCESS } from "./types";
 
 /** Every translatable field must be filled in all three languages. */
 export const i18nText = z.object({
@@ -79,6 +79,7 @@ export const projectsFile = z.array(
       kind: z.enum(["live-demo", "case-study"]),
       featured: z.boolean(),
       demoUrl: z.union([url, z.string().startsWith("/")]).nullable(),
+      demoAccess: z.enum(DEMO_ACCESS),
       opsNodeId: z.string().min(1).nullable(),
       role: i18nText,
       context: i18nText,

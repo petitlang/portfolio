@@ -11,22 +11,33 @@ import { GitHubIcon } from "@/components/icons/BrandIcons";
 import { Link } from "@/i18n/navigation";
 import type { Locale, ProjectDetail as Project } from "@/lib/content/types";
 import { CategoryChips } from "./CategoryChips";
+import { AccessLock, AccessNote } from "./DemoAccess";
 
-function DemoButton({ href, label }: { href: string; label: string }) {
+function DemoButton({
+  href,
+  label,
+  onRequestLabel,
+}: {
+  href: string;
+  label: string;
+  /** Set for a demo behind a sign-in: the lock's tooltip. */
+  onRequestLabel?: string;
+}) {
   const className =
     "inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 font-semibold text-paper no-underline transition-colors hover:bg-accent-ink";
   const content = (
     <>
       <ExternalLink aria-hidden className="size-4" />
       {label}
+      {onRequestLabel ? <AccessLock className="size-4" /> : null}
     </>
   );
   return href.startsWith("/") ? (
-    <Link href={href} className={className}>
+    <Link href={href} className={className} title={onRequestLabel}>
       {content}
     </Link>
   ) : (
-    <a href={href} className={className}>
+    <a href={href} className={className} title={onRequestLabel}>
       {content}
     </a>
   );
@@ -50,11 +61,16 @@ function SideTitle({
 export async function ProjectDetail({
   project,
   locale,
+  contactEmail,
 }: {
   project: Project;
   locale: Locale;
+  /** Where visitors ask for access to a demo behind a sign-in. */
+  contactEmail: string;
 }) {
   const t = await getTranslations({ locale, namespace: "projects" });
+  const taccess = await getTranslations({ locale, namespace: "demoAccess" });
+  const onRequest = project.demoAccess === "on-request";
 
   return (
     <article className="mx-auto max-w-6xl px-5 pt-10 sm:px-8 lg:pt-14">
@@ -84,7 +100,11 @@ export async function ProjectDetail({
         {project.demoUrl || project.repoUrl ? (
           <div className="mt-6 flex flex-wrap gap-3">
             {project.demoUrl ? (
-              <DemoButton href={project.demoUrl} label={t("openDemo")} />
+              <DemoButton
+                href={project.demoUrl}
+                label={t("openDemo")}
+                onRequestLabel={onRequest ? taccess("onRequest") : undefined}
+              />
             ) : null}
             {project.repoUrl ? (
               <a
@@ -96,6 +116,9 @@ export async function ProjectDetail({
               </a>
             ) : null}
           </div>
+        ) : null}
+        {project.demoUrl && onRequest ? (
+          <AccessNote email={contactEmail}>{taccess("note")}</AccessNote>
         ) : null}
 
         {project.confidential ? (

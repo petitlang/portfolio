@@ -1,6 +1,7 @@
 package fyi.petitlang.portfolio.project.internal;
 
 import fyi.petitlang.portfolio.project.Category;
+import fyi.petitlang.portfolio.project.DemoAccess;
 import fyi.petitlang.portfolio.project.ProjectDetail;
 import fyi.petitlang.portfolio.project.ProjectKind;
 import fyi.petitlang.portfolio.project.ProjectMetric;
@@ -31,6 +32,7 @@ public final class ProjectMapper {
                 ProjectKind.fromValue(e.kind),
                 e.featured,
                 e.demoUrl,
+                DemoAccess.fromValue(e.demoAccess),
                 e.opsNodeKey);
     }
 
@@ -39,6 +41,7 @@ public final class ProjectMapper {
         return new ProjectDetail(
                 s.slug(), s.title(), s.tagline(), s.period(), s.categories(), s.tags(), s.kind(), s.featured(),
                 s.demoUrl(),
+                s.demoAccess(),
                 s.opsNodeId(),
                 e.role.in(lang),
                 e.context.in(lang),

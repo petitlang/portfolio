@@ -69,6 +69,10 @@
     "allProjects": "Tous les projets",
     "categoriesLabel": "Catégories"
   },
+  "demoAccess": {
+    "onRequest": "Accès sur demande",
+    "note": "Démo protégée : écrivez-moi pour obtenir un accès."
+  },
   "ops": {
     "title": "Supervision",
     "intro": "Comment ce site et mes démos tournent : Cloudflare sert les pages, un tunnel rejoint mon serveur maison et Prometheus surveille les services. Chaque service affiche son état en direct.",

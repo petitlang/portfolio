@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { LiveStatusLed } from "@/features/ops/LiveStatusLed";
 import { OfflineBanner } from "@/features/ops/OfflineBanner";
 import { CategoryChips } from "@/features/projects/CategoryChips";
+import { AccessLock, AccessNote } from "@/features/projects/DemoAccess";
 import { Link } from "@/i18n/navigation";
 import type { Locale, NodeStatus, ProjectSummary } from "@/lib/content/types";
 
@@ -23,13 +24,17 @@ import { SectionHeading } from "./SectionHeading";
 export async function DemoCards({
   projects,
   locale,
+  contactEmail,
 }: {
   projects: ProjectSummary[];
   locale: Locale;
+  /** Where visitors ask for access to a demo behind a sign-in. */
+  contactEmail: string;
 }) {
   const t = await getTranslations({ locale, namespace: "home" });
   const ts = await getTranslations({ locale, namespace: "status" });
   const tops = await getTranslations({ locale, namespace: "ops" });
+  const taccess = await getTranslations({ locale, namespace: "demoAccess" });
   const statusLabels = Object.fromEntries(
     STATUSES.map((s) => [s, ts(s)]),
   ) as Record<NodeStatus, string>;
@@ -64,18 +69,25 @@ export async function DemoCards({
             <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">
               {project.tagline}
             </p>
-            <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5 text-sm">
-              <DemoLink
-                project={project}
-                openLabel={t("open")}
-                soonLabel={t("linkSoon")}
-              />
-              <Link
-                href={`/projects/${project.slug}`}
-                className="text-muted no-underline transition-colors hover:text-ink"
-              >
-                {t("details")}
-              </Link>
+            <div className="mt-auto pt-5">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+                <DemoLink
+                  project={project}
+                  openLabel={t("open")}
+                  soonLabel={t("linkSoon")}
+                  onRequestLabel={taccess("onRequest")}
+                />
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="text-muted no-underline transition-colors hover:text-ink"
+                >
+                  {t("details")}
+                </Link>
+              </div>
+              {project.demoUrl !== null &&
+              project.demoAccess === "on-request" ? (
+                <AccessNote email={contactEmail}>{taccess("note")}</AccessNote>
+              ) : null}
             </div>
           </li>
         ))}
@@ -88,15 +100,20 @@ function DemoLink({
   project,
   openLabel,
   soonLabel,
+  onRequestLabel,
 }: {
   project: ProjectSummary;
   openLabel: string;
   soonLabel: string;
+  /** Tooltip of the link to a demo behind a sign-in. */
+  onRequestLabel: string;
 }) {
   const className =
     "group/open inline-flex items-center gap-1 rounded-md bg-led-up/10 px-2.5 py-1 font-semibold text-led-up no-underline ring-1 ring-led-up/30 transition-colors hover:bg-led-up/20";
+  const onRequest = project.demoAccess === "on-request";
   const label = (
     <>
+      {onRequest ? <AccessLock /> : null}
       {openLabel}
       <span className="sr-only"> {project.title}</span>
       <ArrowUpRight
@@ -107,15 +124,16 @@ function DemoLink({
   );
   if (project.demoUrl === null)
     return <span className="text-muted/80">{soonLabel}</span>;
+  const title = onRequest ? onRequestLabel : undefined;
   if (project.demoUrl.startsWith("/")) {
     return (
-      <Link href={project.demoUrl} className={className}>
+      <Link href={project.demoUrl} className={className} title={title}>
         {label}
       </Link>
     );
   }
   return (
-    <a href={project.demoUrl} className={className}>
+    <a href={project.demoUrl} className={className} title={title}>
       {label}
     </a>
   );

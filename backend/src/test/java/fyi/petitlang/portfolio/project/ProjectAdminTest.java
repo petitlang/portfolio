@@ -1,6 +1,7 @@
 package fyi.petitlang.portfolio.project;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -21,6 +22,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockHttpServletResponse;
@@ -77,6 +79,36 @@ class ProjectAdminTest {
         JSONAssert.assertEquals(before, agendax(), JSONCompareMode.STRICT);
         assertThat((Boolean) JsonPath.read(before, "$.published")).isTrue();
         assertThat((String) JsonPath.read(before, "$.opsNodeId")).isEqualTo("agendax");
+    }
+
+    String campusmart() throws Exception {
+        return body(call(get("/api/v1/admin/projects/campusmart")));
+    }
+
+    @Test
+    void aDemoBehindASignInKeepsItsAccessOnRequestThroughPut() throws Exception {
+        String before = campusmart();
+        assertThat((String) JsonPath.read(before, "$.demoAccess")).isEqualTo("on-request");
+        assertThat(send(put("/api/v1/admin/projects/campusmart"), before).getStatus()).isEqualTo(200);
+        assertThat((String) JsonPath.read(campusmart(), "$.demoAccess")).isEqualTo("on-request");
+    }
+
+    /** An editor that does not know the field must not quietly open the demo to everyone. */
+    @Test
+    void aProjectSentWithoutItsDemoAccessIsRefused() throws Exception {
+        String without = JsonPath.parse(campusmart()).delete("$.demoAccess").jsonString();
+        var response = send(put("/api/v1/admin/projects/campusmart"), without);
+        assertThat(response.getStatus()).isEqualTo(400);
+        assertThat(body(response)).contains("demoAccess");
+        assertThat((String) JsonPath.read(campusmart(), "$.demoAccess")).isEqualTo("on-request");
+    }
+
+    @Test
+    void theDatabaseOnlyKnowsPublicAndOnRequest() {
+        assertThat(jdbc.queryForObject("select demo_access from project where slug = 'agendax'", String.class))
+                .isEqualTo("public");
+        assertThatThrownBy(() -> jdbc.update("update project set demo_access = 'invite-only' where slug = 'agendax'"))
+                .isInstanceOf(DataIntegrityViolationException.class);
     }
 
     @Test

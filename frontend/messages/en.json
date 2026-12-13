@@ -69,6 +69,10 @@
     "allProjects": "All projects",
     "categoriesLabel": "Categories"
   },
+  "demoAccess": {
+    "onRequest": "Access on request",
+    "note": "Protected demo: email me for access."
+  },
   "ops": {
     "title": "Ops panel",
     "intro": "How this site and my demos run: Cloudflare serves the pages, a tunnel reaches my home server, and Prometheus watches the services. Each service shows its live status.",

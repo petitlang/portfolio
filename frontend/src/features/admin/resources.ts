@@ -162,6 +162,12 @@ export const RESOURCES: Record<ResourceName, ResourceSpec> = {
       },
       bool("featured", "Featured"),
       text("demoUrl", "Demo URL", true),
+      {
+        path: "demoAccess",
+        label: "Demo access",
+        kind: "select",
+        options: ["public", "on-request"],
+      },
       text("opsNodeId", "Ops node", true),
       i18n("role", "Role", true),
       i18n("context", "Context", true),
@@ -277,6 +283,13 @@ export function toFormValues(name: ResourceName, item: unknown): FormValues {
         break;
       case "json":
         form[field.path] = JSON.stringify(value ?? null, null, 2);
+        break;
+      case "select":
+        // An empty list shows its first option: start from that option, so a save sends it.
+        form[field.path] =
+          value === null || value === undefined
+            ? (field.options?.[0] ?? "")
+            : String(value);
         break;
       default:
         form[field.path] =

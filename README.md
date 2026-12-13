@@ -96,6 +96,6 @@ Secrets never go in this repository; only `.env.example` files with example valu
 | Where | Variables |
 | --- | --- |
 | `frontend/.env.example` | `CONTENT_SOURCE`, `NEXT_PUBLIC_API_BASE_URL`, `NEXT_PUBLIC_LIVE_STATUS` |
-| `infra/.env.example` | API port, database, passkeys and the one-time setup token, GitHub dispatch token, R2 for uploads and backups |
+| `infra/.env.example` | API port, database, passkeys and the one-time setup token, GitHub dispatch token, R2 for uploads and backups, the Cloudflare Access service token for checks of protected demos |
 | GitHub Actions secrets | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` |
 | GitHub Actions variables | `CONTENT_SOURCE` (`api` once the API is live), `API_BASE_URL`, `LIVE_STATUS` (`on` once the API is live; off by default) |

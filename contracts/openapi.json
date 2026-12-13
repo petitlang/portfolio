@@ -256,6 +256,9 @@
           "context" : {
             "$ref" : "#/components/schemas/I18nText"
           },
+          "demoAccess" : {
+            "$ref" : "#/components/schemas/DemoAccess"
+          },
           "demoUrl" : {
             "pattern" : "^(https://\\S+|/\\S*)$",
             "type" : [ "string", "null" ]
@@ -318,7 +321,7 @@
             "$ref" : "#/components/schemas/I18nText"
           }
         },
-        "required" : [ "categories", "confidential", "context", "demoUrl", "featured", "kind", "opsNodeId", "period", "published", "repoUrl", "role", "sections", "slug", "sortOrder", "tagline", "tags", "team", "title" ],
+        "required" : [ "categories", "confidential", "context", "demoAccess", "demoUrl", "featured", "kind", "opsNodeId", "period", "published", "repoUrl", "role", "sections", "slug", "sortOrder", "tagline", "tags", "team", "title" ],
         "type" : "object"
       },
       "AdminSection" : {
@@ -391,6 +394,10 @@
         },
         "required" : [ "headerName", "token" ],
         "type" : "object"
+      },
+      "DemoAccess" : {
+        "enum" : [ "public", "on-request" ],
+        "type" : "string"
       },
       "Education" : {
         "properties" : {
@@ -694,6 +701,9 @@
           "context" : {
             "type" : "string"
           },
+          "demoAccess" : {
+            "$ref" : "#/components/schemas/DemoAccess"
+          },
           "demoUrl" : {
             "type" : [ "string", "null" ]
           },
@@ -749,7 +759,7 @@
             "type" : "string"
           }
         },
-        "required" : [ "categories", "confidential", "context", "demoUrl", "featured", "kind", "metrics", "opsNodeId", "period", "repoUrl", "role", "sections", "slug", "tagline", "tags", "team", "title" ],
+        "required" : [ "categories", "confidential", "context", "demoAccess", "demoUrl", "featured", "kind", "metrics", "opsNodeId", "period", "repoUrl", "role", "sections", "slug", "tagline", "tags", "team", "title" ],
         "type" : "object"
       },
       "ProjectKind" : {
@@ -775,6 +785,9 @@
               "$ref" : "#/components/schemas/Category"
             },
             "type" : "array"
+          },
+          "demoAccess" : {
+            "$ref" : "#/components/schemas/DemoAccess"
           },
           "demoUrl" : {
             "type" : [ "string", "null" ]
@@ -807,7 +820,7 @@
             "type" : "string"
           }
         },
-        "required" : [ "categories", "demoUrl", "featured", "kind", "opsNodeId", "period", "slug", "tagline", "tags", "title" ],
+        "required" : [ "categories", "demoAccess", "demoUrl", "featured", "kind", "opsNodeId", "period", "slug", "tagline", "tags", "title" ],
         "type" : "object"
       },
       "Section" : {

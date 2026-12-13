@@ -3,6 +3,7 @@ package fyi.petitlang.portfolio.project.internal;
 import fyi.petitlang.portfolio.project.AdminMetric;
 import fyi.petitlang.portfolio.project.AdminProject;
 import fyi.petitlang.portfolio.project.Category;
+import fyi.petitlang.portfolio.project.DemoAccess;
 import fyi.petitlang.portfolio.project.ProjectKind;
 
 /** Between stored projects and what the admin edits: every language, both ways. */
@@ -14,7 +15,8 @@ public final class ProjectAdminMapper {
     public static AdminProject toAdmin(ProjectEntity e) {
         return new AdminProject(e.slug, e.sortOrder, e.title, e.tagline, e.period,
                 e.categories.stream().map(Category::fromValue).toList(), e.tags,
-                ProjectKind.fromValue(e.kind), e.featured, e.demoUrl, e.opsNodeKey,
+                ProjectKind.fromValue(e.kind), e.featured, e.demoUrl, DemoAccess.fromValue(e.demoAccess),
+                e.opsNodeKey,
                 e.role, e.context,
                 e.sections.stream().map(s -> new AdminProject.AdminSection(s.heading(), s.paragraphs())).toList(),
                 e.repoUrl,
@@ -38,6 +40,7 @@ public final class ProjectAdminMapper {
         e.kind = p.kind().value();
         e.featured = p.featured();
         e.demoUrl = p.demoUrl();
+        e.demoAccess = p.demoAccess().value();
         e.opsNodeKey = p.opsNodeId();
         e.role = p.role();
         e.context = p.context();

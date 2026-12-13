@@ -20,6 +20,14 @@ Feature: The owner edits the site from a private admin page
     Then the admin API received a profile whose "headline.en" is "Full-stack engineer in training"
     And that request carried the CSRF token
 
+  Scenario: Saving a project keeps its demo on request
+    Given the admin API answers as signed in
+    When I open "/admin/"
+    And I edit the project "CampusMart · vulnerable shop (CTF)"
+    Then the "Demo access" field reads "on-request"
+    When I save
+    Then the admin API received a project whose "demoAccess" is "on-request"
+
   Scenario: A refused save shows the reason next to the field
     Given the admin API answers as signed in
     And the admin API refuses profile saves because "headline.zh" "must not be blank"

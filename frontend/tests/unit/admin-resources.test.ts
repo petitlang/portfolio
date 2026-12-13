@@ -60,6 +60,25 @@ describe("admin forms", () => {
     }
   });
 
+  test("a project's demo access survives a save", () => {
+    const campusmart = samples.projects.find(
+      (p) => (p as { slug: string }).slug === "campusmart",
+    );
+    const form = toFormValues("projects", campusmart);
+    expect(form.demoAccess).toBe("on-request");
+    const result = fromFormValues("projects", form);
+    expect(
+      result.ok && (result.value as { demoAccess: unknown }).demoAccess,
+    ).toBe("on-request");
+  });
+
+  // The list shows its first option when the value is empty: saving must send that option.
+  test("a new project's choices start at the option the form shows", () => {
+    const form = toFormValues("projects", {});
+    expect(form.kind).toBe("live-demo");
+    expect(form.demoAccess).toBe("public");
+  });
+
   test("an empty optional field means null", () => {
     const form = toFormValues("experiences", experience[0]);
     form.end = "";

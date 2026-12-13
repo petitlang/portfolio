@@ -57,6 +57,14 @@ test("Prometheus keeps 30 days", () => {
   assert.ok(services.prometheus.command.includes("--storage.tsdb.retention.time=30d"));
 });
 
+test("the API gets the Access service token for the demos behind Cloudflare Access", () => {
+  const env = services.api.environment;
+  // The example leaves the token itself empty: only the real .env holds it.
+  assert.equal(env.OPS_ACCESS_CLIENT_ID, "");
+  assert.equal(env.OPS_ACCESS_CLIENT_SECRET, "");
+  assert.equal(env.OPS_ACCESS_HOSTS, "ctf2.petitlang.fyi");
+});
+
 test("the database and the exporters stay on their own networks", () => {
   const nets = (name) => Object.keys(services[name].networks).sort();
   assert.deepEqual(nets("api"), ["back", "monitoring"]);
