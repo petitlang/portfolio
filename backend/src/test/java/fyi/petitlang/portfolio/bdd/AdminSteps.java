@@ -89,6 +89,30 @@ public class AdminSteps {
         asAdmin(HttpMethod.PUT, path, "{}", false);
     }
 
+    /** Reads an admin resource, changes one value, and sends it back with PUT. */
+    @When("I set {string} to {string} in {string} as the admin")
+    public void iSetInAsTheAdmin(String jsonPath, String value, String path) {
+        var current = asAdmin(HttpMethod.GET, path, null, true);
+        assertThat(current.status()).as("GET %s: %s", path, current.body()).isEqualTo(200);
+        String changed = JsonPath.parse(current.body()).set(jsonPath, value).jsonString();
+        asAdmin(HttpMethod.PUT, path, changed, true);
+    }
+
+    @When("I PUT {string} as the admin with:")
+    public void iPutAsTheAdminWith(String path, String body) {
+        asAdmin(HttpMethod.PUT, path, body, true);
+    }
+
+    @When("I POST {string} as the admin with:")
+    public void iPostAsTheAdminWith(String path, String body) {
+        asAdmin(HttpMethod.POST, path, body, true);
+    }
+
+    @When("I DELETE {string} as the admin")
+    public void iDeleteAsTheAdmin(String path) {
+        asAdmin(HttpMethod.DELETE, path, null, true);
+    }
+
     @Given("a passkey is already registered")
     public void aPasskeyIsAlreadyRegistered() {
         jdbc.update("insert into user_entities (id, name, display_name) values ('dGVzdA', 'admin', 'admin')");
