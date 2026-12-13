@@ -88,10 +88,12 @@ jobs:
           cache-dependency-path: frontend/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       # Built from the API once the repository variable CONTENT_SOURCE is "api"; fixtures until then.
+      # Live status stays off (no polling, no "offline" banner) until LIVE_STATUS is "on".
       - run: pnpm build
         env:
           CONTENT_SOURCE: ${{ vars.CONTENT_SOURCE || 'fixtures' }}
           NEXT_PUBLIC_API_BASE_URL: ${{ vars.API_BASE_URL || 'https://api.petitlang.fyi' }}
+          NEXT_PUBLIC_LIVE_STATUS: ${{ vars.LIVE_STATUS || 'off' }}
       # Deploys only once the Cloudflare token has been added to the repository secrets.
       - if: env.CLOUDFLARE_API_TOKEN != ''
         run: pnpm exec wrangler deploy

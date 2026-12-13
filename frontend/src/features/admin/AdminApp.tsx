@@ -2,7 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { AssetUpload } from "./AssetUpload";
-import { adminFetch, adminJson } from "./adminClient";
+import {
+  adminFetch,
+  adminJson,
+  forgetCsrfToken,
+  onSessionEnded,
+} from "./adminClient";
 import { LayoutEditor } from "./LayoutEditor";
 import { firstSetup, registerPasskey, signIn } from "./passkey";
 import { ResourceEditor } from "./ResourceEditor";
@@ -31,6 +36,9 @@ export function AdminApp() {
       () => setState("signed-out"),
     );
   }, []);
+
+  // A session that ends while the page is open (it timed out) shows the sign-in again.
+  useEffect(() => onSessionEnded(() => setState("signed-out")), []);
 
   return (
     <main className="mx-auto max-w-6xl px-5 py-10">
@@ -138,6 +146,7 @@ function Dashboard({ onSignedOut }: { onSignedOut: () => void }) {
 
   const signOut = async () => {
     await adminFetch("/logout", { method: "POST" });
+    forgetCsrfToken();
     onSignedOut();
   };
 

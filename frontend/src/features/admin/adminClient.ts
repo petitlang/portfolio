@@ -38,30 +38,67 @@ function csrfToken() {
   return csrf;
 }
 
-/** Signing in gives the session a new CSRF token: ask again. */
+/** Signing in or out gives the session a new CSRF token: ask again. */
 export function forgetCsrfToken() {
   csrf = null;
 }
 
+const CSRF_REFUSED = "missing or invalid CSRF token";
+const sessionEnded = new Set<() => void>();
+
+/** Calls `listener` whenever the API says the session is over (401); returns the way to stop. */
+export function onSessionEnded(listener: () => void): () => void {
+  sessionEnded.add(listener);
+  return () => {
+    sessionEnded.delete(listener);
+  };
+}
+
+async function refusedForCsrf(response: Response) {
+  if (response.status !== 403) return false;
+  const problem = (await response
+    .clone()
+    .json()
+    .catch(() => ({}))) as Problem;
+  return problem.detail === CSRF_REFUSED;
+}
+
+/**
+ * One admin API call. A change refused for its CSRF token (the session was
+ * renewed since the token was asked) asks for a new token and is sent once
+ * more; a 401 tells every `onSessionEnded` listener.
+ */
 export async function adminFetch(
   path: string,
   init: RequestInit = {},
 ): Promise<Response> {
   const method = (init.method ?? "GET").toUpperCase();
-  const headers = new Headers(init.headers);
-  if (method !== "GET") {
-    const { headerName, token } = await csrfToken();
-    headers.set(headerName, token);
+  const send = async () => {
+    const headers = new Headers(init.headers);
+    if (method !== "GET") {
+      const { headerName, token } = await csrfToken();
+      headers.set(headerName, token);
+    }
+    if (typeof init.body === "string" && !headers.has("Content-Type")) {
+      headers.set("Content-Type", "application/json");
+    }
+    return fetch(`${API_BASE_URL}${path}`, {
+      ...init,
+      method,
+      headers,
+      credentials: "include",
+    });
+  };
+  let response = await send();
+  if (method !== "GET" && (await refusedForCsrf(response))) {
+    forgetCsrfToken();
+    response = await send();
   }
-  if (typeof init.body === "string" && !headers.has("Content-Type")) {
-    headers.set("Content-Type", "application/json");
+  if (response.status === 401) {
+    forgetCsrfToken();
+    for (const listener of sessionEnded) listener();
   }
-  return fetch(`${API_BASE_URL}${path}`, {
-    ...init,
-    method,
-    headers,
-    credentials: "include",
-  });
+  return response;
 }
 
 /** Like adminFetch, for JSON answers; a refusal becomes an AdminApiError carrying the problem. */

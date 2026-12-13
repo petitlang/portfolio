@@ -1,6 +1,15 @@
 import type { components } from "@/lib/api/schema";
 import type { NodeStatus, OpsTopology } from "@/lib/content/types";
 
+/**
+ * Whether the site asks the API for live statuses. A build made before the API
+ * is online sets NEXT_PUBLIC_LIVE_STATUS=off, so visitors see the plain
+ * diagram instead of an "offline" banner.
+ */
+export function liveStatusEnabled(): boolean {
+  return process.env.NEXT_PUBLIC_LIVE_STATUS !== "off";
+}
+
 /** What GET /api/v1/ops/status answers. */
 export type OpsStatusResponse = components["schemas"]["OpsStatus"];
 

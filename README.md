@@ -20,7 +20,7 @@ flowchart LR
   cf -->|subdomains| demos[Project demos]
 ```
 
-- `frontend/` — Next.js static export in three languages, served by Cloudflare. Pages read content through a `ContentSource`: the JSON files in `frontend/content/` (the default, and what tests use) or the API (`CONTENT_SOURCE=api`). In the browser, the ops panel and the live demos poll the API's status every 10 seconds; `/admin/` is the owner's editor.
+- `frontend/` — Next.js static export in three languages, served by Cloudflare. Pages read content through a `ContentSource`: the JSON files in `frontend/content/` (the default, and what tests use) or the API (`CONTENT_SOURCE=api`). In the browser, the ops panel and the live demos poll the API's status every 10 seconds (unless the build sets `NEXT_PUBLIC_LIVE_STATUS=off`); `/admin/` is the owner's editor.
 - `backend/` — Spring Boot API: site content in three languages, live status of the home-server services, and the admin API (passkey sign-in).
 - `infra/` — five containers for the home server (`compose.yaml`), Prometheus configuration, deploy with rollback, nightly backups. See [`infra/README.md`](infra/README.md).
 - `contracts/openapi.json` — the API contract, written by the backend tests; the frontend generates its types from it.
@@ -96,7 +96,7 @@ Secrets never go in this repository; only `.env.example` files with example valu
 
 | Where | Variables |
 | --- | --- |
-| `frontend/.env.example` | `CONTENT_SOURCE`, `NEXT_PUBLIC_API_BASE_URL` |
+| `frontend/.env.example` | `CONTENT_SOURCE`, `NEXT_PUBLIC_API_BASE_URL`, `NEXT_PUBLIC_LIVE_STATUS` |
 | `infra/.env.example` | API port, database, passkeys and the one-time setup token, GitHub dispatch token, R2 for uploads and backups |
 | GitHub Actions secrets | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` |
-| GitHub Actions variables | `CONTENT_SOURCE` (`api` once the API is live), `API_BASE_URL` |
+| GitHub Actions variables | `CONTENT_SOURCE` (`api` once the API is live), `API_BASE_URL`, `LIVE_STATUS` (`on` once the API is live; off by default) |

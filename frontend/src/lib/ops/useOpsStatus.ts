@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import type { NodeStatus } from "@/lib/content/types";
-import { type OpsStatusResponse, statusMap } from "./status";
+import { liveStatusEnabled, type OpsStatusResponse, statusMap } from "./status";
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ?? "https://api.petitlang.fyi";
@@ -16,7 +16,8 @@ async function fetchStatus(): Promise<OpsStatusResponse> {
 /**
  * The live status of every service, asked again every 10 seconds. While the
  * home server cannot be reached, `offline` is true and every light is unknown:
- * an old answer is not shown as if it were current.
+ * an old answer is not shown as if it were current. A build with live status
+ * off never asks: every light stays unknown and there is no banner.
  */
 export function useOpsStatus(): {
   statuses: Map<string, NodeStatus>;
@@ -25,6 +26,7 @@ export function useOpsStatus(): {
   const query = useQuery({
     queryKey: ["ops-status"],
     queryFn: fetchStatus,
+    enabled: liveStatusEnabled(),
     refetchInterval: 10_000,
     retry: 1,
   });

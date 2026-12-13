@@ -37,8 +37,10 @@ scrapes and nothing publishes.
    0 3 * * * <checkout>/infra/backup.sh >> <checkout>/infra/backup.log 2>&1
    ```
 
-9. Once the API is live, set the repository variables `CONTENT_SOURCE=api` and
-   `API_BASE_URL=https://api.petitlang.fyi` so the site is built from the API.
+9. Once the API is live, set the repository variables `CONTENT_SOURCE=api`,
+   `API_BASE_URL=https://api.petitlang.fyi` and `LIVE_STATUS=on`, so the site is
+   built from the API and the ops panel shows live status. Until `LIVE_STATUS` is
+   `on`, the deployed site never calls the API from the browser.
 
 ## Deploying a new version
 
