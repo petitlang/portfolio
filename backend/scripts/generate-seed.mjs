@@ -115,6 +115,7 @@ export function seedRows() {
       kind: pr.kind,
       featured: pr.featured,
       demo_url: pr.demoUrl,
+      ops_node_key: pr.opsNodeId,
       role: jsonb(pr.role),
       context: jsonb(pr.context),
       sections: jsonb(pr.sections),

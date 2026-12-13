@@ -218,6 +218,7 @@ export interface components {
             featured: boolean;
             kind: components["schemas"]["ProjectKind"];
             metrics: components["schemas"]["ProjectMetric"][];
+            opsNodeId: string | null;
             period: string;
             repoUrl: string | null;
             role: string;
@@ -239,6 +240,7 @@ export interface components {
             demoUrl: string | null;
             featured: boolean;
             kind: components["schemas"]["ProjectKind"];
+            opsNodeId: string | null;
             period: string;
             slug: string;
             tagline: string;

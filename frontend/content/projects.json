@@ -30,6 +30,7 @@
     "kind": "case-study",
     "featured": true,
     "demoUrl": null,
+    "opsNodeId": null,
     "role": {
       "fr": "Responsable technique embarqué : hardware, firmware, IA embarquée et outils de production.",
       "en": "Embedded technical lead: hardware, firmware, edge AI and production tooling.",
@@ -153,6 +154,7 @@
     "kind": "live-demo",
     "featured": true,
     "demoUrl": "https://agendax-test.petitlang.fyi",
+    "opsNodeId": "agendax",
     "role": {
       "fr": "Développeur full-stack et principal contributeur.",
       "en": "Full-stack developer and lead contributor.",
@@ -245,6 +247,7 @@
     "kind": "live-demo",
     "featured": true,
     "demoUrl": "/ops/",
+    "opsNodeId": "api",
     "role": {
       "fr": "Conception, développement et exploitation.",
       "en": "Design, development and operations.",
@@ -318,6 +321,7 @@
     "kind": "live-demo",
     "featured": false,
     "demoUrl": null,
+    "opsNodeId": "campusmart",
     "role": {
       "fr": "Projet de groupe du cours de sécurité logicielle à l'ISEP.",
       "en": "Group project for the software security course at ISEP.",
@@ -364,6 +368,7 @@
     "kind": "case-study",
     "featured": false,
     "demoUrl": null,
+    "opsNodeId": null,
     "role": {
       "fr": "Projet du cours d'architecture distribuée.",
       "en": "Distributed architecture course project.",
@@ -399,6 +404,7 @@
     "kind": "case-study",
     "featured": false,
     "demoUrl": null,
+    "opsNodeId": null,
     "role": {
       "fr": "Projet du cours d'architecture distribuée.",
       "en": "Distributed architecture course project.",
@@ -434,6 +440,7 @@
     "kind": "case-study",
     "featured": false,
     "demoUrl": null,
+    "opsNodeId": null,
     "role": {
       "fr": "Projet du cours de big data.",
       "en": "Big data course project.",
@@ -469,6 +476,7 @@
     "kind": "case-study",
     "featured": false,
     "demoUrl": null,
+    "opsNodeId": null,
     "role": {
       "fr": "Projet personnel.",
       "en": "Personal project.",
@@ -508,6 +516,7 @@
     "kind": "case-study",
     "featured": false,
     "demoUrl": null,
+    "opsNodeId": null,
     "role": {
       "fr": "Projet d'électronique à l'ISEP.",
       "en": "Electronics project at ISEP.",
@@ -543,6 +552,7 @@
     "kind": "case-study",
     "featured": false,
     "demoUrl": null,
+    "opsNodeId": null,
     "role": {
       "fr": "Projet à l'INSA Lyon.",
       "en": "Project at INSA Lyon.",

@@ -70,6 +70,8 @@ export interface ProjectSummary {
   featured: boolean;
   /** Absolute URL, or an in-site path starting with "/" (gets the locale prefix). */
   demoUrl: string | null;
+  /** The ops node whose live status this project shows, if any. */
+  opsNodeId: string | null;
 }
 
 export interface ProjectDetail extends ProjectSummary {

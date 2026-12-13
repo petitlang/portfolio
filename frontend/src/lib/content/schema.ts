@@ -79,6 +79,7 @@ export const projectsFile = z.array(
       kind: z.enum(["live-demo", "case-study"]),
       featured: z.boolean(),
       demoUrl: z.union([url, z.string().startsWith("/")]).nullable(),
+      opsNodeId: z.string().min(1).nullable(),
       role: i18nText,
       context: i18nText,
       sections: z.array(

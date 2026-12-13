@@ -30,7 +30,8 @@ public final class ProjectMapper {
                 e.tags,
                 ProjectKind.fromValue(e.kind),
                 e.featured,
-                e.demoUrl);
+                e.demoUrl,
+                e.opsNodeKey);
     }
 
     public static ProjectDetail toDetail(ProjectEntity e, List<ProjectMetricEntity> metrics, Lang lang) {
@@ -38,6 +39,7 @@ public final class ProjectMapper {
         return new ProjectDetail(
                 s.slug(), s.title(), s.tagline(), s.period(), s.categories(), s.tags(), s.kind(), s.featured(),
                 s.demoUrl(),
+                s.opsNodeId(),
                 e.role.in(lang),
                 e.context.in(lang),
                 e.sections.stream()

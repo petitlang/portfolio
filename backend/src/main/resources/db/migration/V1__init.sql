@@ -76,6 +76,7 @@ create table project (
     kind         text    not null check (kind in ('live-demo', 'case-study')),
     featured     boolean not null,
     demo_url     text,
+    ops_node_key text    references ops_node (key),
     role         jsonb   not null,
     context      jsonb   not null,
     sections     jsonb   not null,

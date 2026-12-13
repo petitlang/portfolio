@@ -38,6 +38,8 @@ public class ProjectEntity {
     String kind;
     boolean featured;
     @Nullable String demoUrl;
+    /** The ops node whose status this project shows. */
+    @Nullable String opsNodeKey;
     @JdbcTypeCode(SqlTypes.JSON)
     I18nText role;
     @JdbcTypeCode(SqlTypes.JSON)

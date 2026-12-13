@@ -17,5 +17,6 @@ public record ProjectSummary(
         List<String> tags,
         ProjectKind kind,
         boolean featured,
-        @Nullable String demoUrl) {
+        @Nullable String demoUrl,
+        @Nullable String opsNodeId) {
 }

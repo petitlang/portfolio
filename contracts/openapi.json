@@ -264,6 +264,9 @@
             },
             "type" : "array"
           },
+          "opsNodeId" : {
+            "type" : [ "string", "null" ]
+          },
           "period" : {
             "type" : "string"
           },
@@ -301,7 +304,7 @@
             "type" : "string"
           }
         },
-        "required" : [ "categories", "confidential", "context", "demoUrl", "featured", "kind", "metrics", "period", "repoUrl", "role", "sections", "slug", "tagline", "tags", "team", "title" ],
+        "required" : [ "categories", "confidential", "context", "demoUrl", "featured", "kind", "metrics", "opsNodeId", "period", "repoUrl", "role", "sections", "slug", "tagline", "tags", "team", "title" ],
         "type" : "object"
       },
       "ProjectKind" : {
@@ -337,6 +340,9 @@
           "kind" : {
             "$ref" : "#/components/schemas/ProjectKind"
           },
+          "opsNodeId" : {
+            "type" : [ "string", "null" ]
+          },
           "period" : {
             "type" : "string"
           },
@@ -356,7 +362,7 @@
             "type" : "string"
           }
         },
-        "required" : [ "categories", "demoUrl", "featured", "kind", "period", "slug", "tagline", "tags", "title" ],
+        "required" : [ "categories", "demoUrl", "featured", "kind", "opsNodeId", "period", "slug", "tagline", "tags", "title" ],
         "type" : "object"
       },
       "Section" : {
