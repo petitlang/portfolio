@@ -98,6 +98,15 @@ public class AdminSteps {
         asAdmin(HttpMethod.PUT, path, changed, true);
     }
 
+    /** Like the step above, for values that are not strings: true, 3, null, ["web"]. */
+    @When("I set {string} to the JSON value {string} in {string} as the admin")
+    public void iSetJsonValueInAsTheAdmin(String jsonPath, String json, String path) {
+        var current = asAdmin(HttpMethod.GET, path, null, true);
+        assertThat(current.status()).as("GET %s: %s", path, current.body()).isEqualTo(200);
+        Object value = JsonPath.parse("[" + json + "]").read("$[0]");
+        asAdmin(HttpMethod.PUT, path, JsonPath.parse(current.body()).set(jsonPath, value).jsonString(), true);
+    }
+
     @When("I PUT {string} as the admin with:")
     public void iPutAsTheAdminWith(String path, String body) {
         asAdmin(HttpMethod.PUT, path, body, true);
