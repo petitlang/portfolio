@@ -35,3 +35,10 @@ management:
           additional-path: "server:/livez"
         readiness:
           additional-path: "server:/readyz"
+
+# Admin sign-in: passkeys for petitlang.fyi; the setup token is empty (setup off) unless set.
+portfolio:
+  security:
+    rp-id: ${WEBAUTHN_RP_ID:petitlang.fyi}
+    allowed-origins: ${WEBAUTHN_ALLOWED_ORIGINS:https://petitlang.fyi}
+    setup-token: ${ADMIN_SETUP_TOKEN:}

@@ -4,6 +4,8 @@ portfolio:
     monitor:
       # Tests drive monitoring rounds themselves instead of waiting for the scheduler.
       enabled: false
+  security:
+    setup-token: test-setup-token
 spring:
   flyway:
     # Scenarios tagged @mutates reset the database with clean + migrate.

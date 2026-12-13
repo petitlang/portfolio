@@ -5,6 +5,18 @@
         "enum" : [ "web", "java", "python", "ai", "embedded", "security", "distributed", "data", "devops", "testing" ],
         "type" : "string"
       },
+      "CsrfTokenResponse" : {
+        "properties" : {
+          "headerName" : {
+            "type" : "string"
+          },
+          "token" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "headerName", "token" ],
+        "type" : "object"
+      },
       "Education" : {
         "properties" : {
           "degree" : {
@@ -80,6 +92,15 @@
           }
         },
         "required" : [ "cause", "endedAt", "nodeId", "startedAt" ],
+        "type" : "object"
+      },
+      "Me" : {
+        "properties" : {
+          "username" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "username" ],
         "type" : "object"
       },
       "NodeKind" : {
@@ -531,6 +552,61 @@
   },
   "openapi" : "3.1.0",
   "paths" : {
+    "/api/v1/admin/csrf" : {
+      "get" : {
+        "operationId" : "csrf",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CsrfTokenResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "admin-session-controller" ]
+      }
+    },
+    "/api/v1/admin/me" : {
+      "get" : {
+        "operationId" : "me",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Me"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "admin-session-controller" ]
+      }
+    },
+    "/api/v1/admin/setup" : {
+      "post" : {
+        "operationId" : "setup",
+        "parameters" : [ {
+          "in" : "header",
+          "name" : "X-Setup-Token",
+          "required" : false,
+          "schema" : {
+            "type" : [ "string", "null" ]
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "admin-session-controller" ]
+      }
+    },
     "/api/v1/ops/incidents" : {
       "get" : {
         "operationId" : "incidents",

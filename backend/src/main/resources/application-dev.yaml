@@ -2,3 +2,7 @@
 logging:
   level:
     fyi.petitlang: debug
+portfolio:
+  security:
+    rp-id: localhost
+    allowed-origins: http://localhost:3000
