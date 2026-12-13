@@ -1,5 +1,9 @@
 package fyi.petitlang.portfolio.profile;
 
+import static fyi.petitlang.portfolio.shared.AdminChecks.ensureNew;
+import static fyi.petitlang.portfolio.shared.AdminChecks.existing;
+import static fyi.petitlang.portfolio.shared.AdminChecks.sameId;
+
 import fyi.petitlang.portfolio.profile.internal.EducationRepository;
 import fyi.petitlang.portfolio.profile.internal.ExperienceRepository;
 import fyi.petitlang.portfolio.profile.internal.ProfileAdminMapper;
@@ -10,11 +14,8 @@ import fyi.petitlang.portfolio.shared.NotFoundException;
 import java.time.Clock;
 import java.util.List;
 import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 /** The admin's edits to the profile, experiences, education and skills; each one announces a content change. */
 @Service
@@ -133,21 +134,5 @@ public class ProfileAdminService {
 
     private void changed() {
         events.publishEvent(new ContentChanged("profile", clock.instant()));
-    }
-
-    static <E> E existing(JpaRepository<E, String> repository, String id, String what) {
-        return repository.findById(id).orElseThrow(() -> new NotFoundException("No " + what + " '" + id + "'"));
-    }
-
-    static void ensureNew(JpaRepository<?, String> repository, String id, String what) {
-        if (repository.existsById(id)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "a " + what + " '" + id + "' already exists");
-        }
-    }
-
-    static void sameId(String inUrl, String inBody) {
-        if (!inUrl.equals(inBody)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "the id cannot change: it must match the URL");
-        }
     }
 }
