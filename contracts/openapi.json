@@ -3,7 +3,7 @@
     "schemas" : {
       "Category" : {
         "enum" : [ "web", "java", "python", "ai", "embedded", "security", "distributed", "data", "devops", "testing" ],
-        "type" : [ "string", "null" ]
+        "type" : "string"
       },
       "Education" : {
         "properties" : {

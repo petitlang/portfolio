@@ -3,7 +3,6 @@ package fyi.petitlang.portfolio.project;
 import fyi.petitlang.portfolio.shared.Lang;
 import java.beans.PropertyEditorSupport;
 import java.util.List;
-import org.jspecify.annotations.Nullable;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.InitBinder;
@@ -35,8 +34,10 @@ class ProjectController {
 
     /** Published projects in their set order, optionally of one category. */
     @GetMapping
+    // category may be null; it carries no @Nullable because springdoc would then
+    // make the shared Category schema nullable for every project's categories.
     List<ProjectSummary> list(@RequestParam(defaultValue = "fr") Lang lang,
-                              @RequestParam(required = false) @Nullable Category category) {
+                              @RequestParam(required = false) Category category) {
         return projects.list(lang, category);
     }
 
