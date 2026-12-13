@@ -3,5 +3,8 @@ server:
   servlet:
     session:
       cookie:
+        # __Host- cookies are Secure, Path=/ and have no Domain: no other subdomain can set them.
+        name: __Host-SESSION
+        path: /
         secure: true
         same-site: lax

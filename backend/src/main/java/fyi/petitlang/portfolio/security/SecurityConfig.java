@@ -21,9 +21,13 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
+import org.springframework.security.web.authentication.session.ChangeSessionIdAuthenticationStrategy;
+import org.springframework.security.web.authentication.session.CompositeSessionAuthenticationStrategy;
+import org.springframework.security.web.csrf.CsrfAuthenticationStrategy;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository;
+import org.springframework.security.web.webauthn.authentication.WebAuthnAuthenticationFilter;
 import org.springframework.security.web.webauthn.management.JdbcPublicKeyCredentialUserEntityRepository;
 import org.springframework.security.web.webauthn.management.JdbcUserCredentialRepository;
 import org.springframework.security.web.webauthn.management.PublicKeyCredentialUserEntityRepository;
@@ -43,6 +47,7 @@ class SecurityConfig {
 
     static final String ADMIN = "admin";
     static final String CSRF_HEADER = "X-CSRF-TOKEN";
+    static final String SETUP_TOKEN_HEADER = "X-Setup-Token";
 
     /** Actuator answers only on the unpublished management port; Prometheus scrapes it there. */
     @Bean
@@ -60,7 +65,7 @@ class SecurityConfig {
     SecurityFilterChain adminChain(HttpSecurity http, AdminSecurityProperties properties) throws Exception {
         var csrfTokens = new HttpSessionCsrfTokenRepository();
         csrfTokens.setHeaderName(CSRF_HEADER);
-        return http.securityMatcher("/api/v1/admin/**", "/webauthn/**", "/login/webauthn", "/logout")
+        SecurityFilterChain chain = http.securityMatcher("/api/v1/admin/**", "/webauthn/**", "/login/webauthn", "/logout")
                 .authorizeHttpRequests(a -> a
                         .requestMatchers(HttpMethod.GET, "/api/v1/admin/csrf").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/admin/setup", "/webauthn/authenticate/options",
@@ -68,7 +73,8 @@ class SecurityConfig {
                         .anyRequest().hasRole("ADMIN"))
                 .csrf(c -> c.csrfTokenRepository(csrfTokens))
                 .cors(c -> c.configurationSource(cors(properties.allowedOrigins(),
-                        List.of("GET", "POST", "PUT", "DELETE"), true)))
+                        List.of("GET", "POST", "PUT", "DELETE"), List.of("Content-Type", CSRF_HEADER, SETUP_TOKEN_HEADER),
+                        true)))
                 .webAuthn(w -> w
                         .rpName("petitlang.fyi")
                         .rpId(properties.rpId())
@@ -83,6 +89,15 @@ class SecurityConfig {
                         .authenticationEntryPoint(ProblemResponses.signInFirst())
                         .accessDeniedHandler(ProblemResponses.denied()))
                 .build();
+        // Spring Security 7.2 leaves passkey sign-in on the pre-login session: give the admin
+        // a new session id (against session fixation) and a new CSRF token.
+        var newSession = new CompositeSessionAuthenticationStrategy(List.of(
+                new ChangeSessionIdAuthenticationStrategy(), new CsrfAuthenticationStrategy(csrfTokens)));
+        chain.getFilters().stream()
+                .filter(WebAuthnAuthenticationFilter.class::isInstance)
+                .map(WebAuthnAuthenticationFilter.class::cast)
+                .forEach(filter -> filter.setSessionAuthenticationStrategy(newSession));
+        return chain;
     }
 
     @Bean
@@ -92,7 +107,8 @@ class SecurityConfig {
                 .authorizeHttpRequests(a -> a.anyRequest().permitAll())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .csrf(c -> c.disable())
-                .cors(c -> c.configurationSource(cors(properties.allowedOrigins(), List.of("GET"), false)))
+                .cors(c -> c.configurationSource(cors(properties.allowedOrigins(), List.of("GET"),
+                        List.of("Content-Type"), false)))
                 .requestCache(r -> r.disable())
                 .build();
     }
@@ -136,11 +152,12 @@ class SecurityConfig {
         return new HttpSessionSecurityContextRepository();
     }
 
-    private static CorsConfigurationSource cors(List<String> origins, List<String> methods, boolean credentials) {
+    private static CorsConfigurationSource cors(List<String> origins, List<String> methods, List<String> headers,
+                                                boolean credentials) {
         var config = new CorsConfiguration();
         config.setAllowedOrigins(origins);
         config.setAllowedMethods(methods);
-        config.setAllowedHeaders(List.of("Content-Type", CSRF_HEADER));
+        config.setAllowedHeaders(headers);
         config.setAllowCredentials(credentials);
         config.setMaxAge(3600L);
         var source = new UrlBasedCorsConfigurationSource();

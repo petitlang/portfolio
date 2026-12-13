@@ -6,6 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.TypeMismatchException;
 import org.springframework.core.NestedExceptionUtils;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -47,6 +48,13 @@ class ProblemHandler extends ResponseEntityExceptionHandler {
             return handleExceptionInternal(ex, body, headers, HttpStatus.BAD_REQUEST, request);
         }
         return super.handleTypeMismatch(ex, headers, status, request);
+    }
+
+    /** A change the database refuses because other content still points to it. */
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    ResponseEntity<ProblemDetail> handleConflict(DataIntegrityViolationException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT, "this is still in use by other content; change that content first"));
     }
 
     @ExceptionHandler(Exception.class)

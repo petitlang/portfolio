@@ -5,7 +5,7 @@ portfolio:
       # Tests drive monitoring rounds themselves instead of waiting for the scheduler.
       enabled: false
   security:
-    setup-token: test-setup-token
+    setup-token: test-setup-token-at-least-32-characters
   assets:
     public-base-url: https://assets.example.test
   publish:

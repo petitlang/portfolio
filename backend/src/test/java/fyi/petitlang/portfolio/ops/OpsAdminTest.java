@@ -115,6 +115,17 @@ class OpsAdminTest {
     }
 
     @Test
+    void aServiceAProjectStillShowsCannotBeDeleted() throws Exception {
+        assertThat(call(delete("/api/v1/admin/ops/edges/to-agendax")).getStatus()).isEqualTo(204);
+
+        var response = call(delete("/api/v1/admin/ops/nodes/agendax"));
+
+        assertThat(response.getStatus()).isEqualTo(409);
+        assertThat(response.getContentType()).startsWith("application/problem+json");
+        assertThat(body(response)).contains("still in use");
+    }
+
+    @Test
     void eachWritePublishesOneChange(AssertablePublishedEvents events) throws Exception {
         assertThat(send(post("/api/v1/admin/ops/nodes"), NODE).getStatus()).isEqualTo(201);
         assertThat(send(put("/api/v1/admin/ops/nodes/grafana"), NODE).getStatus()).isEqualTo(200);

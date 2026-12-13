@@ -28,4 +28,10 @@ public class IncidentTracker {
             open.get().end(at);
         }
     }
+
+    /** A node no longer watched (not deployed, nothing to check) cannot stay "down" for ever. */
+    @Transactional
+    public void endIfOpen(String nodeKey, Instant at) {
+        incidents.findFirstByNodeKeyAndEndedAtIsNullOrderByStartedAtDesc(nodeKey).ifPresent(i -> i.end(at));
+    }
 }

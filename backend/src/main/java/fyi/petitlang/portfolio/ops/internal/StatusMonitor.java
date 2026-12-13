@@ -80,6 +80,10 @@ public class StatusMonitor {
         Map<String, NodeStatus> statuses = new HashMap<>();
         for (OpsNodeEntity node : all) {
             boolean probed = node.deployed && node.publicUrl != null;
+            if (!probed) {
+                // Checks from before a pause or a new address say nothing about the service now.
+                recent.remove(node.key);
+            }
             var signals = new NodeSignals(
                     node.deployed,
                     probed,
@@ -89,7 +93,12 @@ public class StatusMonitor {
                     temperature);
             NodeStatus status = StatusRules.evaluate(signals);
             statuses.put(node.key, status);
-            incidents.record(node.key, status, StatusRules.answering(signals), StatusRules.cause(signals), at);
+            boolean watched = node.deployed && (probed || node.containerName != null);
+            if (watched) {
+                incidents.record(node.key, status, StatusRules.answering(signals), StatusRules.cause(signals), at);
+            } else {
+                incidents.endIfOpen(node.key, at);
+            }
         }
         snapshot.set(new StatusSnapshot(at, Map.copyOf(statuses)));
     }

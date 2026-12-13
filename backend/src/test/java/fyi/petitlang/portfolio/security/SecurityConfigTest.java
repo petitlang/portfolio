@@ -10,6 +10,13 @@ import com.jayway.jsonpath.JsonPath;
 import fyi.petitlang.portfolio.TestcontainersConfiguration;
 import java.nio.charset.StandardCharsets;
 import org.junit.jupiter.api.Test;
+import org.springframework.mock.web.MockHttpServletRequest;
+import org.springframework.mock.web.MockHttpServletResponse;
+import org.springframework.security.authentication.TestingAuthenticationToken;
+import org.springframework.security.web.FilterChainProxy;
+import org.springframework.security.web.authentication.session.SessionAuthenticationStrategy;
+import org.springframework.security.web.webauthn.authentication.WebAuthnAuthenticationFilter;
+import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -30,6 +37,9 @@ class SecurityConfigTest {
 
     @Autowired
     MockMvc mvc;
+
+    @Autowired
+    FilterChainProxy filters;
 
     @Test
     void theSiteMayReadThePublicApiFromTheBrowser() throws Exception {
@@ -69,6 +79,36 @@ class SecurityConfigTest {
                 .andReturn().getResponse();
         assertThat(response.getHeader(HttpHeaders.ACCESS_CONTROL_ALLOW_ORIGIN)).isEqualTo(SITE);
         assertThat(response.getHeader(HttpHeaders.ACCESS_CONTROL_ALLOW_CREDENTIALS)).isEqualTo("true");
+    }
+
+    @Test
+    void theFirstPasskeySetupMaySendItsTokenFromTheSite() throws Exception {
+        var response = mvc.perform(options("/api/v1/admin/setup")
+                        .header(HttpHeaders.ORIGIN, SITE)
+                        .header(HttpHeaders.ACCESS_CONTROL_REQUEST_METHOD, "POST")
+                        .header(HttpHeaders.ACCESS_CONTROL_REQUEST_HEADERS, "content-type,x-csrf-token,x-setup-token"))
+                .andReturn().getResponse();
+        assertThat(response.getHeader(HttpHeaders.ACCESS_CONTROL_ALLOW_HEADERS)).containsIgnoringCase("x-setup-token");
+    }
+
+    @Test
+    void signingInWithAPasskeyStartsANewSession() {
+        var signIn = filters.getFilterChains().stream()
+                .flatMap(chain -> chain.getFilters().stream())
+                .filter(WebAuthnAuthenticationFilter.class::isInstance)
+                .findFirst()
+                .orElseThrow();
+        var strategy = (SessionAuthenticationStrategy) ReflectionTestUtils.getField(signIn, "sessionStrategy");
+        // The browser signs in with the session it already has (an attacker could have planted it).
+        var request = new MockHttpServletRequest();
+        String before = request.getSession().getId();
+        request.setRequestedSessionId(before);
+        request.setRequestedSessionIdValid(true);
+
+        strategy.onAuthentication(new TestingAuthenticationToken("admin", null, "ROLE_ADMIN"), request,
+                new MockHttpServletResponse());
+
+        assertThat(request.getSession().getId()).isNotEqualTo(before);
     }
 
     @Test

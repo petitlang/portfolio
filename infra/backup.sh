@@ -5,8 +5,15 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 env_value() {
-  grep -E "^$1=" .env | tail -1 | cut -d= -f2-
+  { grep -E "^$1=" .env 2> /dev/null || true; } | tail -1 | cut -d= -f2-
 }
+
+for key in POSTGRES_USER POSTGRES_DB R2_ACCOUNT_ID BACKUP_R2_BUCKET BACKUP_R2_ACCESS_KEY_ID BACKUP_R2_SECRET_ACCESS_KEY; do
+  if [ -z "$(env_value "$key")" ]; then
+    echo "backup: ${key} is missing from .env" >&2
+    exit 2
+  fi
+done
 
 account="$(env_value R2_ACCOUNT_ID)"
 bucket="$(env_value BACKUP_R2_BUCKET)"

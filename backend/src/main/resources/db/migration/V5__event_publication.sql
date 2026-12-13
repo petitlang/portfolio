@@ -1,6 +1,7 @@
 -- Spring Modulith's event publication registry (spring-modulith-events-jpa 2.2):
--- a content change is recorded with each save and marked complete once the
--- publish module has handled it, so a crash cannot lose a rebuild.
+-- each content change is recorded with its save and marked complete once the
+-- publish module has queued it. The queued burst itself lives in memory, so the
+-- API also schedules one rebuild at every start (PublishOnStartup).
 
 create table event_publication (
     id                     uuid                     not null primary key,

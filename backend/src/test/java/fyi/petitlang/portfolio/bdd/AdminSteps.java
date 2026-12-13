@@ -13,7 +13,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 public class AdminSteps {
 
     /** The setup token configured in application-test.yaml. */
-    static final String SETUP_TOKEN = "test-setup-token";
+    static final String SETUP_TOKEN = "test-setup-token-at-least-32-characters";
 
     private final ApiSteps api;
     private final JdbcTemplate jdbc;

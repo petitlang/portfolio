@@ -27,6 +27,8 @@ public class PrometheusMetricsClient implements MetricsClient {
     static final String MEMORY_HIGH = "container_memory_working_set_bytes{name=\"%1$s\"}"
             + " / (container_spec_memory_limit_bytes{name=\"%1$s\"} > 0) > 0.9";
     static final String TEMPERATURE = "max(node_hwmon_temp_celsius)";
+    /** cAdvisor answers Prometheus; without it, no container series means "unknown", not "stopped". */
+    static final String CADVISOR_UP = "up{job=\"cadvisor\"} == 1";
 
     private final RestClient prometheus;
 
@@ -37,6 +39,9 @@ public class PrometheusMetricsClient implements MetricsClient {
     @Override
     public Optional<ContainerHealth> container(String name) {
         try {
+            if (!hasResult(CADVISOR_UP)) {
+                return Optional.empty();
+            }
             return Optional.of(new ContainerHealth(
                     hasResult(RUNNING.formatted(name)),
                     hasResult(CPU_HOT.formatted(name)),

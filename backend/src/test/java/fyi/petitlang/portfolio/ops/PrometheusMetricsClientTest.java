@@ -27,6 +27,7 @@ class PrometheusMetricsClientTest {
     static final String MEMORY_HIGH = "container_memory_working_set_bytes{name=\"portfolio-api\"}"
             + " / (container_spec_memory_limit_bytes{name=\"portfolio-api\"} > 0) > 0.9";
     static final String TEMPERATURE = "max(node_hwmon_temp_celsius)";
+    static final String CADVISOR_UP = "up{job=\"cadvisor\"} == 1";
 
     final RestClient.Builder builder = RestClient.builder().baseUrl("http://prometheus.test");
     final MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
@@ -58,6 +59,7 @@ class PrometheusMetricsClientTest {
 
     @Test
     void aRunningContainerWithoutStrain() {
+        expect("/api/v1/query", CADVISOR_UP, vector("1"));
         expect("/api/v1/query", RUNNING, vector("1"));
         expect("/api/v1/query", CPU_HOT, vector());
         expect("/api/v1/query", MEMORY_HIGH, vector());
@@ -67,7 +69,16 @@ class PrometheusMetricsClientTest {
     }
 
     @Test
+    void whenCadvisorReportsNothingContainerMetricsAreUnavailable() {
+        expect("/api/v1/query", CADVISOR_UP, vector());
+
+        assertThat(client.container("portfolio-api")).isEmpty();
+        server.verify();
+    }
+
+    @Test
     void noRecentSampleMeansNotRunning() {
+        expect("/api/v1/query", CADVISOR_UP, vector("1"));
         expect("/api/v1/query", RUNNING, vector());
         expect("/api/v1/query", CPU_HOT, vector());
         expect("/api/v1/query", MEMORY_HIGH, vector("0.95"));

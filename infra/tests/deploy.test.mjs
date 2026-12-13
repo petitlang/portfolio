@@ -59,6 +59,14 @@ test("a tag is required", () => {
   assert.match(run.stderr, /usage/);
 });
 
+test("a .env without API_PORT is reported, not silently fatal", () => {
+  const dir = server();
+  writeFileSync(join(dir, ".env"), "POSTGRES_PASSWORD=x\n");
+  const run = deploy(dir, ["new-sha"]);
+  assert.equal(run.status, 2);
+  assert.match(run.stderr, /API_PORT is missing from \.env/);
+});
+
 test("both scripts are valid bash", () => {
   for (const script of ["deploy.sh", "backup.sh"]) {
     const check = spawnSync("bash", ["-n", posix(join(here, "..", script))], { encoding: "utf8" });

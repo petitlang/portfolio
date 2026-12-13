@@ -70,6 +70,8 @@ public class OpsAdminService {
                     + connected.stream().map(OpsAdminMapper::id).collect(Collectors.joining(", ")));
         }
         nodes.delete(entity);
+        // Projects may still show this node's status: let the database say so now, as a 409.
+        nodes.flush();
         changed();
     }
 

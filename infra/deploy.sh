@@ -12,7 +12,7 @@ new="$1"
 previous=""
 [ -f .deployed-tag ] && previous="$(cat .deployed-tag)"
 # Read only API_PORT: .env is not a shell script and may hold any characters.
-port="$(grep -E '^API_PORT=' .env | tail -1 | cut -d= -f2-)"
+port="$( { grep -E '^API_PORT=' .env 2> /dev/null || true; } | tail -1 | cut -d= -f2-)"
 if [ -z "$port" ]; then
   echo "API_PORT is missing from .env" >&2
   exit 2

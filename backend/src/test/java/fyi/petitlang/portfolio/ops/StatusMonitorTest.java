@@ -17,6 +17,7 @@ import java.net.URI;
 import java.sql.Timestamp;
 import java.time.Duration;
 import java.time.Instant;
+import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -45,6 +46,7 @@ class StatusMonitorTest {
     @Autowired MetricsClient metricsClient;
     @Autowired IncidentTracker incidents;
     @Autowired OpsProperties properties;
+    @Autowired EntityManager entityManager;
 
     @BeforeEach
     void reset() {
@@ -58,7 +60,15 @@ class StatusMonitorTest {
         return new StatusMonitor(nodes, results, prober, metricsClient, incidents, clock, properties);
     }
 
+    /** Changes a node behind JPA's back, as the admin API would in its own transaction. */
+    void changeNode(String sql) {
+        jdbc.update(sql);
+        entityManager.clear();
+    }
+
+    /** Counts rows with SQL, after writing out what JPA still holds in this test's transaction. */
     int count(String sql, Object... args) {
+        entityManager.flush();
         return jdbc.queryForObject(sql, Integer.class, args);
     }
 
@@ -101,6 +111,36 @@ class StatusMonitorTest {
             afterRestart.runRound();
         }
         assertThat(count("select count(*) from incident where node_key = 'agendax'")).isEqualTo(1);
+    }
+
+    @Test
+    void anIncidentEndsWhenTheServiceIsNoLongerWatched() {
+        prober.answer(AGENDAX, StatusRulesTest.failed("timeout"), 3);
+        var monitor = newMonitor();
+        for (int i = 0; i < 3; i++) {
+            monitor.runRound();
+        }
+        changeNode("update ops_node set deployed = false where key = 'agendax'");
+
+        monitor.runRound();
+
+        assertThat(count("select count(*) from incident where node_key = 'agendax' and ended_at is null")).isZero();
+    }
+
+    @Test
+    void checksFromBeforeAPauseDoNotCount() {
+        prober.answer(AGENDAX, StatusRulesTest.failed("timeout"), 3);
+        var monitor = newMonitor();
+        for (int i = 0; i < 3; i++) {
+            monitor.runRound();
+        }
+        changeNode("update ops_node set public_url = null where key = 'agendax'");
+        monitor.runRound();
+        changeNode("update ops_node set public_url = 'https://agendax-test.petitlang.fyi' where key = 'agendax'");
+
+        monitor.runRound();
+
+        assertThat(monitor.snapshot().statuses().get("agendax")).isEqualTo(NodeStatus.UNKNOWN);
     }
 
     @Test
