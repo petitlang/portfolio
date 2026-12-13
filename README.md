@@ -9,25 +9,45 @@ Live at **https://petitlang.fyi** (once deployed).
 ```mermaid
 flowchart LR
   visitor[Visitor] -->|HTTPS| cf[Cloudflare<br/>static pages + CDN]
-  cf -->|tunnel| api[Spring Boot API]
-  api --> db[(PostgreSQL)]
+  cf -->|tunnel, api.petitlang.fyi| api[Spring Boot API]
+  api --> db[(PostgreSQL 18)]
   api -->|PromQL| prom[Prometheus]
   prom --> node[node_exporter]
   prom --> cadvisor[cAdvisor]
+  api -->|repository_dispatch| gh[GitHub Actions]
+  gh -->|rebuild| cf
+  api -->|uploads| r2[Cloudflare R2]
   cf -->|subdomains| demos[Project demos]
 ```
 
-- `frontend/` — Next.js static export in three languages, served by Cloudflare. Content comes from a `ContentSource`: local JSON files today, the Spring Boot API later, with no page changes.
-- `backend/` — Spring Boot API (next phase).
-- `infra/` — deployment files for the home server (next phase).
+- `frontend/` — Next.js static export in three languages, served by Cloudflare. Pages read content through a `ContentSource`: the JSON files in `frontend/content/` (the default, and what tests use) or the API (`CONTENT_SOURCE=api`). In the browser, the ops panel and the live demos poll the API's status every 10 seconds; `/admin/` is the owner's editor.
+- `backend/` — Spring Boot API: site content in three languages, live status of the home-server services, and the admin API (passkey sign-in).
+- `infra/` — five containers for the home server (`compose.yaml`), Prometheus configuration, deploy with rollback, nightly backups. See [`infra/README.md`](infra/README.md).
+- `contracts/openapi.json` — the API contract, written by the backend tests; the frontend generates its types from it.
+
+### Backend modules
+
+Package by feature with Spring Modulith; each module's `internal` package is private to it, and a test verifies the module boundaries.
+
+| Module | What it does |
+| --- | --- |
+| `profile` | Profile, experiences, education, skills: public reads and admin edits |
+| `project` | Projects and their metrics: public reads and admin edits |
+| `ops` | Service diagram; checks every service each 15 s, applies the status rules, records incidents; status, uptime and metric series endpoints |
+| `assets` | Image and PDF uploads to Cloudflare R2 |
+| `publish` | After a burst of saves, asks GitHub Actions to rebuild the site |
+| `security` | Filter chains, passkeys, CSRF, the one-time first-passkey setup |
+| `shared` | Translated text, languages, problem details, the `ContentChanged` event |
 
 ## Stack
 
-Next.js 16 (App Router, static export), React 19, TypeScript, Tailwind CSS 4, next-intl, React Flow, Zod · Vitest, Playwright + playwright-bdd (Gherkin), Biome · Cloudflare Workers static assets, GitHub Actions.
+- **Backend:** Java 25, Spring Boot 4.2 (Spring MVC on virtual threads), Spring Modulith 2.2, Spring Data JPA, Flyway, PostgreSQL 18, Spring Security passkeys, springdoc-openapi, Micrometer + Prometheus, AWS SDK (S3 API for R2) · JUnit 6, Cucumber, Testcontainers.
+- **Frontend:** Next.js 16 (App Router, static export), React 19, TypeScript, Tailwind CSS 4, next-intl, React Flow, TanStack Query, openapi-fetch, Zod · Vitest, Playwright + playwright-bdd (Gherkin), Biome.
+- **Infrastructure:** Docker Compose, Prometheus, node_exporter, cAdvisor, Cloudflare (Workers static assets, Tunnel, R2), GitHub Actions and GHCR.
 
 ## Run it locally
 
-Requires Node 22+ and pnpm.
+Frontend — requires Node 22+ and pnpm:
 
 ```bash
 cd frontend
@@ -36,21 +56,47 @@ pnpm dev            # http://localhost:3000/fr/
 pnpm lint && pnpm typecheck && pnpm test
 pnpm build          # static site in out/
 pnpm test:e2e       # Gherkin scenarios against out/, served by wrangler dev
+pnpm gen:api        # regenerate src/lib/api/schema.d.ts from contracts/openapi.json
 ```
 
-Watch the browser during end-to-end tests with `HEADLESS=false SLOWMO=500 pnpm test:e2e`. Every scenario saves a trace in `test-results/`; open one with `pnpm exec playwright show-trace <file>.zip`.
+Watch the browser during end-to-end tests with `HEADLESS=false SLOWMO=500 pnpm test:e2e`, or use an installed Chrome with `PW_CHANNEL=chrome`. Every scenario saves a trace in `test-results/`; open one with `pnpm exec playwright show-trace <file>.zip`.
+
+Backend — requires JDK 25 and Docker (PostgreSQL runs in a container):
+
+```bash
+cd backend
+./mvnw spring-boot:test-run -Dspring-boot.run.main-class=fyi.petitlang.portfolio.TestPortfolioApplication
+                    # API on http://localhost:8080 with a throwaway PostgreSQL 18
+./mvnw verify       # JUnit + Cucumber scenarios, writes contracts/openapi.json
+```
+
+Build the frontend from the running API with `CONTENT_SOURCE=api NEXT_PUBLIC_API_BASE_URL=http://localhost:8080 pnpm build`.
+
+Other checks:
+
+```bash
+node --test "backend/scripts/*.test.mjs" "infra/tests/*.test.mjs"
+node backend/scripts/generate-seed.mjs --check   # the database seed matches frontend/content
+```
 
 ## How it is built
 
 Test first, in small cycles, each phase in its own commit:
 
-- `BDD:` acceptance scenarios in Gherkin (`frontend/tests/e2e/features/`) with page objects and step definitions;
-- `RED:` a failing unit test;
+- `BDD:` acceptance scenarios in Gherkin (`frontend/tests/e2e/features/`, `backend/src/test/resources/features/`) with page objects and step definitions;
+- `RED:` a failing test, watched failing for the right reason;
 - `GREEN:` the smallest change that makes the tests pass;
 - `BLUE:` refactoring with the tests still green.
 
-Expected values in tests come from the specification, never from what the page currently shows.
+Expected values in tests come from the specification or the content files, never from what the code currently returns. The public API is checked field by field against `frontend/content/*.json` in all three languages, and a compile-time check fails `pnpm typecheck` when the API contract and the frontend's content types drift apart.
 
 ## Configuration
 
-Secrets never go in this repository. `frontend/.env.example` lists the variables; real values live in a `.env` on the server and in GitHub Actions secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`).
+Secrets never go in this repository; only `.env.example` files with example values do.
+
+| Where | Variables |
+| --- | --- |
+| `frontend/.env.example` | `CONTENT_SOURCE`, `NEXT_PUBLIC_API_BASE_URL` |
+| `infra/.env.example` | API port, database, passkeys and the one-time setup token, GitHub dispatch token, R2 for uploads and backups |
+| GitHub Actions secrets | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` |
+| GitHub Actions variables | `CONTENT_SOURCE` (`api` once the API is live), `API_BASE_URL` |
