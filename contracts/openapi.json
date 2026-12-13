@@ -84,6 +84,26 @@
         "required" : [ "level", "name" ],
         "type" : "object"
       },
+      "AdminMetric" : {
+        "properties" : {
+          "id" : {
+            "format" : "int64",
+            "type" : [ "integer", "null" ]
+          },
+          "label" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "sortOrder" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "value" : {
+            "$ref" : "#/components/schemas/I18nText"
+          }
+        },
+        "required" : [ "id", "label", "sortOrder", "value" ],
+        "type" : "object"
+      },
       "AdminPhoto" : {
         "properties" : {
           "alt" : {
@@ -153,6 +173,103 @@
         "required" : [ "about", "email", "fullName", "githubUrl", "headline", "languages", "linkedinUrl", "location", "openTo", "phone", "photo" ],
         "type" : "object"
       },
+      "AdminProject" : {
+        "properties" : {
+          "categories" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Category"
+            },
+            "maxItems" : 3,
+            "minItems" : 1,
+            "type" : "array"
+          },
+          "confidential" : {
+            "type" : "boolean"
+          },
+          "context" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "demoUrl" : {
+            "pattern" : "^(https://\\S+|/\\S*)$",
+            "type" : [ "string", "null" ]
+          },
+          "featured" : {
+            "type" : "boolean"
+          },
+          "kind" : {
+            "$ref" : "#/components/schemas/ProjectKind"
+          },
+          "opsNodeId" : {
+            "pattern" : "^[a-z0-9-]+$",
+            "type" : [ "string", "null" ]
+          },
+          "period" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "published" : {
+            "type" : "boolean"
+          },
+          "repoUrl" : {
+            "pattern" : "^https://\\S+$",
+            "type" : [ "string", "null" ]
+          },
+          "role" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "sections" : {
+            "items" : {
+              "$ref" : "#/components/schemas/AdminSection"
+            },
+            "type" : "array"
+          },
+          "slug" : {
+            "minLength" : 1,
+            "pattern" : "^[a-z0-9-]+$",
+            "type" : "string"
+          },
+          "sortOrder" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "tagline" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "tags" : {
+            "items" : {
+              "minLength" : 1,
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "team" : {
+            "items" : {
+              "$ref" : "#/components/schemas/AdminTeamMember"
+            },
+            "type" : "array"
+          },
+          "title" : {
+            "$ref" : "#/components/schemas/I18nText"
+          }
+        },
+        "required" : [ "categories", "confidential", "context", "demoUrl", "featured", "kind", "opsNodeId", "period", "published", "repoUrl", "role", "sections", "slug", "sortOrder", "tagline", "tags", "team", "title" ],
+        "type" : "object"
+      },
+      "AdminSection" : {
+        "properties" : {
+          "heading" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "paragraphs" : {
+            "items" : {
+              "$ref" : "#/components/schemas/I18nText"
+            },
+            "minItems" : 1,
+            "type" : "array"
+          }
+        },
+        "required" : [ "heading", "paragraphs" ],
+        "type" : "object"
+      },
       "AdminSkillGroup" : {
         "properties" : {
           "id" : {
@@ -177,6 +294,19 @@
           }
         },
         "required" : [ "id", "items", "name", "sortOrder" ],
+        "type" : "object"
+      },
+      "AdminTeamMember" : {
+        "properties" : {
+          "githubHandle" : {
+            "type" : [ "string", "null" ]
+          },
+          "name" : {
+            "minLength" : 1,
+            "type" : "string"
+          }
+        },
+        "required" : [ "githubHandle", "name" ],
         "type" : "object"
       },
       "Category" : {
@@ -1026,6 +1156,262 @@
           }
         },
         "tags" : [ "profile-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/projects" : {
+      "get" : {
+        "operationId" : "projects",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/AdminProject"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "project-admin-controller" ]
+      },
+      "post" : {
+        "operationId" : "create",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminProject"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminProject"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "project-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/projects/{slug}" : {
+      "delete" : {
+        "operationId" : "delete",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "project-admin-controller" ]
+      },
+      "get" : {
+        "operationId" : "project",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminProject"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "project-admin-controller" ]
+      },
+      "put" : {
+        "operationId" : "update",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminProject"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminProject"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "project-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/projects/{slug}/metrics" : {
+      "get" : {
+        "operationId" : "metrics",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/AdminMetric"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "project-admin-controller" ]
+      },
+      "post" : {
+        "operationId" : "createMetric",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminMetric"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminMetric"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "project-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/projects/{slug}/metrics/{id}" : {
+      "delete" : {
+        "operationId" : "deleteMetric",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "project-admin-controller" ]
+      },
+      "put" : {
+        "operationId" : "updateMetric",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminMetric"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminMetric"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "project-admin-controller" ]
       }
     },
     "/api/v1/admin/setup" : {
