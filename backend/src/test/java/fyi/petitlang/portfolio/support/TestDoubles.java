@@ -28,6 +28,12 @@ public class TestDoubles {
 
     @Bean
     @Primary
+    FakeSiteRebuilder fakeSiteRebuilder() {
+        return new FakeSiteRebuilder();
+    }
+
+    @Bean
+    @Primary
     MutableClock mutableClock() {
         return new MutableClock();
     }
