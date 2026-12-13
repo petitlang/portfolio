@@ -1,2 +1,4 @@
+# LF everywhere: Biome and the generated files expect it, on every OS.
+* text=auto eol=lf
 # Generated contract: identical bytes on every OS.
 contracts/openapi.json text eol=lf
