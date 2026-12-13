@@ -22,6 +22,12 @@ public class TestDoubles {
 
     @Bean
     @Primary
+    FakeObjectStorage fakeObjectStorage() {
+        return new FakeObjectStorage();
+    }
+
+    @Bean
+    @Primary
     MutableClock mutableClock() {
         return new MutableClock();
     }

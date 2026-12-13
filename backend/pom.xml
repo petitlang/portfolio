@@ -21,6 +21,7 @@
         <spring-modulith.version>2.2.0</spring-modulith.version>
         <cucumber.version>8.1.0</cucumber.version>
         <springdoc.version>3.3.0</springdoc.version>
+        <awssdk.version>2.60.4</awssdk.version>
     </properties>
 
     <dependencyManagement>
@@ -87,6 +88,11 @@
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-api</artifactId>
             <version>${springdoc.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>s3</artifactId>
+            <version>${awssdk.version}</version>
         </dependency>
         <dependency>
             <groupId>org.postgresql</groupId>

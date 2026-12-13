@@ -6,6 +6,8 @@ portfolio:
       enabled: false
   security:
     setup-token: test-setup-token
+  assets:
+    public-base-url: https://assets.example.test
 spring:
   flyway:
     # Scenarios tagged @mutates reset the database with clean + migrate.
