@@ -153,3 +153,24 @@ test("a public demo has no lock and asks for no email", async () => {
     expect(page).not.toContain("mailto:");
   }
 });
+
+describe("the demo button of a project page", () => {
+  test.each([
+    ["agendax", true],
+    ["campusmart", true],
+    ["petitlang-fyi", false],
+  ])(
+    "%s: another website opens in a new tab, this one does not (%s)",
+    async (slug, newTab) => {
+      const project = await getContentSource().getProject(slug, "fr");
+      if (!project?.demoUrl) throw new Error(`${slug} has no demo to open`);
+      const page = await html(
+        "fr",
+        <ProjectDetail project={project} locale="fr" contactEmail={EMAIL} />,
+      );
+      const demo = link(page, project.demoUrl);
+      expect(demo.includes('target="_blank"')).toBe(newTab);
+      expect(demo.includes('rel="noopener"')).toBe(newTab);
+    },
+  );
+});
