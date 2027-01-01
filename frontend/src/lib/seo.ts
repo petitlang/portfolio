@@ -1,4 +1,5 @@
 import type { Metadata, MetadataRoute } from "next";
+import { entryPath } from "@/features/journal/journal";
 import { routing } from "@/i18n/routing";
 import { getContentSource } from "@/lib/content";
 import type { Locale, Profile } from "@/lib/content/types";
@@ -82,11 +83,15 @@ export async function pageMetadata({
 }
 
 /** Every page of the site in every language, for sitemap.xml. */
-export function sitemapEntries(projectSlugs: string[]): MetadataRoute.Sitemap {
+export function sitemapEntries(
+  projectSlugs: string[],
+  journalPages: { slug: string; entry: string }[] = [],
+): MetadataRoute.Sitemap {
   const paths = [
     "/",
     "/projects/",
     ...projectSlugs.map((slug) => `/projects/${slug}/`),
+    ...journalPages.map(({ slug, entry }) => entryPath(slug, entry)),
     "/cv/",
     "/ops/",
   ];

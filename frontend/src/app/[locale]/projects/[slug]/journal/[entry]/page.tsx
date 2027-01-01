@@ -5,7 +5,7 @@ import { JournalEntryView } from "@/features/journal/JournalEntryView";
 import { entryPath } from "@/features/journal/journal";
 import { getContentSource } from "@/lib/content";
 import type { Locale } from "@/lib/content/types";
-import { journalPages } from "@/lib/journal-pages";
+import { journalParams } from "@/lib/journal-pages";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -13,7 +13,7 @@ export const dynamicParams = false;
 type Params = { locale: Locale; slug: string; entry: string };
 
 export function generateStaticParams() {
-  return journalPages(getContentSource());
+  return journalParams(getContentSource());
 }
 
 export async function generateMetadata({

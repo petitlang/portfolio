@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/localize-404.mjs && node scripts/name-prefetch-files.mjs",
+    "build": "next build && node scripts/localize-404.mjs && node scripts/name-prefetch-files.mjs && node scripts/drop-placeholder-pages.mjs",
     "lint": "biome check .",
     "format": "biome format --write .",
     "typecheck": "next typegen && tsc --noEmit",
