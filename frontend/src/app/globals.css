@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./journal.css";
 
 /*
  * A black board under a cyan signal: black ground, cool white text, cyan for

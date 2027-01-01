@@ -12,6 +12,7 @@ describe("content fixtures", () => {
       [
         "education",
         "experience",
+        "journal",
         "ops-topology",
         "profile",
         "projects",

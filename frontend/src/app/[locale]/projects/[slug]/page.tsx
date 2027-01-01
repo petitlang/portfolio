@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
+import { ViewTransition } from "react";
 import { ProjectDetail } from "@/features/projects/ProjectDetail";
 import { getContentSource } from "@/lib/content";
 import type { Locale } from "@/lib/content/types";
@@ -33,16 +34,23 @@ export default async function ProjectPage({
   const { locale, slug } = (await params) as { locale: Locale; slug: string };
   setRequestLocale(locale);
   const content = getContentSource();
-  const [project, profile] = await Promise.all([
+  const [project, journal, profile] = await Promise.all([
     content.getProject(slug, locale),
+    content.getJournal(slug, locale),
     content.getProfile(locale),
   ]);
   if (!project) notFound();
   return (
-    <ProjectDetail
-      project={project}
-      locale={locale}
-      contactEmail={profile.email}
-    />
+    <ViewTransition
+      exit={{ "journal-open": "journal-fade", default: "none" }}
+      default="none"
+    >
+      <ProjectDetail
+        project={project}
+        journal={journal}
+        locale={locale}
+        contactEmail={profile.email}
+      />
+    </ViewTransition>
   );
 }

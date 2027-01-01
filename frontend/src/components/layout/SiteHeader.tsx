@@ -19,7 +19,10 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
   const profile = await getContentSource().getProfile(locale);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-paper/80 backdrop-blur-md">
+    <header
+      className="sticky top-0 z-40 border-b border-rule bg-paper/80 backdrop-blur-md"
+      style={{ viewTransitionName: "site-header" }}
+    >
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-3 px-5 py-3.5 sm:px-8">
         <Link
           href="/"

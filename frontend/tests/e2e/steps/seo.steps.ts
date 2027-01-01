@@ -28,3 +28,17 @@ Then("the link preview image is {string}", async ({ page }, url: string) => {
 Then("the link preview address is {string}", async ({ page }, url: string) => {
   await expect(page.locator(meta("og:url"))).toHaveAttribute("content", url);
 });
+
+Then("the page description is {string}", async ({ page }, text: string) => {
+  await expect(page.locator('head meta[name="description"]')).toHaveAttribute(
+    "content",
+    text,
+  );
+});
+
+Then("the canonical address is {string}", async ({ page }, url: string) => {
+  await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    url,
+  );
+});

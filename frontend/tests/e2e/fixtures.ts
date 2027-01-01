@@ -2,6 +2,7 @@ import { test as base, createBdd } from "playwright-bdd";
 import { AdminPage } from "./pages/AdminPage";
 import { DemoLinksPage } from "./pages/DemoLinksPage";
 import { HomePage } from "./pages/HomePage";
+import { JournalPage } from "./pages/JournalPage";
 import { OpsPage } from "./pages/OpsPage";
 import { ProjectPage } from "./pages/ProjectPage";
 import { ProjectsPage } from "./pages/ProjectsPage";
@@ -12,6 +13,7 @@ type Pages = {
   site: SitePage;
   home: HomePage;
   projects: ProjectsPage;
+  journal: JournalPage;
   project: ProjectPage;
   ops: OpsPage;
   admin: AdminPage;
@@ -30,6 +32,7 @@ export const test = base.extend<Pages>({
   site: async ({ page }, use) => use(new SitePage(page)),
   home: async ({ page }, use) => use(new HomePage(page)),
   projects: async ({ page }, use) => use(new ProjectsPage(page)),
+  journal: async ({ page }, use) => use(new JournalPage(page)),
   project: async ({ page }, use) => use(new ProjectPage(page)),
   ops: async ({ page }, use) => use(new OpsPage(page)),
   admin: async ({ page }, use) => use(new AdminPage(page)),

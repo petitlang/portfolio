@@ -66,7 +66,7 @@
     "team": "团队",
     "openDemo": "打开演示",
     "sourceCode": "源代码",
-    "confidential": "客户项目：源代码和硬件文件不公开。",
+    "confidential": "合作项目：源代码和硬件文件不公开。",
     "allProjects": "全部项目",
     "categoriesLabel": "分类"
   },
@@ -129,5 +129,33 @@
     "data": "数据",
     "devops": "DevOps",
     "testing": "测试"
+  },
+  "journal": {
+    "title": "开发日记",
+    "cardLabel": "开发日记 · {count} 个节点",
+    "latest": "最近：{title}",
+    "ongoing": "进行中",
+    "filterLabel": "只看",
+    "filterAll": "全部",
+    "position": "第 {index} 个节点，共 {total} 个",
+    "kinds": {
+      "feedback": "客户反馈",
+      "problem": "问题与解决",
+      "decision": "技术决定",
+      "milestone": "里程碑"
+    },
+    "situation": "发生了什么",
+    "reasoning": "我怎么判断",
+    "action": "我做了什么",
+    "result": "结果",
+    "lesson": "学到的",
+    "before": "之前",
+    "after": "之后",
+    "links": "链接",
+    "previous": "上一个节点",
+    "next": "下一个节点",
+    "pager": "相邻节点",
+    "keys": "按 ← → 键切换节点。",
+    "back": "回到项目"
   }
 }

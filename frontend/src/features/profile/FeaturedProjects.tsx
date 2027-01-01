@@ -1,5 +1,6 @@
 import { ArrowRight, Sparkles } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import type { JournalTeaser } from "@/features/journal/journal";
 import { ProjectCard } from "@/features/projects/ProjectCard";
 import { Link } from "@/i18n/navigation";
 import type { Locale, ProjectSummary } from "@/lib/content/types";
@@ -7,9 +8,12 @@ import { SectionHeading } from "./SectionHeading";
 
 export async function FeaturedProjects({
   projects,
+  journals,
   locale,
 }: {
   projects: ProjectSummary[];
+  /** What each card says about its project's journal, by slug. */
+  journals: Record<string, JournalTeaser | null>;
   locale: Locale;
 }) {
   const t = await getTranslations({ locale, namespace: "home" });
@@ -40,6 +44,7 @@ export async function FeaturedProjects({
             <ProjectCard
               project={project}
               liveDemoLabel={tp("liveDemo")}
+              journal={journals[project.slug]}
               headingLevel={3}
             />
           </li>

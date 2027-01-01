@@ -45,14 +45,14 @@ Feature: Projects show what Mouzheng built and how
     When I open "/en/projects/zookeeper-lab/"
     Then the "Source code" link points to "https://github.com/petitlang/zooKeeperLab"
 
-  Scenario: A confidential client project links to no repository
+  Scenario: A confidential project links to no repository
     When I open "/en/projects/gogodgo/"
     Then the main content has no link to "github.com"
     And the only GitHub links on the page are:
       | link                                   |
       | https://github.com/petitlang           |
       | https://github.com/petitlang/portfolio |
-    And the page says "Client project: source code and hardware files are not public."
+    And the page says "Partner project: source code and hardware files are not public."
 
   Scenario: Switching language on a project page keeps the project
     Given I open "/fr/projects/gogodgo/"

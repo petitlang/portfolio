@@ -35,3 +35,37 @@ Feature: The owner edits the site from a private admin page
     When I open "/admin/"
     And I save
     Then the "Headline (zh)" field shows "must not be blank"
+
+  Scenario: A draft of the journal is published from the editor
+    Given the admin API answers as signed in
+    When I open "/admin/"
+    And I edit the journal entry "Draft: A client wrote back" of "petitlang-fyi"
+    Then the "Status" field reads "draft"
+    When I choose "published" as "Status"
+    And I save
+    Then the admin API received the journal entry "client-feedback" of "petitlang-fyi" as "published"
+    And the admin page says "Saved. The site rebuilds after a quiet minute."
+
+  Scenario: Saving a draft says that visitors do not see it
+    Given the admin API answers as signed in
+    When I open "/admin/"
+    And I edit the journal entry "Draft: A client wrote back" of "petitlang-fyi"
+    And I change the "Gist (en)" field to "The export was missing a column"
+    And I save
+    Then the admin API received the journal entry "client-feedback" of "petitlang-fyi" as "draft"
+    And the admin page says "Saved as a draft. Visitors do not see it."
+
+  Scenario: A new journal entry starts as an empty draft
+    Given the admin API answers as signed in
+    When I open "/admin/"
+    And I start a new journal entry of "petitlang-fyi"
+    Then the "Status" field reads "draft"
+    And the "Links" field reads "[]"
+
+  Scenario: A refused link shows its reason under the links
+    Given the admin API answers as signed in
+    And the admin API refuses journal saves because "links[0].url" "must match https://"
+    When I open "/admin/"
+    And I edit the journal entry "The back end goes live" of "petitlang-fyi"
+    And I save
+    Then the "Links" field shows "links[0].url: must match https://"

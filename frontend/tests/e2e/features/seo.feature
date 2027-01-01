@@ -7,6 +7,7 @@ Feature: Search engines and link previews understand the site
     When I download "/sitemap.xml"
     Then the server answers 200
     And the file mentions "<loc>https://petitlang.fyi/zh/projects/gogodgo/</loc>"
+    And the file mentions "<loc>https://petitlang.fyi/zh/projects/petitlang-fyi/journal/status-light-that-lied/</loc>"
     And the file mentions "hreflang=\"x-default\""
 
   Scenario: Robots may crawl everything and know where the sitemap is
@@ -26,3 +27,15 @@ Feature: Search engines and link previews understand the site
       | /fr/                  | Mouzheng LI · Élève-ingénieur ISEP · Full-stack, embarqué & IA          |
       | /en/projects/agendax/ | AgendaX · restaurant scheduling · Mouzheng LI                           |
       | /zh/ops/              | 运维面板 · Mouzheng LI                                                  |
+      | /fr/projects/petitlang-fyi/journal/status-light-that-lied/ | Le voyant d'état mentait · Mouzheng LI |
+
+  Scenario: A journal entry describes itself to search engines with its gist
+    When I open "/en/projects/petitlang-fyi/journal/status-light-that-lied/"
+    Then the page description is "CampusMart sat behind a sign-in page at the time, and the monitoring took that page for a service that was up."
+    And the canonical address is "https://petitlang.fyi/en/projects/petitlang-fyi/journal/status-light-that-lied/"
+    And the page declares these language versions:
+      | hreflang  | href                                                                            |
+      | fr        | https://petitlang.fyi/fr/projects/petitlang-fyi/journal/status-light-that-lied/ |
+      | en        | https://petitlang.fyi/en/projects/petitlang-fyi/journal/status-light-that-lied/ |
+      | zh        | https://petitlang.fyi/zh/projects/petitlang-fyi/journal/status-light-that-lied/ |
+      | x-default | https://petitlang.fyi/fr/projects/petitlang-fyi/journal/status-light-that-lied/ |

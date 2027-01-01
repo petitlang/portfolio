@@ -3,6 +3,7 @@ import {
   educationFile,
   experienceFile,
   fixtureFiles,
+  journalFile,
   opsTopologyFile,
   profileFile,
   projectsFile,
@@ -10,20 +11,26 @@ import {
 } from "./schema";
 import type {
   ContentSource,
+  JournalEntry,
+  JournalEntrySummary,
+  JournalHighlight,
   Locale,
   ProjectDetail,
   ProjectSummary,
 } from "./types";
 
 type ProjectRow = ReturnType<typeof projectsFile.parse>[number];
+type JournalRow = ReturnType<ReturnType<typeof journalFile>["parse"]>[number];
 
 // Parsing here makes `next build` fail on invalid or untranslated content.
+const projects = projectsFile.parse(fixtureFiles.projects.data);
 const data = {
   profile: profileFile.parse(fixtureFiles.profile.data),
   experience: experienceFile.parse(fixtureFiles.experience.data),
   education: educationFile.parse(fixtureFiles.education.data),
   skills: skillsFile.parse(fixtureFiles.skills.data),
-  projects: projectsFile.parse(fixtureFiles.projects.data),
+  projects,
+  journal: journalFile(projects).parse(fixtureFiles.journal.data),
   ops: opsTopologyFile.parse(fixtureFiles["ops-topology"].data),
 };
 
@@ -66,6 +73,50 @@ function toDetail(p: ProjectRow, l: Locale): ProjectDetail {
     repoUrl: p.repoUrl,
     team: p.team.map((m) => ({ name: m.name, githubHandle: m.githubHandle })),
     confidential: p.confidential,
+  };
+}
+
+function toEntrySummary(e: JournalRow, l: Locale): JournalEntrySummary {
+  return {
+    id: e.id,
+    date: e.date,
+    kind: e.kind,
+    title: localize(e.title, l),
+    gist: localize(e.gist, l),
+  };
+}
+
+function toHighlight(
+  h: NonNullable<JournalRow["highlight"]>,
+  l: Locale,
+): JournalHighlight {
+  const label = localize(h.label, l);
+  if ("value" in h) return { label, value: localize(h.value, l) };
+  return {
+    label,
+    before: { amount: h.before.amount, text: localize(h.before.text, l) },
+    after: { amount: h.after.amount, text: localize(h.after.text, l) },
+  };
+}
+
+function toEntry(e: JournalRow, l: Locale): JournalEntry {
+  return {
+    ...toEntrySummary(e, l),
+    situation: localize(e.situation, l),
+    reasoning: e.reasoning && localize(e.reasoning, l),
+    action: localize(e.action, l),
+    result: e.result && localize(e.result, l),
+    lesson: e.lesson && localize(e.lesson, l),
+    highlight: e.highlight && toHighlight(e.highlight, l),
+    images: e.images.map((i) => ({
+      src: i.src,
+      width: i.width,
+      height: i.height,
+      alt: localize(i.alt, l),
+      caption: localize(i.caption, l),
+    })),
+    links: e.links.map((x) => ({ label: localize(x.label, l), url: x.url })),
+    tags: e.tags,
   };
 }
 
@@ -129,6 +180,18 @@ export const fixtureSource: ContentSource = {
   },
   async getProjectSlugs() {
     return data.projects.map((p) => p.slug);
+  },
+  async getJournal(projectSlug, l) {
+    return data.journal
+      .filter((e) => e.projectSlug === projectSlug)
+      .sort((a, b) => a.sortOrder - b.sortOrder)
+      .map((e) => toEntrySummary(e, l));
+  },
+  async getJournalEntry(projectSlug, id, l) {
+    const e = data.journal.find(
+      (x) => x.projectSlug === projectSlug && x.id === id,
+    );
+    return e ? toEntry(e, l) : null;
   },
   async getOpsTopology(l) {
     return {
