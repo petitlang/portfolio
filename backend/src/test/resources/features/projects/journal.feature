@@ -12,17 +12,24 @@ Feature: A project's journal is listed step by step and told in the visitor's la
   Scenario: One step tells the whole story
     When I GET "/api/v1/projects/gogodgo/journal/on-device-distance?lang=en"
     Then the response status is 200
-    And the JSON at "$.date" is null
-    And the JSON at "$.highlight.before.text" is "24%"
+    And the JSON at "$.date" is "2026-12"
+    And the JSON at "$.lesson" is "When a model is off, check the data before changing the model."
+    And the JSON at "$.highlight.before.text" is "20%"
     And the JSON at "$.highlight.after.amount" is "9.5"
     And the JSON at "$.links" has 0 items
+
+  Scenario: What is not known is null
+    When I GET "/api/v1/projects/gogodgo/journal/shenzhen-suppliers?lang=en"
+    Then the response status is 200
+    And the JSON at "$.reasoning" is null
+    And the JSON at "$.highlight" is null
 
   Scenario: Without a language the journal is in French
     When I GET "/api/v1/projects/petitlang-fyi/journal/status-light-that-lied"
     Then the JSON at "$.title" is "Le voyant d'état mentait"
 
   Scenario: A project without a journal has an empty one
-    When I GET "/api/v1/projects/agendax/journal?lang=en"
+    When I GET "/api/v1/projects/campusmart/journal?lang=en"
     Then the response status is 200
     And the JSON at "$" has 0 items
 

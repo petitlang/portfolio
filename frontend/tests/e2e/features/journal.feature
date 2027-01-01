@@ -13,9 +13,9 @@ Feature: Each project tells its story along a timeline
       | /en/projects/ | petitlang.fyi · this website | Build journal · 5 entries  | Latest: The status light was lying         |
       | /zh/projects/ | petitlang.fyi · 本网站       | 开发日记 · 5 个节点        | 最近：状态灯说谎                           |
 
-  Scenario: The latest entry on a card is one that has a date
+  Scenario: A card names the latest entry of its journal
     When I open "/en/projects/"
-    Then the card "GOGODGO · smart tag for dogs" announces "Build journal · 5 entries" and "Latest: A 15-volume specification"
+    Then the card "GOGODGO · smart tag for dogs" announces "Build journal · 7 entries" and "Latest: Distance error cut from 20% to 9.5%"
 
   Scenario: A card with a journal is still one single link
     When I open "/en/"
@@ -24,8 +24,8 @@ Feature: Each project tells its story along a timeline
 
   Scenario: A project without a journal looks as it did before
     When I open "/en/projects/"
-    Then the card "AgendaX · restaurant scheduling" announces no journal
-    When I open "/en/projects/agendax/"
+    Then the card "CampusMart · vulnerable shop (CTF)" announces no journal
+    When I open "/en/projects/campusmart/"
     Then the page shows no timeline
 
   Scenario: The project page tells every step in one sentence
@@ -40,9 +40,14 @@ Feature: Each project tells its story along a timeline
     And the timeline ends with "In progress"
     And the timeline comes after "Context" and before "Architecture"
 
-  Scenario: A step without a date shows none
-    When I open "/en/projects/gogodgo/"
-    Then the entry "Distance error cut from 24% to 9.5%" shows no date
+  Scenario: Client feedback tells its story on a project with screenshots too
+    When I open "/en/projects/agendax/"
+    Then the timeline "Build journal" shows these entries:
+      | date     | kind            | title                                  | gist                                                                      |
+      | Nov 2026 | Client feedback | Seeing the schedule without the app    | Employees can check their week on the restaurant's punch clock.            |
+      | Nov 2026 | Client feedback | Not short of staff, just counted twice | The kitchen's needs were counted twice, so the schedule showed a gap.     |
+      | Nov 2026 | Client feedback | Same profile, but one always works more | I reproduced the problem and made the schedule share hours more evenly.  |
+    And the timeline comes after "Context" and before "What it does"
 
   Scenario: Choosing a kind steps the other entries back without hiding them
     Given I open "/en/projects/petitlang-fyi/"
@@ -95,10 +100,22 @@ Feature: Each project tells its story along a timeline
       | section       |
       | What happened |
       | What I did    |
+      | Result        |
+
+  Scenario Outline: A long figure is not cut in two on a phone
+    Given my screen is 375 by 812 pixels
+    When I open "<path>"
+    Then both ends of the figure "<label>" stay on one line
+
+    Examples:
+      | path                                     | label                         |
+      | /fr/projects/agendax/journal/fair-hours/ | Heures des deux employés      |
+      | /en/projects/agendax/journal/fair-hours/ | Hours for the two employees   |
+      | /zh/projects/agendax/journal/fair-hours/ | 两名员工的工时                |
 
   Scenario: A figure shows where it started and where it ended
     When I open "/fr/projects/gogodgo/journal/on-device-distance/"
-    Then the figure "Erreur de distance" goes from "24 %" to "9,5 %"
+    Then the figure "Erreur de distance" goes from "20 %" to "9,5 %"
 
   Scenario: Two pictures show the site before and after
     When I open "/en/projects/petitlang-fyi/journal/new-look-the-same-day/"
@@ -106,6 +123,18 @@ Feature: Each project tells its story along a timeline
       | caption                              |
       | Before: light paper                  |
       | After: black and cyan circuit board  |
+
+  Scenario Outline: Photos show where the work took place
+    When I open "<path>"
+    Then these pictures load:
+      | caption  |
+      | <first>  |
+      | <second> |
+
+    Examples:
+      | path                                                 | first                                                                            | second                        |
+      | /en/projects/gogodgo/journal/first-field-recordings/ | January 2026: an early recorder on the dog's back, with chalk marks on the ground. | Passing the mark labelled 44. |
+      | /en/projects/gogodgo/journal/shenzhen-suppliers/     | An LED workshop, seen during the visits.                                         | A wire bonder at work.        |
 
   Scenario: The keyboard is enough
     Given I open "/en/projects/petitlang-fyi/"
@@ -147,10 +176,12 @@ Feature: Each project tells its story along a timeline
     Examples:
       | path                                                       | title                                        |
       | /en/projects/gogodgo/journal/esp32-s3-prototype/           | An ESP32-S3 prototype to validate the product |
-      | /en/projects/gogodgo/journal/shenzhen-suppliers/           | Supplier visits in Shenzhen                  |
-      | /en/projects/gogodgo/journal/move-to-nrf54l15/             | Moving to the nRF54L15                       |
-      | /en/projects/gogodgo/journal/fifteen-volume-specification/ | A 15-volume specification                    |
-      | /en/projects/gogodgo/journal/on-device-distance/           | Distance error cut from 24% to 9.5%          |
+      | /en/projects/gogodgo/journal/shenzhen-suppliers/           | Choosing a factory in Shenzhen               |
+      | /en/projects/gogodgo/journal/first-field-recordings/       | When the dog runs, the sensor clips          |
+      | /en/projects/gogodgo/journal/move-to-nrf54l15/             | Moving to the nRF54L15 to save power         |
+      | /en/projects/gogodgo/journal/fifteen-volume-specification/ | Writing a 15-volume specification            |
+      | /en/projects/gogodgo/journal/on-device-distance/           | Distance error cut from 20% to 9.5%          |
+      | /en/projects/gogodgo/journal/battery-life-conditions/      | Battery life: state the conditions first     |
 
   Scenario: Everything can be read and followed before any script loads
     Given scripts do not load

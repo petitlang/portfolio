@@ -83,11 +83,6 @@ Then(
   },
 );
 
-Then("the entry {string} shows no date", async ({ journal }, title: string) => {
-  await expect(journal.entry(title)).toBeVisible();
-  await expect(journal.entry(title).getByRole("time")).toHaveCount(0);
-});
-
 When(
   "I show only {string} in the timeline",
   async ({ journal }, kind: string) => {
@@ -207,6 +202,19 @@ Given("I keep an eye on the timeline beside the entry", async ({ journal }) => {
 Then("it is still the same timeline", async ({ journal }) => {
   expect(await journal.sameRail()).toBe(true);
 });
+
+Then(
+  "both ends of the figure {string} stay on one line",
+  async ({ journal }, label: string) => {
+    const figure = journal.figure(label);
+    for (const end of ["figure-before", "figure-after"]) {
+      const lines = await figure
+        .getByTestId(end)
+        .evaluate((text) => text.getClientRects().length);
+      expect(lines, end).toBe(1);
+    }
+  },
+);
 
 Then(
   "the figure {string} goes from {string} to {string}",
