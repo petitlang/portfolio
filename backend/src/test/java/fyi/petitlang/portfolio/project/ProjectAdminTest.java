@@ -81,26 +81,29 @@ class ProjectAdminTest {
         assertThat((String) JsonPath.read(before, "$.opsNodeId")).isEqualTo("agendax");
     }
 
-    String campusmart() throws Exception {
-        return body(call(get("/api/v1/admin/projects/campusmart")));
+    /** No seeded demo is behind a sign-in any more: these tests put AgendaX's there. */
+    void putAgendaxOnRequest() {
+        jdbc.update("update project set demo_access = 'on-request' where slug = 'agendax'");
     }
 
     @Test
     void aDemoBehindASignInKeepsItsAccessOnRequestThroughPut() throws Exception {
-        String before = campusmart();
+        putAgendaxOnRequest();
+        String before = agendax();
         assertThat((String) JsonPath.read(before, "$.demoAccess")).isEqualTo("on-request");
-        assertThat(send(put("/api/v1/admin/projects/campusmart"), before).getStatus()).isEqualTo(200);
-        assertThat((String) JsonPath.read(campusmart(), "$.demoAccess")).isEqualTo("on-request");
+        assertThat(send(put("/api/v1/admin/projects/agendax"), before).getStatus()).isEqualTo(200);
+        assertThat((String) JsonPath.read(agendax(), "$.demoAccess")).isEqualTo("on-request");
     }
 
     /** An editor that does not know the field must not quietly open the demo to everyone. */
     @Test
     void aProjectSentWithoutItsDemoAccessIsRefused() throws Exception {
-        String without = JsonPath.parse(campusmart()).delete("$.demoAccess").jsonString();
-        var response = send(put("/api/v1/admin/projects/campusmart"), without);
+        putAgendaxOnRequest();
+        String without = JsonPath.parse(agendax()).delete("$.demoAccess").jsonString();
+        var response = send(put("/api/v1/admin/projects/agendax"), without);
         assertThat(response.getStatus()).isEqualTo(400);
         assertThat(body(response)).contains("demoAccess");
-        assertThat((String) JsonPath.read(campusmart(), "$.demoAccess")).isEqualTo("on-request");
+        assertThat((String) JsonPath.read(agendax(), "$.demoAccess")).isEqualTo("on-request");
     }
 
     @Test

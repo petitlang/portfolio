@@ -108,15 +108,13 @@ describe("fixture ContentSource", () => {
     expect(fixtureFiles.projects.schema.safeParse(bad).success).toBe(false);
   });
 
-  test("only CampusMart's demo needs access on request", async () => {
-    const projects = await src().getProjects("en");
-    const onRequest = projects.filter((p) => p.demoAccess === "on-request");
-    expect(onRequest.map((p) => p.slug)).toEqual(["campusmart"]);
-    for (const p of projects) {
-      if (p.slug !== "campusmart") expect(p.demoAccess, p.slug).toBe("public");
+  // CampusMart lost its sign-in on 2027-01-01: no demo is on request any more.
+  test("every demo is open to everyone", async () => {
+    for (const p of await src().getProjects("en")) {
+      expect(p.demoAccess, p.slug).toBe("public");
     }
     expect((await src().getProject("campusmart", "fr"))?.demoAccess).toBe(
-      "on-request",
+      "public",
     );
   });
 
