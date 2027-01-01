@@ -88,11 +88,6 @@
 }
 
 .journal-copper,
-.journal-glow {
-  clip-path: none;
-}
-
-.journal-copper,
 .journal-light {
   clip-path: polygon(
     calc(var(--x0) - 1px) 0,
@@ -219,16 +214,25 @@
     opacity 0.3s ease,
     border-color 0.25s ease,
     box-shadow 0.25s ease,
-    transform 0.25s ease;
+    transform 0.25s ease,
+    filter 0.3s ease;
 }
 
-.journal-entry[data-dimmed] > :is(.journal-pad, .journal-card) {
-  opacity: 0.25;
+.journal-entry[data-dimmed] > .journal-card {
+  opacity: 0.35;
 }
 
-.journal-entry[data-dimmed]:is(:hover, :focus-within)
-  > :is(.journal-pad, .journal-card) {
+/* Darker, not see-through: the trace runs behind the pad. */
+.journal-entry[data-dimmed] > .journal-pad {
+  filter: brightness(0.4);
+}
+
+.journal-entry[data-dimmed]:is(:hover, :focus-within) > .journal-card {
   opacity: 0.8;
+}
+
+.journal-entry[data-dimmed]:is(:hover, :focus-within) > .journal-pad {
+  filter: none;
 }
 
 /* The filter needs scripts: without them it is not shown. */
