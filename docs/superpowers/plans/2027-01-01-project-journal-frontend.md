@@ -60,8 +60,8 @@ scripts/drop-placeholder-pages.mjs         删除没有节点时的占位页
 - `ContentSource.getJournal(projectSlug, locale): Promise<JournalEntrySummary[]>`（按 `sortOrder`）；`getJournalEntry(projectSlug, id, locale): Promise<JournalEntry | null>`
 - `journalFile(projects: { slug: string; confidential: boolean }[])` 返回 Zod schema
 
-- [ ] RED `tests/unit/journal-content.test.ts`：三语缺一被拒；未知 `projectSlug` 被拒；同一项目重复 `id` 被拒，不同项目可以同名；`id` 只能小写和连字符；日期接受 `2026-12-12`、`2026-12`、`null`，拒绝 `2026`、`2026-13`、`2026-02-30`、`12/12/2026`；保密项目带链接被拒、不带通过；3 张图被拒；图片文件存在；`petitlang-fyi` 和 `gogodgo` 各 5 个节点；GOGODGO 节点没有链接、`reasoning` 和 `lesson` 为空；`api-source` 返回 `[]` 和 `null` 且不发请求
-- [ ] GREEN 类型、schema、两个 source、`journal.json`、图片
+- [x] RED `tests/unit/journal-content.test.ts`：三语缺一被拒；未知 `projectSlug` 被拒；同一项目重复 `id` 被拒，不同项目可以同名；`id` 只能小写和连字符；日期接受 `2026-12-12`、`2026-12`、`null`，拒绝 `2026`、`2026-13`、`2026-02-30`、`12/12/2026`；保密项目带链接被拒、不带通过；3 张图被拒；图片文件存在；`petitlang-fyi` 和 `gogodgo` 各 5 个节点；GOGODGO 节点没有链接、`reasoning` 和 `lesson` 为空；`api-source` 返回 `[]` 和 `null` 且不发请求
+- [x] GREEN 类型、schema、两个 source、`journal.json`、图片
 
 ### Task 2: 纯函数
 
@@ -76,27 +76,32 @@ scripts/drop-placeholder-pages.mjs         删除没有节点时的占位页
 - `isOngoing(period: string, presentWord: string): boolean`（现有类型里没有结束日期，只能看期间文字是否以「至今」结尾）
 - `entryPath(slug, id): string`；`formatDay(date, locale)` 在 `lib/dates.ts`
 
-- [ ] RED `tests/unit/journal.test.ts`、`dates.test.ts` → GREEN
+- [x] RED `tests/unit/journal.test.ts`、`dates.test.ts` → GREEN
 
 ### Task 3: 项目卡片和项目页
 
-- [ ] BDD `journal.feature`：卡片显示「Build journal · 5 entries」和最近标题，仍只有一个链接；项目页显示 5 个节点的梗概和「进行中」；筛选后节点变暗但还在；没有日记的项目页没有时间线
-- [ ] GREEN `JournalStrip`、`JournalTimeline`，接入 `ProjectCard`、`ProjectGrid`、`FeaturedProjects`、`ProjectDetail`
+- [x] BDD `journal.feature`：卡片显示「Build journal · 5 entries」和最近标题，仍只有一个链接；项目页显示 5 个节点的梗概和「进行中」；筛选后节点变暗但还在；没有日记的项目页没有时间线
+- [x] GREEN `JournalStrip`、`JournalTimeline`，接入 `ProjectCard`、`ProjectGrid`、`FeaturedProjects`、`ProjectDetail`
 
 ### Task 4: 节点页
 
-- [ ] BDD：从卡片到项目页到节点到下一个；切换语言留在同一节点；方向键切换，焦点在语言链接上也能用；手机无横向滚动；GOGODGO 节点没有 `github.com`；左侧时间线在切换时是同一个 DOM 节点；减少动态效果；没有 JS 时正文和链接都在
-- [ ] GREEN `JournalRail`、`JournalEntryView`、`JournalPager`、`FigureBar`、layout、page、`<ViewTransition>`
+- [x] BDD：从卡片到项目页到节点到下一个；切换语言留在同一节点；方向键切换，焦点在语言链接上也能用；手机无横向滚动；GOGODGO 节点没有 `github.com`；左侧时间线在切换时是同一个 DOM 节点；减少动态效果；没有 JS 时正文和链接都在
+- [x] GREEN `JournalRail`、`JournalEntryView`、`JournalPager`、`FigureBar`、layout、page、`<ViewTransition>`
 
 ### Task 5: SEO 和空内容构建
 
 **Interfaces — Produces:** `journalPages(source): Promise<{ slug: string; entry: string }[]>`；`sitemapEntries(projectSlugs, journalPages = [])`
 
-- [ ] RED sitemap 单元测试、清理脚本测试；BDD sitemap 场景 → GREEN
-- [ ] 用假 API（返回 fixtures 的项目数据）跑 `CONTENT_SOURCE=api pnpm build`，成功，且 `out/` 里没有 `journal` 目录
+- [x] RED sitemap 单元测试、清理脚本测试；BDD sitemap 场景 → GREEN
+- [x] 用假 API（返回 fixtures 的项目数据）跑 `CONTENT_SOURCE=api pnpm build`，成功，且 `out/` 里没有节点页（只留下 `public/journal/` 的图片）
 
 ### Task 6: 看效果并交付
 
-- [ ] 截图和录像，逐项检查走线、悬停、换页、长条、手机、减少动态效果，改到满意
-- [ ] 完整跑 lint、typecheck、unit、build、e2e；`out/` 用默认 fixtures 构建
-- [ ] 交付文件放进 `Stage_A3\_preview\journal\`，停下等用户确认
+- [x] 截图和录像，逐项检查走线、悬停、换页、长条、手机、减少动态效果，改到满意
+- [x] 完整跑 lint、typecheck、unit、build、e2e；`out/` 用默认 fixtures 构建
+- [x] 交付文件放进 `Stage_A3\_preview\journal\`，停下等用户确认
+
+## 实施中发现
+
+- 在 Windows 上构建时，Next.js 把预取文件写成子文件夹，浏览器按带点的文件名去取，全部 404，有些点击会停在空白页。Linux 上的构建没有这个问题。`scripts/name-prefetch-files.mjs` 在构建后改名，在 Linux 上什么都不做。
+- 从滚动过的项目页点进节点时，React 不触发节点页的 `enter` 动画。所以正文的淡入写在 CSS 里（`@starting-style` 加 `:active-view-transition-type`）。
