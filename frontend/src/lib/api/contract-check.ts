@@ -1,6 +1,8 @@
 import type {
   Education,
   Experience,
+  JournalEntry,
+  JournalEntrySummary,
   OpsTopology,
   Profile,
   ProjectDetail,
@@ -28,5 +30,7 @@ export type ContractMatchesContentTypes = [
   Assert<Equal<Schemas["SkillGroup"], SkillGroup>>,
   Assert<Equal<Schemas["ProjectSummary"], ProjectSummary>>,
   Assert<Equal<Schemas["ProjectDetail"], ProjectDetail>>,
+  Assert<Equal<Schemas["JournalEntrySummary"], JournalEntrySummary>>,
+  Assert<Equal<Schemas["JournalEntry"], JournalEntry>>,
   Assert<Equal<Schemas["OpsTopology"], OpsTopology>>,
 ];

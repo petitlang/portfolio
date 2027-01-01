@@ -452,6 +452,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/{slug}/journal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{slug}/journal/{entry}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["entry"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -600,6 +632,58 @@ export interface components {
             nodeId: string;
             /** Format: date-time */
             startedAt: string;
+        };
+        JournalChange: {
+            after: components["schemas"]["JournalFigure"];
+            before: components["schemas"]["JournalFigure"];
+            label: string;
+        };
+        JournalEntry: {
+            action: string;
+            date: string | null;
+            gist: string;
+            highlight: components["schemas"]["JournalHighlight"] | null;
+            id: string;
+            images: components["schemas"]["JournalImage"][];
+            kind: components["schemas"]["JournalKind"];
+            lesson: string | null;
+            links: components["schemas"]["JournalLink"][];
+            reasoning: string | null;
+            result: string | null;
+            situation: string;
+            tags: string[];
+            title: string;
+        };
+        JournalEntrySummary: {
+            date: string | null;
+            gist: string;
+            id: string;
+            kind: components["schemas"]["JournalKind"];
+            title: string;
+        };
+        JournalFigure: {
+            amount: number;
+            text: string;
+        };
+        JournalHighlight: components["schemas"]["JournalValue"] | components["schemas"]["JournalChange"];
+        JournalImage: {
+            alt: string;
+            caption: string;
+            /** Format: int32 */
+            height: number;
+            src: string;
+            /** Format: int32 */
+            width: number;
+        };
+        /** @enum {string} */
+        JournalKind: "feedback" | "problem" | "decision" | "milestone";
+        JournalLink: {
+            label: string;
+            url: string;
+        };
+        JournalValue: {
+            label: string;
+            value: string;
         };
         LayoutUpdate: {
             positions: components["schemas"]["NodePosition"][];
@@ -1798,6 +1882,55 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ProjectDetail"];
+                };
+            };
+        };
+    };
+    list_1: {
+        parameters: {
+            query?: {
+                lang?: "fr" | "en" | "zh";
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["JournalEntrySummary"][];
+                };
+            };
+        };
+    };
+    entry: {
+        parameters: {
+            query?: {
+                lang?: "fr" | "en" | "zh";
+            };
+            header?: never;
+            path: {
+                slug: string;
+                entry: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["JournalEntry"];
                 };
             };
         };
