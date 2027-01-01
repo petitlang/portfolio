@@ -31,12 +31,12 @@ Feature: Each project tells its story along a timeline
   Scenario: The project page tells every step in one sentence
     When I open "/en/projects/petitlang-fyi/"
     Then the timeline "Build journal" shows these entries:
-      | date        | kind               | title                                      | gist                                                                                                             |
-      | 12 Dec 2026 | Technical decision | Choosing the architecture                  | Pages on Cloudflare, the API and the database on a mini PC at home, joined by a tunnel.                           |
-      | 12 Dec 2026 | Technical decision | Throwing away the first look               | The first version looked like a sheet of paper; the same day it became a black and cyan circuit board.            |
-      | 12 Dec 2026 | Milestone          | The architecture diagram becomes clickable | The service diagram could only be looked at; now you can click, drag and filter it.                               |
-      | 13 Dec 2026 | Milestone          | The back end goes live                     | The API, the monitoring and the admin page are in place, after a review that found 10 serious problems.           |
-      | 13 Dec 2026 | Problem solved     | The status light was lying                 | CampusMart sits behind a sign-in page, and the monitoring took that page for a service that was up.               |
+      | date        | kind               | title                                      | gist                                                                                                           |
+      | 12 Dec 2026 | Technical decision | Choosing the architecture                  | Pages on Cloudflare, the API and the database on a mini PC at home, joined by a tunnel.                        |
+      | 12 Dec 2026 | Technical decision | Throwing away the first look               | The first version looked like a sheet of paper; the same day it became a black and cyan circuit board.         |
+      | 12 Dec 2026 | Milestone          | The architecture diagram becomes clickable | The service diagram could only be looked at; now you can click, drag and filter it.                            |
+      | 13 Dec 2026 | Milestone          | The back end goes live                     | The API, the monitoring and the admin page are in place, after a review that found 10 serious problems.        |
+      | 13 Dec 2026 | Problem solved     | The status light was lying                 | CampusMart sat behind a sign-in page at the time, and the monitoring took that page for a service that was up. |
     And the timeline ends with "In progress"
     And the timeline comes after "Context" and before "Architecture"
 

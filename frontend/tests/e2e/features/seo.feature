@@ -31,7 +31,7 @@ Feature: Search engines and link previews understand the site
 
   Scenario: A journal entry describes itself to search engines with its gist
     When I open "/en/projects/petitlang-fyi/journal/status-light-that-lied/"
-    Then the page description is "CampusMart sits behind a sign-in page, and the monitoring took that page for a service that was up."
+    Then the page description is "CampusMart sat behind a sign-in page at the time, and the monitoring took that page for a service that was up."
     And the canonical address is "https://petitlang.fyi/en/projects/petitlang-fyi/journal/status-light-that-lied/"
     And the page declares these language versions:
       | hreflang  | href                                                                            |

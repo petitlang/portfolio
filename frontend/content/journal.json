@@ -284,14 +284,14 @@
       "zh": "状态灯说谎"
     },
     "gist": {
-      "fr": "CampusMart est derrière une page de connexion, et la supervision prenait cette page pour un service en ligne.",
-      "en": "CampusMart sits behind a sign-in page, and the monitoring took that page for a service that was up.",
-      "zh": "CampusMart 在登录页后面，监控却把跳转到登录页当成了在线。"
+      "fr": "CampusMart était alors derrière une page de connexion, et la supervision prenait cette page pour un service en ligne.",
+      "en": "CampusMart sat behind a sign-in page at the time, and the monitoring took that page for a service that was up.",
+      "zh": "CampusMart 当时在登录页后面，监控却把跳转到登录页当成了在线。"
     },
     "situation": {
-      "fr": "CampusMart, ma boutique volontairement vulnérable, est protégée par la page de connexion de Cloudflare. Chaque vérification recevait une redirection vers cette page et la comptait comme « en ligne ».",
-      "en": "CampusMart, my deliberately vulnerable shop, is protected by Cloudflare's sign-in page. Every check got a redirect to that page and counted it as “up”.",
-      "zh": "CampusMart 是我故意留有漏洞的商城，外面有 Cloudflare 的登录页保护。每次检查得到的都是跳转到登录页，监控却把它算成「运行中」。"
+      "fr": "CampusMart, la boutique volontairement vulnérable réalisée par notre groupe, était alors protégée par la page de connexion de Cloudflare. Chaque vérification recevait une redirection vers cette page et la comptait comme « en ligne ».",
+      "en": "CampusMart, the deliberately vulnerable shop our group built, was protected by Cloudflare's sign-in page at the time. Every check got a redirect to that page and counted it as “up”.",
+      "zh": "CampusMart 是我们小组做的、故意留有漏洞的商城，当时外面有 Cloudflare 的登录页保护。每次检查得到的都是跳转到登录页，监控却把它算成「运行中」。"
     },
     "reasoning": {
       "fr": "Cette redirection voulait dire que la requête n'avait jamais atteint CampusMart. Elle ne prouvait donc pas que le service tournait.",
@@ -299,9 +299,9 @@
       "zh": "这个跳转说明请求根本没有到达 CampusMart。所以它不能证明服务在运行。"
     },
     "action": {
-      "fr": "Une redirection vers la page de connexion compte maintenant comme un échec. La supervision présente un jeton de service pour passer cette page, et ne l'envoie qu'aux adresses protégées.",
-      "en": "A redirect to the sign-in page now counts as a failure. The monitoring presents a service token to get past that page, and sends it only to the protected addresses.",
-      "zh": "现在，跳转到登录页算检查失败。监控带上专用令牌通过登录页，这个令牌只发给受保护的网址。"
+      "fr": "Une redirection vers la page de connexion compte maintenant comme un échec. La supervision présentait un jeton de service pour passer cette page, et ne l'envoyait qu'aux adresses protégées.",
+      "en": "A redirect to the sign-in page now counts as a failure. The monitoring presented a service token to get past that page, and sent it only to the protected addresses.",
+      "zh": "现在，跳转到登录页算检查失败。监控当时带着专用令牌通过登录页，这个令牌只发给受保护的网址。"
     },
     "result": {
       "fr": "Le voyant montre la réponse de CampusMart, et plus celle de la page de connexion. 197 tests du back-end et 67 tests de bout en bout passent.",
