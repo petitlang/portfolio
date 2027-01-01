@@ -18,8 +18,8 @@ test("one published row per entry of journal.json, in the file's order", () => {
 });
 
 test("what is not known is NULL, not the JSON value null", () => {
-  const row = inserts(generateJournal()).find((l) => l.includes("'on-device-distance'"));
-  assert.ok(row.includes("'on-device-distance', 5, NULL, "), "its date is NULL");
+  const row = inserts(generateJournal()).find((l) => l.includes("'battery-life-conditions'"));
+  assert.ok(/, NULL, NULL, '\[\]'::jsonb/.test(row), "its lesson and figure are NULL");
   assert.ok(!row.includes("'null'::jsonb"));
 });
 

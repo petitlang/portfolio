@@ -8,6 +8,7 @@ import { prerender } from "react-dom/static";
 import { expect, test, vi } from "vitest";
 import { ProjectDetail } from "@/features/projects/ProjectDetail";
 import { getContentSource } from "@/lib/content";
+import type { JournalEntrySummary } from "@/lib/content/types";
 import en from "../../messages/en.json";
 
 // Outside Next.js, server translations and localized links need stand-ins.
@@ -21,11 +22,9 @@ vi.mock("@/i18n/navigation", () => ({
   Link: (props: ComponentProps<"a">) => <a {...props} />,
 }));
 
-/*
- * No project has both screenshots and a journal yet, so the end-to-end tests
- * cannot show their order: this page is AgendaX with another project's journal.
- */
-test("screenshots come before the story, and the journal before the technical sections", async () => {
+async function agendaxPage(
+  change = (journal: JournalEntrySummary[]) => journal,
+) {
   const source = getContentSource();
   const project = await source.getProject("agendax", "en");
   if (!project) throw new Error("AgendaX is missing");
@@ -33,13 +32,18 @@ test("screenshots come before the story, and the journal before the technical se
     <NextIntlClientProvider locale="en" messages={en} timeZone="Europe/Paris">
       <ProjectDetail
         project={project}
-        journal={await source.getJournal("petitlang-fyi", "en")}
+        journal={change(await source.getJournal("agendax", "en"))}
         locale="en"
         contactEmail="someone@example.com"
       />
     </NextIntlClientProvider>,
   );
-  const main = (await new Response(prelude).text()).split("<aside")[0];
+  return { project, html: await new Response(prelude).text() };
+}
+
+test("screenshots come before the story, and the journal before the technical sections", async () => {
+  const { project, html } = await agendaxPage();
+  const main = html.split("<aside")[0];
   const titles = [...main.matchAll(/<h([12])[^>]*>([\s\S]*?)<\/h\1>/g)].map(
     ([, , title]) => title.replace(/<[^>]*>/g, ""),
   );
@@ -51,4 +55,14 @@ test("screenshots come before the story, and the journal before the technical se
     en.journal.title,
     ...project.sections.map((section) => section.heading),
   ]);
+});
+
+test("a step without a date shows none", async () => {
+  const dates = (html: string) => html.match(/<time /g)?.length ?? 0;
+  const { html: dated } = await agendaxPage();
+  const { html: undated } = await agendaxPage((journal) =>
+    journal.map((entry, i) => (i === 1 ? { ...entry, date: null } : entry)),
+  );
+  expect(dates(dated)).toBe(3);
+  expect(dates(undated)).toBe(2);
 });

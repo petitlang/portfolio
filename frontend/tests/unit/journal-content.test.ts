@@ -152,7 +152,7 @@ describe("published journal", () => {
   const ids = async (slug: string) =>
     (await fixtureSource.getJournal(slug, "en")).map((e) => e.id);
 
-  test("the two first journals tell five steps each, in order", async () => {
+  test("every journal tells its steps in order", async () => {
     expect(await ids("petitlang-fyi")).toEqual([
       "choosing-the-architecture",
       "new-look-the-same-day",
@@ -162,17 +162,24 @@ describe("published journal", () => {
     ]);
     expect(await ids("gogodgo")).toEqual([
       "esp32-s3-prototype",
-      "shenzhen-suppliers",
+      "first-field-recordings",
       "move-to-nrf54l15",
+      "shenzhen-suppliers",
       "fifteen-volume-specification",
+      "battery-life-conditions",
       "on-device-distance",
+    ]);
+    expect(await ids("agendax")).toEqual([
+      "schedule-on-the-punch-clock",
+      "kitchen-needs-counted-twice",
+      "fair-hours",
     ]);
   });
 
   test("a project without a journal has no entry", async () => {
-    expect(await ids("agendax")).toEqual([]);
+    expect(await ids("campusmart")).toEqual([]);
     expect(
-      await fixtureSource.getJournalEntry("agendax", "nope", "en"),
+      await fixtureSource.getJournalEntry("campusmart", "nope", "en"),
     ).toBeNull();
   });
 
@@ -201,12 +208,15 @@ describe("published journal", () => {
     ).toBeNull();
   });
 
-  test("GOGODGO's entries stay within what is public", async () => {
-    for (const id of await ids("gogodgo")) {
-      const e = await fixtureSource.getJournalEntry("gogodgo", id, "en");
-      expect(e?.links, id).toEqual([]);
-      expect(e?.reasoning, id).toBeNull();
-      expect(e?.lesson, id).toBeNull();
+  test("GOGODGO's entries link nowhere, and speak of a partner, not a client", async () => {
+    for (const locale of LOCALES) {
+      for (const id of await ids("gogodgo")) {
+        const e = await fixtureSource.getJournalEntry("gogodgo", id, locale);
+        expect(e?.links, id).toEqual([]);
+        expect(JSON.stringify(e), id).not.toMatch(/client|客户/i);
+      }
+      const project = await fixtureSource.getProject("gogodgo", locale);
+      expect(JSON.stringify(project)).not.toMatch(/client|客户/i);
     }
   });
 

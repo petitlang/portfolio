@@ -30,7 +30,7 @@ describe("journalPages", () => {
     const pages = await journalPages(sourceWith({ agendax: 3, pixanime: 2 }));
     expect(pages).toEqual([
       { slug: "agendax", entry: "esp32-s3-prototype" },
-      { slug: "agendax", entry: "shenzhen-suppliers" },
+      { slug: "agendax", entry: "first-field-recordings" },
       { slug: "agendax", entry: "move-to-nrf54l15" },
     ]);
   });

@@ -59,11 +59,11 @@ class JournalFixtureEquivalenceTest {
         assertThat(compared).isEqualTo(FixtureExpectations.read("journal").size());
     }
 
-    /** The bars of a before/after figure are drawn from these numbers: 24 must not become 24.0. */
+    /** The bars of a before/after figure are drawn from these numbers: 20 must not become 20.0. */
     @Test
     void figuresKeepTheirNumbersAsWritten() throws Exception {
         String story = read("/api/v1/projects/gogodgo/journal/on-device-distance", Lang.EN);
-        assertThat((Object) JsonPath.read(story, "$.highlight.before.amount")).isEqualTo(24);
+        assertThat((Object) JsonPath.read(story, "$.highlight.before.amount")).isEqualTo(20);
         assertThat((Object) JsonPath.read(story, "$.highlight.after.amount")).isEqualTo(9.5);
     }
 }
