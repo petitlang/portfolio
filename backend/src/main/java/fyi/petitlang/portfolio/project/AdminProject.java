@@ -29,12 +29,19 @@ public record AdminProject(
         @Valid @NotNull I18nText role,
         @Valid @NotNull I18nText context,
         @NotNull List<@Valid @NotNull AdminSection> sections,
+        // Required: an editor that leaves them out must not quietly erase them.
+        @NotNull List<@Valid @NotNull AdminScreenshot> screenshots,
         @Nullable @Pattern(regexp = Patterns.HTTPS_URL) String repoUrl,
         @NotNull List<@Valid @NotNull AdminTeamMember> team,
         boolean confidential,
         boolean published) {
 
     public record AdminSection(@Valid @NotNull I18nText heading, @NotEmpty List<@Valid @NotNull I18nText> paragraphs) {
+    }
+
+    /** A screen of the application: a file of the site, described in every language. */
+    public record AdminScreenshot(@NotNull @Pattern(regexp = Patterns.SITE_PATH) String src,
+                                  @Valid @NotNull I18nText alt) {
     }
 
     /** A teammate: name, and GitHub handle if any. */

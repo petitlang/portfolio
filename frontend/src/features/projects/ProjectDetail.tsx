@@ -12,6 +12,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale, ProjectDetail as Project } from "@/lib/content/types";
 import { CategoryChips } from "./CategoryChips";
 import { AccessLock, AccessNote } from "./DemoAccess";
+import { Screenshots } from "./Screenshots";
 
 function DemoButton({
   href,
@@ -128,6 +129,8 @@ export async function ProjectDetail({
           </p>
         ) : null}
       </header>
+
+      <Screenshots title={t("screenshots")} screenshots={project.screenshots} />
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
         <div className="max-w-prose space-y-10 text-[1.02rem] leading-relaxed">

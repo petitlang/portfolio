@@ -6,6 +6,7 @@ import fyi.petitlang.portfolio.project.ProjectDetail;
 import fyi.petitlang.portfolio.project.ProjectKind;
 import fyi.petitlang.portfolio.project.ProjectMetric;
 import fyi.petitlang.portfolio.project.ProjectSummary;
+import fyi.petitlang.portfolio.project.Screenshot;
 import fyi.petitlang.portfolio.project.Section;
 import fyi.petitlang.portfolio.project.TeamMember;
 import fyi.petitlang.portfolio.shared.Lang;
@@ -50,6 +51,7 @@ public final class ProjectMapper {
                                 sec.paragraphs().stream().map(p -> p.in(lang)).toList()))
                         .toList(),
                 metrics.stream().map(m -> new ProjectMetric(m.label.in(lang), m.value.in(lang))).toList(),
+                e.screenshots.stream().map(shot -> new Screenshot(shot.src(), shot.alt().in(lang))).toList(),
                 e.repoUrl,
                 e.team.stream().map(t -> new TeamMember(t.name(), t.githubHandle())).toList(),
                 e.confidential);

@@ -16,6 +16,8 @@ export const i18nText = z.object({
 
 const yearMonth = z.string().regex(/^\d{4}-\d{2}$/);
 const url = z.url();
+/** A file of the site itself, and what it shows. */
+const siteImage = z.object({ src: z.string().startsWith("/"), alt: i18nText });
 
 export const profileFile = z.object({
   fullName: z.string().min(1),
@@ -27,9 +29,7 @@ export const profileFile = z.object({
   phone: z.string().min(1),
   linkedinUrl: url,
   githubUrl: url,
-  photo: z
-    .object({ src: z.string().startsWith("/"), alt: i18nText })
-    .nullable(),
+  photo: siteImage.nullable(),
   languages: z.array(z.object({ name: i18nText, level: i18nText })).min(1),
 });
 
@@ -87,6 +87,7 @@ export const projectsFile = z.array(
         z.object({ heading: i18nText, paragraphs: z.array(i18nText).min(1) }),
       ),
       metrics: z.array(z.object({ label: i18nText, value: i18nText })),
+      screenshots: z.array(siteImage),
       repoUrl: url.nullable(),
       team: z.array(
         z.strictObject({
