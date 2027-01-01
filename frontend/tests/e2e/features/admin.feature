@@ -22,8 +22,9 @@ Feature: The owner edits the site from a private admin page
 
   Scenario: Saving a project keeps its demo on request
     Given the admin API answers as signed in
+    And it says the demo of "agendax" is on request
     When I open "/admin/"
-    And I edit the project "CampusMart · vulnerable shop (CTF)"
+    And I edit the project "AgendaX · restaurant scheduling"
     Then the "Demo access" field reads "on-request"
     When I save
     Then the admin API received a project whose "demoAccess" is "on-request"

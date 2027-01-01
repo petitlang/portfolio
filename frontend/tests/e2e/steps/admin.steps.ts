@@ -6,10 +6,10 @@ const CSRF = "csrf-test-token";
 const profile = JSON.parse(readFileSync("content/profile.json", "utf8"));
 /** Projects as the admin API lists them: the content file without metrics, all published. */
 const adminProjects = (
-  JSON.parse(readFileSync("content/projects.json", "utf8")) as Record<
-    string,
-    unknown
-  >[]
+  JSON.parse(readFileSync("content/projects.json", "utf8")) as {
+    slug: string;
+    metrics: unknown;
+  }[]
 ).map(({ metrics: _metrics, ...project }) => ({ ...project, published: true }));
 
 Then("the page asks search engines not to index it", async ({ page }) => {
@@ -57,13 +57,26 @@ Given("the admin API answers as signed in", async ({ page, admin }) => {
     return route.fulfill({ json: admin.savedProfile.body });
   });
   await page.route("**/api/v1/admin/projects", (route) =>
-    route.fulfill({ json: adminProjects }),
+    route.fulfill({
+      json: adminProjects.map((project) =>
+        admin.onRequest.includes(project.slug)
+          ? { ...project, demoAccess: "on-request" }
+          : project,
+      ),
+    }),
   );
   await page.route("**/api/v1/admin/projects/*", (route) => {
     admin.savedProject = route.request().postDataJSON();
     return route.fulfill({ json: admin.savedProject });
   });
 });
+
+Given(
+  "it says the demo of {string} is on request",
+  async ({ admin }, slug: string) => {
+    admin.onRequest.push(slug);
+  },
+);
 
 When("I edit the project {string}", async ({ admin }, title: string) => {
   await admin.editProject(title);

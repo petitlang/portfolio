@@ -23,13 +23,11 @@ Feature: Projects are listed and detailed in the visitor's language
     And the JSON at "$.demoUrl" is "https://agendax-test.petitlang.fyi"
     And the JSON at "$.metrics" has 2 items
 
-  Scenario: A demo behind a sign-in says access is on request
+  Scenario: Every demo is open to everyone, CampusMart included
     When I GET "/api/v1/projects/campusmart?lang=en"
-    Then the JSON at "$.demoAccess" is "on-request"
-    When I GET "/api/v1/projects/agendax?lang=en"
     Then the JSON at "$.demoAccess" is "public"
     When I GET "/api/v1/projects?lang=en"
-    Then the JSON at "$[?(@.demoAccess == 'on-request')].slug" lists "campusmart"
+    Then every JSON value at "$[*].demoAccess" is "public"
 
   Scenario: The confidential project links no repository
     When I GET "/api/v1/projects/gogodgo?lang=fr"

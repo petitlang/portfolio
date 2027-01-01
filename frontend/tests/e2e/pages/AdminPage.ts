@@ -8,6 +8,8 @@ export class AdminPage {
   /** The last project PUT, as the admin API received it. */
   savedProject: unknown = null;
   refusal: { field: string; message: string } | null = null;
+  /** Slugs of the projects whose demo the admin API says is on request. */
+  readonly onRequest: string[] = [];
 
   constructor(readonly page: Page) {}
 
