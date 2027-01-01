@@ -25,6 +25,32 @@ export class HomePage {
     return this.board(boardTitle).getByTestId("demo-card");
   }
 
+  /** A main project's card: its name, logo and summary. */
+  mainProject(title: string): Locator {
+    return this.page
+      .getByRole("main")
+      .getByRole("article")
+      .filter({
+        has: this.page.getByRole("heading", {
+          level: 3,
+          name: title,
+          exact: true,
+        }),
+      });
+  }
+
+  get mainProjects(): Locator {
+    return this.page.getByRole("main").getByRole("article");
+  }
+
+  /** The titles of the page's sections, in reading order. */
+  get sections(): Locator {
+    return this.page
+      .getByRole("main")
+      .locator("section[aria-labelledby]")
+      .getByRole("heading", { level: 2 });
+  }
+
   get featuredLogos(): Locator {
     return this.page.getByRole("main").getByTestId("project-logo");
   }
