@@ -57,6 +57,7 @@ pnpm lint && pnpm typecheck && pnpm test
 pnpm build          # static site in out/
 pnpm test:e2e       # Gherkin scenarios against out/, served by wrangler dev
 pnpm gen:api        # regenerate src/lib/api/schema.d.ts from contracts/openapi.json
+pnpm icons          # redraw favicon.ico and apple-icon.png from src/app/icon.svg
 ```
 
 Watch the browser during end-to-end tests with `HEADLESS=false SLOWMO=500 pnpm test:e2e`, or use an installed Chrome with `PW_CHANNEL=chrome`. Every scenario saves a trace in `test-results/`; open one with `pnpm exec playwright show-trace <file>.zip`.
