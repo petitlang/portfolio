@@ -165,6 +165,73 @@ public final class FixtureExpectations {
         return o;
     }
 
+    /** A project's journal in sortOrder, as JournalEntrySummary. */
+    public static JsonNode journal(String projectSlug, Lang lang) {
+        ArrayNode out = JSON.createArrayNode();
+        journalEntries(projectSlug).forEach(e -> out.add(journalSummary(e, lang)));
+        return out;
+    }
+
+    public static List<String> journalEntryIds(String projectSlug) {
+        return journalEntries(projectSlug).stream().map(e -> e.get("id").asString()).toList();
+    }
+
+    /** One step as JournalEntry; what journal.json leaves null stays null. */
+    public static JsonNode journalEntry(String projectSlug, String id, Lang lang) {
+        JsonNode e = journalEntries(projectSlug).stream()
+                .filter(x -> x.get("id").asString().equals(id))
+                .findFirst()
+                .orElseThrow();
+        ObjectNode o = journalSummary(e, lang);
+        for (String story : List.of("situation", "reasoning", "action", "result", "lesson")) {
+            if (e.get(story).isNull()) {
+                o.putNull(story);
+            } else {
+                o.put(story, loc(e.get(story), lang));
+            }
+        }
+        o.set("highlight", localized(e.get("highlight"), lang));
+        o.set("images", localized(e.get("images"), lang));
+        o.set("links", localized(e.get("links"), lang));
+        o.set("tags", e.get("tags"));
+        return o;
+    }
+
+    private static List<JsonNode> journalEntries(String projectSlug) {
+        return list(read("journal")).stream()
+                .filter(e -> e.get("projectSlug").asString().equals(projectSlug))
+                .sorted(BY_SORT_ORDER)
+                .toList();
+    }
+
+    private static ObjectNode journalSummary(JsonNode e, Lang lang) {
+        ObjectNode o = JSON.createObjectNode();
+        o.put("id", e.get("id").asString());
+        o.set("date", e.get("date"));
+        o.set("kind", e.get("kind"));
+        o.put("title", loc(e.get("title"), lang));
+        o.put("gist", loc(e.get("gist"), lang));
+        return o;
+    }
+
+    /** The same value with every {"fr","en","zh"} object inside it replaced by its text. */
+    private static JsonNode localized(JsonNode node, Lang lang) {
+        if (node.isArray()) {
+            ArrayNode out = JSON.createArrayNode();
+            node.values().forEach(v -> out.add(localized(v, lang)));
+            return out;
+        }
+        if (!node.isObject()) {
+            return node;
+        }
+        if (node.has("fr")) {
+            return JSON.getNodeFactory().stringNode(loc(node, lang));
+        }
+        ObjectNode out = JSON.createObjectNode();
+        node.propertyNames().forEach(name -> out.set(name, localized(node.get(name), lang)));
+        return out;
+    }
+
     private static ObjectNode summary(JsonNode p, Lang lang) {
         ObjectNode o = JSON.createObjectNode();
         o.put("slug", p.get("slug").asString());

@@ -73,7 +73,8 @@ class OpenApiContractTest {
     @Test
     void documentsThePublicReadEndpoints() {
         List<String> paths = new ArrayList<>(doc.get("paths").propertyNames());
-        assertThat(paths).contains("/api/v1/profile", "/api/v1/projects", "/api/v1/projects/{slug}", "/api/v1/ops/topology");
+        assertThat(paths).contains("/api/v1/profile", "/api/v1/projects", "/api/v1/projects/{slug}",
+                "/api/v1/projects/{slug}/journal", "/api/v1/projects/{slug}/journal/{entry}", "/api/v1/ops/topology");
         assertThat(paths).noneMatch(p -> p.startsWith("/actuator"));
     }
 
@@ -85,6 +86,17 @@ class OpenApiContractTest {
         assertThat(required).contains("repoUrl", "team", "confidential", "demoUrl");
         assertThat(detail.at("/properties/repoUrl/type").toString()).isEqualTo("[\"string\",\"null\"]");
         assertThat(detail.at("/properties/title/type").asString()).isEqualTo("string");
+    }
+
+    @Test
+    void aJournalEntrySaysWhatMayBeUnknown() {
+        JsonNode entry = doc.at("/components/schemas/JournalEntry");
+        assertThat(entry.at("/properties/reasoning/type").toString()).isEqualTo("[\"string\",\"null\"]");
+        assertThat(entry.at("/properties/situation/type").asString()).isEqualTo("string");
+        assertThat(entry.at("/properties/highlight/oneOf").toString()).contains("JournalHighlight", "\"null\"");
+        List<String> kinds = new ArrayList<>();
+        doc.at("/components/schemas/JournalKind/enum").values().forEach(v -> kinds.add(v.asString()));
+        assertThat(kinds).containsExactlyInAnyOrder("feedback", "problem", "decision", "milestone");
     }
 
     @Test
