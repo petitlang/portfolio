@@ -43,7 +43,6 @@ export function ResourceEditor({
   const [message, setMessage] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    setMessage(null);
     try {
       if (spec.single) {
         setForm(toFormValues(name, await adminJson<Item>(base)));
@@ -59,8 +58,10 @@ export function ResourceEditor({
     load();
   }, [load]);
 
+  const idOf = (item: Item) => String(item[spec.idKey ?? "id"]);
+
   const open = (item: Item | null) => {
-    setSelected(item ? String(item[spec.idKey ?? "id"]) : "new");
+    setSelected(item ? idOf(item) : "new");
     setForm(toFormValues(name, item ?? {}));
     setErrors({});
     setMessage(null);
@@ -81,10 +82,18 @@ export function ResourceEditor({
         method: spec.single || !isNew ? "PUT" : "POST",
         body: JSON.stringify(result.value),
       });
-      setMessage("Saved. The site rebuilds after a quiet minute.");
+      const saved = result.value as Item;
+      const before = items.find((i) => idOf(i) === selected);
+      // Withdrawing a published item changes the site too.
+      const hidden = [before ?? saved, saved].every((i) => spec.isDraft?.(i));
+      setMessage(
+        hidden
+          ? "Saved as a draft. Visitors do not see it."
+          : "Saved. The site rebuilds after a quiet minute.",
+      );
       if (!spec.single) {
         await load();
-        setSelected(String((result.value as Item)[spec.idKey ?? "id"]));
+        setSelected(idOf(saved));
       }
     } catch (e) {
       if (e instanceof AdminApiError && e.problem.errors?.length) {
@@ -121,7 +130,7 @@ export function ResourceEditor({
             + New
           </button>
           {items.map((item) => {
-            const id = String(item[spec.idKey ?? "id"]);
+            const id = idOf(item);
             return (
               <button
                 key={id}
@@ -131,6 +140,7 @@ export function ResourceEditor({
                 className="w-full truncate rounded-md px-3 py-1.5 text-left text-sm hover:bg-accent/10 aria-pressed:bg-accent/15"
               >
                 {itemLabel(item, spec.labelKey) || id}
+                {spec.isDraft?.(item) ? " (draft)" : ""}
               </button>
             );
           })}
@@ -205,6 +215,13 @@ function Field({
         {errors[key]}
       </p>
     ) : null;
+  // A JSON field holds nested values: the API names the faulty one, e.g. "links[0].url".
+  const nestedErrors = Object.entries(errors).filter(
+    ([key]) =>
+      field.kind === "json" &&
+      key.startsWith(field.path) &&
+      /^[.[]/.test(key.slice(field.path.length)),
+  );
 
   if (field.kind === "i18n") {
     return (
@@ -285,7 +302,7 @@ function Field({
           value={value}
           rows={field.kind === "json" ? 6 : 3}
           spellCheck={false}
-          aria-invalid={Boolean(errors[key])}
+          aria-invalid={Boolean(errors[key]) || nestedErrors.length > 0}
           onChange={(e) => onChange(key, e.target.value)}
           className={`${inputClass} font-mono text-xs`}
         />
@@ -300,6 +317,11 @@ function Field({
         />
       )}
       {error(key)}
+      {nestedErrors.map(([path, message]) => (
+        <p key={path} className="mt-1 text-sm text-led-down">
+          {`${path}: ${message}`}
+        </p>
+      ))}
     </div>
   );
 }

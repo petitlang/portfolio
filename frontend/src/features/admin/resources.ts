@@ -11,6 +11,7 @@ export const RESOURCE_NAMES = [
   "skills",
   "projects",
   "metrics",
+  "journal",
   "nodes",
   "edges",
 ] as const;
@@ -30,8 +31,10 @@ export type FieldSpec = {
   path: string;
   label: string;
   kind: FieldKind;
-  /** Empty input means null. */
+  /** Empty input means null; for translated fields, empty in every language. */
   nullable?: boolean;
+  /** For JSON fields: what a new item starts with, instead of null. */
+  start?: unknown;
   /** For translated fields: one textarea per language instead of an input. */
   multiline?: boolean;
   options?: readonly string[];
@@ -46,6 +49,8 @@ export type ResourceSpec = {
   idKey?: string;
   /** The property shown in the item list (translated fields show their English text). */
   labelKey?: string;
+  /** Whether visitors do not see this item: the list says so, and saving it rebuilds nothing. */
+  isDraft?: (item: Record<string, unknown>) => boolean;
   fields: FieldSpec[];
 };
 
@@ -57,16 +62,21 @@ const i18n = (path: string, label: string, multiline = false): FieldSpec => ({
   kind: "i18n",
   multiline,
 });
+const i18nOrNull = (path: string, label: string): FieldSpec => ({
+  ...i18n(path, label, true),
+  nullable: true,
+});
 const text = (path: string, label: string, nullable = false): FieldSpec => ({
   path,
   label,
   kind: "text",
   nullable,
 });
-const json = (path: string, label: string): FieldSpec => ({
+const json = (path: string, label: string, start?: unknown): FieldSpec => ({
   path,
   label,
   kind: "json",
+  start,
 });
 const number = (path: string, label: string, nullable = false): FieldSpec => ({
   path,
@@ -190,6 +200,44 @@ export const RESOURCES: Record<ResourceName, ResourceSpec> = {
       i18n("value", "Value"),
     ],
   },
+  journal: {
+    title: "Build journal",
+    path: "/api/v1/admin/projects/{project}/journal",
+    idKey: "id",
+    labelKey: "title",
+    isDraft: (entry) => entry.status !== "published",
+    fields: [
+      text("id", "Id (lower case and dashes, the end of its address)"),
+      number("sortOrder", "Order"),
+      {
+        path: "status",
+        label: "Status",
+        kind: "select",
+        options: ["draft", "published"],
+      },
+      text("date", "Date (YYYY-MM-DD or YYYY-MM, empty if not known)", true),
+      {
+        path: "kind",
+        label: "Kind",
+        kind: "select",
+        options: ["feedback", "problem", "decision", "milestone"],
+      },
+      i18n("title", "Title"),
+      i18n("gist", "Gist", true),
+      i18n("situation", "What happened", true),
+      i18nOrNull("reasoning", "How I judged it, optional"),
+      i18n("action", "What I did", true),
+      i18nOrNull("result", "Result, optional"),
+      i18nOrNull("lesson", "What I learned, optional"),
+      json(
+        "highlight",
+        "Number (null, or label with value, or label with before and after)",
+      ),
+      json("images", "Images", []),
+      json("links", "Links", []),
+      json("tags", "Tags", []),
+    ],
+  },
   nodes: {
     title: "Services",
     path: "/api/v1/admin/ops/nodes",
@@ -282,7 +330,11 @@ export function toFormValues(name: ResourceName, item: unknown): FormValues {
         form[field.path] = value === true;
         break;
       case "json":
-        form[field.path] = JSON.stringify(value ?? null, null, 2);
+        form[field.path] = JSON.stringify(
+          value ?? field.start ?? null,
+          null,
+          2,
+        );
         break;
       case "select":
         // An empty list shows its first option: start from that option, so a save sends it.
@@ -313,7 +365,8 @@ export function fromFormValues(
         for (const lang of LANGUAGES) {
           texts[lang] = String(form[languageKey(field.path, lang)] ?? "");
         }
-        write(value, field.path, texts);
+        const empty = Object.values(texts).every((t) => t.trim() === "");
+        write(value, field.path, empty && field.nullable ? null : texts);
         break;
       }
       case "boolean":

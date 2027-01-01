@@ -24,6 +24,12 @@ const TABS: { tab: Tab; label: string }[] = [
   { tab: "assets", label: "Files" },
 ];
 
+/** Whether a tab edits something that belongs to one project, chosen first. */
+const isPerProject = (tab: Tab) =>
+  tab !== "layout" &&
+  tab !== "assets" &&
+  RESOURCES[tab].path.includes("{project}");
+
 /** The private admin page: passkey sign-in, then an editor per kind of content. */
 export function AdminApp() {
   const [state, setState] = useState<"loading" | "signed-out" | "signed-in">(
@@ -125,7 +131,7 @@ function Dashboard({ onSignedOut }: { onSignedOut: () => void }) {
   const [message, setMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    if (tab === "metrics" && projects.length === 0) {
+    if (isPerProject(tab) && projects.length === 0) {
       adminJson<{ slug: string }[]>("/api/v1/admin/projects").then((list) => {
         setProjects(list.map((p) => p.slug));
         setProject((current) => current || list[0]?.slug || "");
@@ -190,7 +196,7 @@ function Dashboard({ onSignedOut }: { onSignedOut: () => void }) {
       )}
       {tab === "layout" && <LayoutEditor />}
       {tab === "assets" && <AssetUpload />}
-      {tab === "metrics" && (
+      {isPerProject(tab) && (
         <label className="block text-sm">
           Project
           <select
@@ -208,7 +214,7 @@ function Dashboard({ onSignedOut }: { onSignedOut: () => void }) {
       )}
       {tab !== "layout" &&
         tab !== "assets" &&
-        (tab !== "metrics" || project) && (
+        (!isPerProject(tab) || project) && (
           <ResourceEditor
             key={`${tab}-${project}`}
             name={tab}
