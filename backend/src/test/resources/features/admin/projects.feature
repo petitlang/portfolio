@@ -30,6 +30,19 @@ Feature: The admin manages projects and their metrics
     When I GET "/api/v1/projects/agendax?lang=en"
     Then the JSON at "$.demoAccess" is "public"
 
+  Scenario: Saving a project keeps its screenshots
+    When I set "$.tagline.en" to "Scheduling for restaurants." in "/api/v1/admin/projects/agendax" as the admin
+    Then the response status is 200
+    When I GET "/api/v1/projects/agendax?lang=en"
+    Then the JSON at "$.tagline" is "Scheduling for restaurants."
+    And the JSON at "$.screenshots" has 4 items
+
+  Scenario: A screenshot is a file of the site
+    When I set "$.screenshots[0].src" to "https://example.com/screen.webp" in "/api/v1/admin/projects/agendax" as the admin
+    Then the response is a problem with status 400 and title "Bad Request"
+    When I GET "/api/v1/projects/agendax?lang=en"
+    Then the JSON at "$.screenshots[0].src" is "/projects/agendax/planning-generer.webp"
+
   Scenario: A confidential project cannot link a repository
     When I set "$.repoUrl" to "https://github.com/petitlang/secret" in "/api/v1/admin/projects/gogodgo" as the admin
     Then the response is a problem with status 400 and title "Bad Request"
