@@ -2,7 +2,7 @@
 
 import { useSelectedLayoutSegment } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useTransition, ViewTransition } from "react";
+import { useLayoutEffect, useRef, useTransition, ViewTransition } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { DatedEntry } from "./JournalTimeline";
 import { directionTo, entryPath, neighbours, stepForKey } from "./journal";
@@ -92,7 +92,8 @@ function Cursor() {
 
 /**
  * ← and → move between entries. Presses faster than the pages change add up:
- * each one counts from where the last one was heading.
+ * each one counts from where the last one was heading. Layout effects, because
+ * React holds ordinary ones back until the page has finished sliding in.
  */
 function useArrowKeys(
   projectSlug: string,
@@ -103,11 +104,11 @@ function useArrowKeys(
   const [moving, startMove] = useTransition();
   const heading = useRef(currentId);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!moving) heading.current = currentId;
   }, [moving, currentId]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       const step = stepForKey(event);
       if (!step || !heading.current) return;
