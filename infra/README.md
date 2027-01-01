@@ -4,7 +4,7 @@ How the API runs on the home server: five containers from `compose.yaml`.
 
 | Container | Image | Memory | Network |
 | --- | --- | --- | --- |
-| `portfolio-api` | `ghcr.io/petitlang/portfolio-api:<git sha>` | 768 MB | back, monitoring |
+| `portfolio-api` | `ghcr.io/petitlang/portfolio-api:<git sha>` | 1 GB (Java heap: 576 MB) | back, monitoring |
 | `portfolio-postgres` | `postgres:18` | 512 MB | back |
 | `portfolio-prometheus` | `prom/prometheus:v3.13.7` (LTS, 30 days kept) | 512 MB | monitoring |
 | `portfolio-node-exporter` | `prom/node-exporter:v1.13.1` | 64 MB | monitoring |
