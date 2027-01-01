@@ -139,8 +139,9 @@ export function ResourceEditor({
                 onClick={() => open(item)}
                 className="w-full truncate rounded-md px-3 py-1.5 text-left text-sm hover:bg-accent/10 aria-pressed:bg-accent/15"
               >
+                {/* First, so that a long title cut short does not hide it. */}
+                {spec.isDraft?.(item) ? "Draft: " : ""}
                 {itemLabel(item, spec.labelKey) || id}
-                {spec.isDraft?.(item) ? " (draft)" : ""}
               </button>
             );
           })}

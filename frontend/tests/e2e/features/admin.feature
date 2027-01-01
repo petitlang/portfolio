@@ -38,7 +38,7 @@ Feature: The owner edits the site from a private admin page
   Scenario: A draft of the journal is published from the editor
     Given the admin API answers as signed in
     When I open "/admin/"
-    And I edit the journal entry "A client wrote back (draft)" of "petitlang-fyi"
+    And I edit the journal entry "Draft: A client wrote back" of "petitlang-fyi"
     Then the "Status" field reads "draft"
     When I choose "published" as "Status"
     And I save
@@ -48,7 +48,7 @@ Feature: The owner edits the site from a private admin page
   Scenario: Saving a draft says that visitors do not see it
     Given the admin API answers as signed in
     When I open "/admin/"
-    And I edit the journal entry "A client wrote back (draft)" of "petitlang-fyi"
+    And I edit the journal entry "Draft: A client wrote back" of "petitlang-fyi"
     And I change the "Gist (en)" field to "The export was missing a column"
     And I save
     Then the admin API received the journal entry "client-feedback" of "petitlang-fyi" as "draft"
