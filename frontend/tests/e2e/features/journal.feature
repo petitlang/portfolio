@@ -116,6 +116,15 @@ Feature: Each project tells its story along a timeline
     When I press "ArrowLeft" once
     Then I end up on "/en/projects/petitlang-fyi/journal/explorable-diagram/"
 
+  Scenario: The arrows answer while an entry is still sliding in
+    Given I open "/en/projects/petitlang-fyi/journal/backend-online/"
+    And an entry takes a second and a half to slide in
+    When I go back to the project
+    And I press Enter on the entry "Throwing away the first look"
+    Then the main heading is "Throwing away the first look"
+    When I press "ArrowRight" twice
+    Then I end up on "/en/projects/petitlang-fyi/journal/backend-online/"
+
   Scenario: The arrows stop at both ends
     Given I open "/en/projects/petitlang-fyi/journal/choosing-the-architecture/"
     Then there is no previous entry

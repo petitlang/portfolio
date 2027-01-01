@@ -227,6 +227,14 @@ Then("these pictures load:", async ({ journal }, table) => {
   }
 });
 
+Given("an entry takes a second and a half to slide in", async ({ page }) => {
+  await page.addStyleTag({
+    content: `::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+      animation-duration: 1.5s !important;
+    }`,
+  });
+});
+
 When("I press {string} once", async ({ page }, key: string) => {
   await page.keyboard.press(key);
 });
