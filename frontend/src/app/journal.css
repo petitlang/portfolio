@@ -235,6 +235,12 @@
   filter: none;
 }
 
+/* What the filter keeps is lit, wherever the signal is. */
+.journal:has([data-dimmed]) .journal-entry:not([data-dimmed]) .journal-pad-lit {
+  animation: none;
+  opacity: 1;
+}
+
 /* The filter needs scripts: without them it is not shown. */
 @media (scripting: none) {
   .journal-filter {
