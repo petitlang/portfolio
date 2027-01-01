@@ -90,6 +90,55 @@ describe("API content source", () => {
     await expect(source.getProfile("en")).rejects.toThrow();
   });
 
+  test("reads a project's journal in the requested language", async () => {
+    const list = await fixtureSource.getJournal("petitlang-fyi", "zh");
+    const { source, requests } = fakeApi(() => ({ status: 200, body: list }));
+
+    expect(list).toHaveLength(5);
+    expect(await source.getJournal("petitlang-fyi", "zh")).toEqual(list);
+    expect(requests).toEqual([
+      "/api/v1/projects/petitlang-fyi/journal?lang=zh",
+    ]);
+  });
+
+  test("reads one step of the journal", async () => {
+    const id = "on-device-distance";
+    const entry = await fixtureSource.getJournalEntry("gogodgo", id, "fr");
+    const { source, requests } = fakeApi(() => ({ status: 200, body: entry }));
+
+    expect(entry?.title).toBeTruthy();
+    expect(await source.getJournalEntry("gogodgo", id, "fr")).toEqual(entry);
+    expect(requests).toEqual([
+      "/api/v1/projects/gogodgo/journal/on-device-distance?lang=fr",
+    ]);
+  });
+
+  // The site may be rebuilt while the API online is still the one without journals.
+  test("an API that knows no journal gives an empty one", async () => {
+    const { source } = fakeApi(() => notFound);
+
+    expect(await source.getJournal("petitlang-fyi", "en")).toEqual([]);
+    expect(
+      await source.getJournalEntry("petitlang-fyi", "nope", "en"),
+    ).toBeNull();
+  });
+
+  test.each([500, 503, 429])(
+    "a journal that fails with %i fails the build",
+    async (status) => {
+      const { source } = fakeApi(() => ({ status, body: { status } }));
+
+      await expect(source.getJournal("petitlang-fyi", "en")).rejects.toThrow(
+        `GET /api/v1/projects/petitlang-fyi/journal failed with HTTP ${status}`,
+      );
+      await expect(
+        source.getJournalEntry("petitlang-fyi", "backend-online", "en"),
+      ).rejects.toThrow(
+        `GET /api/v1/projects/petitlang-fyi/journal/backend-online failed with HTTP ${status}`,
+      );
+    },
+  );
+
   test("the topology keeps its structure but every status starts unknown", async () => {
     const topology = await fixtureSource.getOpsTopology("en");
     const live = {

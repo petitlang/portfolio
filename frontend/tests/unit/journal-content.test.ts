@@ -1,7 +1,5 @@
 import { existsSync } from "node:fs";
 import { describe, expect, test } from "vitest";
-import type { ApiClient } from "@/lib/api/client";
-import { createApiSource } from "@/lib/content/api-source";
 import { fixtureSource } from "@/lib/content/fixture-source";
 import { fixtureFiles, journalFile } from "@/lib/content/schema";
 import { LOCALES } from "@/lib/content/types";
@@ -117,6 +115,26 @@ describe("journal file", () => {
     expect(accepted(entry({ images: [image, image, image] }))).toBe(false);
   });
 
+  test.each([
+    ["/journal/a.webp", true],
+    ["https://assets.petitlang.fyi/a.webp", true],
+    ["http://example.com/a.webp", false],
+    ["a.webp", false],
+  ])("the picture address %s is accepted: %s", (src, expected) => {
+    const alt = text("alt");
+    const image = { src, width: 4, height: 3, alt, caption: alt };
+    expect(accepted(entry({ images: [image] }))).toBe(expected);
+  });
+
+  test.each([
+    ["https://github.com/x/y/pull/1", true],
+    ["http://github.com/x/y/pull/1", false],
+    ["javascript:alert(1)", false],
+  ])("the link %s is accepted: %s", (url, expected) => {
+    const links = [{ label: text("PR"), url }];
+    expect(accepted(entry({ links }))).toBe(expected);
+  });
+
   test("an entry of a confidential project carries no link", () => {
     const links = [{ label: text("PR"), url: "https://github.com/x/y/pull/1" }];
     expect(accepted(entry({ links }))).toBe(true);
@@ -192,28 +210,15 @@ describe("published journal", () => {
     }
   });
 
-  test("every picture exists in public/", () => {
+  test("every picture of the site exists in public/", () => {
     const entries = fixtureFiles.journal.data as {
       images: { src: string }[];
     }[];
-    const pictures = entries.flatMap((e) => e.images.map((i) => i.src));
+    const pictures = entries
+      .flatMap((e) => e.images.map((i) => i.src))
+      .filter((src) => src.startsWith("/"));
     expect(pictures.length).toBeGreaterThan(0);
     for (const src of pictures)
       expect(existsSync(`public${src}`), src).toBe(true);
-  });
-});
-
-describe("API content source", () => {
-  test("has no journal until the API serves one, and asks for none", async () => {
-    const client = {
-      GET: () => {
-        throw new Error("the API has no journal endpoint yet");
-      },
-    } as unknown as ApiClient;
-    const source = createApiSource(client);
-    expect(await source.getJournal("petitlang-fyi", "en")).toEqual([]);
-    expect(
-      await source.getJournalEntry("petitlang-fyi", "backend-online", "en"),
-    ).toBeNull();
   });
 });
