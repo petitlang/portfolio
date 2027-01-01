@@ -8,8 +8,15 @@ import {
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { GitHubIcon } from "@/components/icons/BrandIcons";
+import { JournalTimeline } from "@/features/journal/JournalTimeline";
+import { hasTimeline, isOngoing } from "@/features/journal/journal";
 import { Link } from "@/i18n/navigation";
-import type { Locale, ProjectDetail as Project } from "@/lib/content/types";
+import type {
+  JournalEntrySummary,
+  Locale,
+  ProjectDetail as Project,
+} from "@/lib/content/types";
+import { withDateTexts } from "@/lib/dates";
 import { CategoryChips } from "./CategoryChips";
 import { AccessLock, AccessNote } from "./DemoAccess";
 import { Screenshots } from "./Screenshots";
@@ -61,20 +68,23 @@ function SideTitle({
 
 export async function ProjectDetail({
   project,
+  journal,
   locale,
   contactEmail,
 }: {
   project: Project;
+  journal: JournalEntrySummary[];
   locale: Locale;
   /** Where visitors ask for access to a demo behind a sign-in. */
   contactEmail: string;
 }) {
   const t = await getTranslations({ locale, namespace: "projects" });
   const taccess = await getTranslations({ locale, namespace: "demoAccess" });
+  const th = await getTranslations({ locale, namespace: "home" });
   const onRequest = project.demoAccess === "on-request";
 
   return (
-    <article className="mx-auto max-w-6xl px-5 pt-10 sm:px-8 lg:pt-14">
+    <article className="journal-page mx-auto max-w-6xl px-5 pt-10 sm:px-8 lg:pt-14">
       <Link
         href="/projects"
         className="group inline-flex items-center gap-1.5 text-[0.95rem] text-accent-ink no-underline hover:text-accent"
@@ -133,7 +143,7 @@ export async function ProjectDetail({
       <Screenshots title={t("screenshots")} screenshots={project.screenshots} />
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
-        <div className="max-w-prose space-y-10 text-[1.02rem] leading-relaxed">
+        <div className="space-y-10 text-[1.02rem] leading-relaxed *:max-w-prose *:data-wide:max-w-none">
           <section>
             <h2 className="text-xl font-semibold [font-stretch:112%]">
               {t("role")}
@@ -146,6 +156,15 @@ export async function ProjectDetail({
             </h2>
             <p className="mt-3 text-ink/90">{project.context}</p>
           </section>
+          {hasTimeline(journal) ? (
+            <div data-wide>
+              <JournalTimeline
+                projectSlug={project.slug}
+                entries={await withDateTexts(journal, locale)}
+                ongoing={isOngoing(project.period, th("present"))}
+              />
+            </div>
+          ) : null}
           {project.sections.map((section) => (
             <section key={section.heading}>
               <h2 className="text-xl font-semibold [font-stretch:112%]">

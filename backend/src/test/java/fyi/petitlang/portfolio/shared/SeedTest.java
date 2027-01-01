@@ -32,6 +32,7 @@ class SeedTest {
         "ops_node, 10",
         "ops_edge, 9",
         "project, 10",
+        "project_entry, 15",
     })
     void everyFixtureRowIsSeeded(String table, int rows) {
         assertThat(jdbc.queryForObject("select count(*) from " + table, Integer.class)).isEqualTo(rows);

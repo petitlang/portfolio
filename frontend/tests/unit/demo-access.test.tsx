@@ -95,6 +95,7 @@ describe("a demo behind a sign-in", () => {
         locale,
         <ProjectDetail
           project={project}
+          journal={[]}
           locale={locale}
           contactEmail={EMAIL}
         />,
@@ -145,7 +146,12 @@ test("a public demo has no lock and asks for no email", async () => {
     ),
     await html(
       "en",
-      <ProjectDetail project={project} locale="en" contactEmail={EMAIL} />,
+      <ProjectDetail
+        project={project}
+        journal={[]}
+        locale="en"
+        contactEmail={EMAIL}
+      />,
     ),
   ]) {
     expect(link(page, project.demoUrl)).not.toContain("title=");

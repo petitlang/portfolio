@@ -1,4 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
+import { JournalStrip } from "@/features/journal/JournalStrip";
+import type { JournalTeaser } from "@/features/journal/journal";
 import { Link } from "@/i18n/navigation";
 import type { ProjectSummary } from "@/lib/content/types";
 import { CategoryChips } from "./CategoryChips";
@@ -7,10 +9,13 @@ import { CategoryChips } from "./CategoryChips";
 export function ProjectCard({
   project,
   liveDemoLabel,
+  journal,
   headingLevel = 2,
 }: {
   project: ProjectSummary;
   liveDemoLabel: string;
+  /** Set when the project has a timeline to follow. */
+  journal?: JournalTeaser | null;
   headingLevel?: 2 | 3;
 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
@@ -46,7 +51,10 @@ export function ProjectCard({
       <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">
         {project.tagline}
       </p>
-      <ul className="mt-auto flex flex-wrap gap-1.5 pt-5">
+      {journal ? <JournalStrip journal={journal} /> : null}
+      <ul
+        className={`flex flex-wrap gap-1.5 ${journal ? "pt-4" : "mt-auto pt-5"}`}
+      >
         {project.tags.map((tag) => (
           <li
             key={tag}

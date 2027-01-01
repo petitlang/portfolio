@@ -32,7 +32,7 @@ Package by feature with Spring Modulith; each module's `internal` package is pri
 | Module | What it does |
 | --- | --- |
 | `profile` | Profile, experiences, education, skills: public reads and admin edits |
-| `project` | Projects and their metrics: public reads and admin edits |
+| `project` | Projects, their metrics and their build journals (drafts are seen only by the admin): public reads and admin edits |
 | `ops` | Service diagram; checks every service each 15 s, applies the status rules, records incidents; status, uptime and metric series endpoints |
 | `assets` | Image and PDF uploads to Cloudflare R2 |
 | `publish` | After a burst of saves, asks GitHub Actions to rebuild the site |
@@ -71,7 +71,7 @@ cd backend
 ./mvnw verify       # JUnit + Cucumber scenarios, writes contracts/openapi.json
 ```
 
-Build the frontend from the running API with `CONTENT_SOURCE=api NEXT_PUBLIC_API_BASE_URL=http://localhost:8080 pnpm build`.
+Build the frontend from the running API with `CONTENT_SOURCE=api NEXT_PUBLIC_API_BASE_URL=http://localhost:8080 pnpm build`. Next.js keeps the API's answers between builds on the same machine: delete `frontend/.next/cache/fetch-cache` first, or the site shows old content.
 
 Other checks:
 

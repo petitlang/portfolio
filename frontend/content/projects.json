@@ -38,9 +38,9 @@
       "zh": "嵌入式技术负责人：硬件、固件、端侧 AI 和产线工具。"
     },
     "context": {
-      "fr": "Projet de start-up pour une marque cliente. Le code et les schémas sont confidentiels : cette page présente l'architecture et les résultats.",
-      "en": "Start-up project for a client brand. Code and schematics are confidential, so this page covers the architecture and the results.",
-      "zh": "为品牌客户做的创业项目。代码和原理图保密，这里只介绍架构和成果。"
+      "fr": "Projet de start-up mené avec une marque partenaire. Le code et les schémas sont confidentiels : cette page présente l'architecture et les résultats.",
+      "en": "Start-up project with a partner brand. Code and schematics are confidential, so this page covers the architecture and the results.",
+      "zh": "和合作品牌一起做的创业项目。代码和原理图保密，这里只介绍架构和成果。"
     },
     "sections": [
       {
@@ -72,9 +72,9 @@
         "heading": { "fr": "Production", "en": "Manufacturing", "zh": "量产" },
         "paragraphs": [
           {
-            "fr": "Plusieurs itérations de PCB (KiCad, LCEDA), firmware de test et poste de test de production (Python, pytest, behave), visites de fournisseurs à Shenzhen en juillet 2026. Spécification technique en 15 volumes livrée au client.",
-            "en": "Several PCB iterations (KiCad, LCEDA), production test firmware and test station (Python, pytest, behave), supplier visits in Shenzhen in July 2026. A 15-volume technical specification delivered to the client.",
-            "zh": "PCB 多轮迭代（KiCad、LCEDA），产测固件和测试工位（Python、pytest、behave），2026 年 7 月走访深圳供应商。向客户交付了 15 册技术规格书。"
+            "fr": "Plusieurs itérations de PCB (KiCad, LCEDA), firmware de test et poste de test de production (Python, pytest, behave), visites de fournisseurs à Shenzhen en juillet 2026. Spécification technique en 15 volumes, décidée avec la marque partenaire.",
+            "en": "Several PCB iterations (KiCad, LCEDA), production test firmware and test station (Python, pytest, behave), supplier visits in Shenzhen in July 2026. A 15-volume technical specification, agreed with the partner brand.",
+            "zh": "PCB 多轮迭代（KiCad、LCEDA），产测固件和测试工位（Python、pytest、behave），2026 年 7 月走访深圳供应商。编写了 15 册技术规格书，内容和合作品牌一起商定。"
           }
         ]
       }
@@ -82,14 +82,14 @@
     "metrics": [
       {
         "label": {
-          "fr": "Erreur de distance",
-          "en": "Distance error",
-          "zh": "距离误差"
+          "fr": "Erreur de distance (validation leave-one-dog-out)",
+          "en": "Distance error (leave-one-dog-out validation)",
+          "zh": "距离误差（留一狗验证）"
         },
         "value": {
-          "fr": "24 % → 9,5 %",
-          "en": "24% → 9.5%",
-          "zh": "24% → 9.5%"
+          "fr": "20 % → 9,5 %",
+          "en": "20% → 9.5%",
+          "zh": "20% → 9.5%"
         }
       },
       {
@@ -114,9 +114,9 @@
       },
       {
         "label": {
-          "fr": "Spécification livrée",
-          "en": "Specification delivered",
-          "zh": "交付的规格书"
+          "fr": "Spécification technique",
+          "en": "Technical specification",
+          "zh": "技术规格书"
         },
         "value": { "fr": "15 volumes", "en": "15 volumes", "zh": "15 册" }
       }

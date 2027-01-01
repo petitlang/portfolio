@@ -98,6 +98,165 @@
         "required" : [ "bullets", "end", "id", "location", "organization", "organizationNote", "role", "start" ],
         "type" : "object"
       },
+      "AdminFigure" : {
+        "properties" : {
+          "amount" : {
+            "minimum" : 0,
+            "type" : "number"
+          },
+          "text" : {
+            "$ref" : "#/components/schemas/I18nText"
+          }
+        },
+        "required" : [ "amount", "text" ],
+        "type" : "object"
+      },
+      "AdminHighlight" : {
+        "properties" : {
+          "after" : {
+            "oneOf" : [ {
+              "$ref" : "#/components/schemas/AdminFigure"
+            }, {
+              "type" : "null"
+            } ]
+          },
+          "before" : {
+            "oneOf" : [ {
+              "$ref" : "#/components/schemas/AdminFigure"
+            }, {
+              "type" : "null"
+            } ]
+          },
+          "label" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "value" : {
+            "oneOf" : [ {
+              "$ref" : "#/components/schemas/I18nText"
+            }, {
+              "type" : "null"
+            } ]
+          }
+        },
+        "required" : [ "after", "before", "label", "value" ],
+        "type" : "object"
+      },
+      "AdminImage" : {
+        "properties" : {
+          "alt" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "caption" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "height" : {
+            "exclusiveMinimum" : 0,
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "src" : {
+            "pattern" : "^(https://\\S+|/\\S*)$",
+            "type" : "string"
+          },
+          "width" : {
+            "exclusiveMinimum" : 0,
+            "format" : "int32",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "alt", "caption", "height", "src", "width" ],
+        "type" : "object"
+      },
+      "AdminJournalEntry" : {
+        "properties" : {
+          "action" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "date" : {
+            "pattern" : "^\\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?$",
+            "type" : [ "string", "null" ]
+          },
+          "gist" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "highlight" : {
+            "oneOf" : [ {
+              "$ref" : "#/components/schemas/AdminHighlight"
+            }, {
+              "type" : "null"
+            } ]
+          },
+          "id" : {
+            "minLength" : 1,
+            "pattern" : "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "type" : "string"
+          },
+          "images" : {
+            "items" : {
+              "$ref" : "#/components/schemas/AdminImage"
+            },
+            "maxItems" : 2,
+            "minItems" : 0,
+            "type" : "array"
+          },
+          "kind" : {
+            "$ref" : "#/components/schemas/JournalKind"
+          },
+          "lesson" : {
+            "oneOf" : [ {
+              "$ref" : "#/components/schemas/I18nText"
+            }, {
+              "type" : "null"
+            } ]
+          },
+          "links" : {
+            "items" : {
+              "$ref" : "#/components/schemas/AdminLink"
+            },
+            "type" : "array"
+          },
+          "reasoning" : {
+            "oneOf" : [ {
+              "$ref" : "#/components/schemas/I18nText"
+            }, {
+              "type" : "null"
+            } ]
+          },
+          "result" : {
+            "oneOf" : [ {
+              "$ref" : "#/components/schemas/I18nText"
+            }, {
+              "type" : "null"
+            } ]
+          },
+          "situation" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "sortOrder" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "status" : {
+            "oneOf" : [ {
+              "$ref" : "#/components/schemas/JournalStatus"
+            }, {
+              "type" : "null"
+            } ]
+          },
+          "tags" : {
+            "items" : {
+              "minLength" : 1,
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "title" : {
+            "$ref" : "#/components/schemas/I18nText"
+          }
+        },
+        "required" : [ "action", "date", "gist", "highlight", "id", "images", "kind", "lesson", "links", "reasoning", "result", "situation", "sortOrder", "status", "tags", "title" ],
+        "type" : "object"
+      },
       "AdminLanguage" : {
         "properties" : {
           "level" : {
@@ -108,6 +267,19 @@
           }
         },
         "required" : [ "level", "name" ],
+        "type" : "object"
+      },
+      "AdminLink" : {
+        "properties" : {
+          "label" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "url" : {
+            "pattern" : "^https://\\S+$",
+            "type" : "string"
+          }
+        },
+        "required" : [ "label", "url" ],
         "type" : "object"
       },
       "AdminMetric" : {
@@ -511,6 +683,177 @@
           }
         },
         "required" : [ "cause", "endedAt", "nodeId", "startedAt" ],
+        "type" : "object"
+      },
+      "JournalChange" : {
+        "properties" : {
+          "after" : {
+            "$ref" : "#/components/schemas/JournalFigure"
+          },
+          "before" : {
+            "$ref" : "#/components/schemas/JournalFigure"
+          },
+          "label" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "after", "before", "label" ],
+        "type" : "object"
+      },
+      "JournalEntry" : {
+        "properties" : {
+          "action" : {
+            "type" : "string"
+          },
+          "date" : {
+            "type" : [ "string", "null" ]
+          },
+          "gist" : {
+            "type" : "string"
+          },
+          "highlight" : {
+            "oneOf" : [ {
+              "$ref" : "#/components/schemas/JournalHighlight"
+            }, {
+              "type" : "null"
+            } ]
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "images" : {
+            "items" : {
+              "$ref" : "#/components/schemas/JournalImage"
+            },
+            "type" : "array"
+          },
+          "kind" : {
+            "$ref" : "#/components/schemas/JournalKind"
+          },
+          "lesson" : {
+            "type" : [ "string", "null" ]
+          },
+          "links" : {
+            "items" : {
+              "$ref" : "#/components/schemas/JournalLink"
+            },
+            "type" : "array"
+          },
+          "reasoning" : {
+            "type" : [ "string", "null" ]
+          },
+          "result" : {
+            "type" : [ "string", "null" ]
+          },
+          "situation" : {
+            "type" : "string"
+          },
+          "tags" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "title" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "action", "date", "gist", "highlight", "id", "images", "kind", "lesson", "links", "reasoning", "result", "situation", "tags", "title" ],
+        "type" : "object"
+      },
+      "JournalEntrySummary" : {
+        "properties" : {
+          "date" : {
+            "type" : [ "string", "null" ]
+          },
+          "gist" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "$ref" : "#/components/schemas/JournalKind"
+          },
+          "title" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "date", "gist", "id", "kind", "title" ],
+        "type" : "object"
+      },
+      "JournalFigure" : {
+        "properties" : {
+          "amount" : {
+            "type" : "number"
+          },
+          "text" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "amount", "text" ],
+        "type" : "object"
+      },
+      "JournalHighlight" : {
+        "oneOf" : [ {
+          "$ref" : "#/components/schemas/JournalValue"
+        }, {
+          "$ref" : "#/components/schemas/JournalChange"
+        } ]
+      },
+      "JournalImage" : {
+        "properties" : {
+          "alt" : {
+            "type" : "string"
+          },
+          "caption" : {
+            "type" : "string"
+          },
+          "height" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "src" : {
+            "type" : "string"
+          },
+          "width" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "alt", "caption", "height", "src", "width" ],
+        "type" : "object"
+      },
+      "JournalKind" : {
+        "enum" : [ "feedback", "problem", "decision", "milestone" ],
+        "type" : "string"
+      },
+      "JournalLink" : {
+        "properties" : {
+          "label" : {
+            "type" : "string"
+          },
+          "url" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "label", "url" ],
+        "type" : "object"
+      },
+      "JournalStatus" : {
+        "enum" : [ "draft", "published" ],
+        "type" : "string"
+      },
+      "JournalValue" : {
+        "properties" : {
+          "label" : {
+            "type" : "string"
+          },
+          "value" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "label", "value" ],
         "type" : "object"
       },
       "LayoutUpdate" : {
@@ -1752,6 +2095,167 @@
         "tags" : [ "project-admin-controller" ]
       }
     },
+    "/api/v1/admin/projects/{slug}/journal" : {
+      "get" : {
+        "operationId" : "entries",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/AdminJournalEntry"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "journal-admin-controller" ]
+      },
+      "post" : {
+        "operationId" : "create_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminJournalEntry"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminJournalEntry"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "journal-admin-controller" ]
+      }
+    },
+    "/api/v1/admin/projects/{slug}/journal/{entry}" : {
+      "delete" : {
+        "operationId" : "delete_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "entry",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "journal-admin-controller" ]
+      },
+      "get" : {
+        "operationId" : "entry",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "entry",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminJournalEntry"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "journal-admin-controller" ]
+      },
+      "put" : {
+        "operationId" : "update_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "entry",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminJournalEntry"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminJournalEntry"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "journal-admin-controller" ]
+      }
+    },
     "/api/v1/admin/projects/{slug}/metrics" : {
       "get" : {
         "operationId" : "metrics",
@@ -2255,6 +2759,86 @@
           }
         },
         "tags" : [ "project-controller" ]
+      }
+    },
+    "/api/v1/projects/{slug}/journal" : {
+      "get" : {
+        "operationId" : "list_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "lang",
+          "required" : false,
+          "schema" : {
+            "default" : "fr",
+            "enum" : [ "fr", "en", "zh" ],
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/JournalEntrySummary"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "journal-controller" ]
+      }
+    },
+    "/api/v1/projects/{slug}/journal/{entry}" : {
+      "get" : {
+        "operationId" : "entry_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "entry",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "lang",
+          "required" : false,
+          "schema" : {
+            "default" : "fr",
+            "enum" : [ "fr", "en", "zh" ],
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/JournalEntry"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "journal-controller" ]
       }
     }
   },

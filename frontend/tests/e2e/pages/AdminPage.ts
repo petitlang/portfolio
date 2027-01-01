@@ -7,6 +7,8 @@ export class AdminPage {
     null;
   /** The last project PUT, as the admin API received it. */
   savedProject: unknown = null;
+  /** The last journal entry sent, and the address it was sent to. */
+  savedJournalEntry: { path: string; body: unknown } | null = null;
   refusal: { field: string; message: string } | null = null;
   /** Slugs of the projects whose demo the admin API says is on request. */
   readonly onRequest: string[] = [];
@@ -32,6 +34,28 @@ export class AdminPage {
       .getByRole("navigation", { name: "Projects list" })
       .getByRole("button", { name: title, exact: true })
       .click();
+  }
+
+  /** Opens the journal of one project: its tab, then the project. */
+  private async openJournal(project: string): Promise<Locator> {
+    await this.page
+      .getByRole("navigation", { name: "Content" })
+      .getByRole("button", { name: "Build journal", exact: true })
+      .click();
+    await this.page
+      .getByRole("combobox", { name: "Project" })
+      .selectOption(project);
+    return this.page.getByRole("navigation", { name: "Build journal list" });
+  }
+
+  async editJournalEntry(title: string, project: string) {
+    const list = await this.openJournal(project);
+    await list.getByRole("button", { name: title, exact: true }).click();
+  }
+
+  async newJournalEntry(project: string) {
+    const list = await this.openJournal(project);
+    await list.getByRole("button", { name: "+ New" }).click();
   }
 
   get saveButton(): Locator {
