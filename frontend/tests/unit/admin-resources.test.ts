@@ -7,6 +7,7 @@ import {
 } from "@/features/admin/resources";
 import education from "../../content/education.json";
 import experience from "../../content/experience.json";
+import journal from "../../content/journal.json";
 import topology from "../../content/ops-topology.json";
 import profile from "../../content/profile.json";
 import projects from "../../content/projects.json";
@@ -25,6 +26,10 @@ const samples: Record<ResourceName, unknown[]> = {
   metrics: projects.flatMap((p) =>
     p.metrics.map((m, i) => ({ id: i + 1, sortOrder: i + 1, ...m })),
   ),
+  journal: journal.map(({ projectSlug: _slug, ...entry }, i) => ({
+    ...entry,
+    status: i === 0 ? "draft" : "published",
+  })),
   nodes: topology.nodes.map((n, i) => ({
     ...n,
     sortOrder: i + 1,
@@ -77,6 +82,33 @@ describe("admin forms", () => {
     const form = toFormValues("projects", {});
     expect(form.kind).toBe("live-demo");
     expect(form.demoAccess).toBe("public");
+  });
+
+  test("a text that is not known is null, and one language is not enough", () => {
+    const form = toFormValues("journal", samples.journal[0]);
+    const saved = (changes: Record<string, string>) => {
+      const result = fromFormValues("journal", { ...form, ...changes });
+      return result.ok && (result.value as { reasoning: unknown }).reasoning;
+    };
+    const empty = {
+      "reasoning.fr": "",
+      "reasoning.en": " ",
+      "reasoning.zh": "",
+    };
+    expect(saved(empty)).toBeNull();
+    // Sent as it is: the API answers which language is missing.
+    expect(saved({ ...empty, "reasoning.en": "Because" })).toEqual({
+      fr: "",
+      en: "Because",
+      zh: "",
+    });
+  });
+
+  test("a new journal entry is a draft with empty lists", () => {
+    const form = toFormValues("journal", {});
+    expect(form.status).toBe("draft");
+    expect([form.images, form.links, form.tags]).toEqual(["[]", "[]", "[]"]);
+    expect(form.highlight).toBe("null");
   });
 
   test("an empty optional field means null", () => {
