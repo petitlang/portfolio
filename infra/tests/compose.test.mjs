@@ -27,12 +27,18 @@ test("five services with this project's container names", () => {
 test("memory limits", () => {
   const limits = Object.fromEntries(Object.entries(services).map(([name, s]) => [name, Number(s.mem_limit)]));
   assert.deepEqual(limits, {
-    api: 768 * MiB,
+    api: 1024 * MiB,
     postgres: 512 * MiB,
     prometheus: 512 * MiB,
     "node-exporter": 64 * MiB,
     cadvisor: 256 * MiB,
   });
+});
+
+// The image sizes its heap as 75 % of the container's memory: left alone, the heap would grow
+// with the limit and the container would sit above the 90 % "high memory" line again.
+test("the API's heap stays at 576 MB whatever the container's limit", () => {
+  assert.equal(services.api.environment.JAVA_TOOL_OPTIONS, "-Xmx576m");
 });
 
 test("only the API publishes a port, on 127.0.0.1, at API_PORT", () => {
