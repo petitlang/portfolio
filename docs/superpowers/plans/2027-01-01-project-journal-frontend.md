@@ -55,7 +55,7 @@ scripts/drop-placeholder-pages.mjs         删除没有节点时的占位页
 ### Task 1: 内容和读取
 
 **Interfaces — Produces:**
-- `JOURNAL_KINDS`, `JournalKind`；`JournalEntrySummary { id, date: string | null, kind, title, gist }`；`JournalEntry extends JournalEntrySummary { situation, reasoning: string | null, action, result, lesson: string | null, highlight: JournalHighlight | null, images, links, tags }`
+- `JOURNAL_KINDS`, `JournalKind`；`JournalEntrySummary { id, date: string | null, kind, title, gist }`；`JournalEntry extends JournalEntrySummary { situation, reasoning: string | null, action, result: string | null, lesson: string | null, highlight: JournalHighlight | null, images, links, tags }`
 - `JournalHighlight = { label; value: string } | { label; before: JournalFigure; after: JournalFigure }`，`JournalFigure { amount: number; text: string }`（`amount` 决定长条长度，`text` 是显示的文字）
 - `ContentSource.getJournal(projectSlug, locale): Promise<JournalEntrySummary[]>`（按 `sortOrder`）；`getJournalEntry(projectSlug, id, locale): Promise<JournalEntry | null>`
 - `journalFile(projects: { slug: string; confidential: boolean }[])` 返回 Zod schema
