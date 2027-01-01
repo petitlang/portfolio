@@ -51,6 +51,7 @@ Feature: Each project tells its story along a timeline
       | entry                                      |
       | The architecture diagram becomes clickable |
       | The back end goes live                     |
+    And the signal has reached "The back end goes live"
     And the timeline still has 5 entries
     When I show only "All" in the timeline
     Then every entry stands out
