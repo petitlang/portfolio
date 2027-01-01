@@ -129,7 +129,7 @@ export interface JournalEntry extends JournalEntrySummary {
   lesson: string | null;
   highlight: JournalHighlight | null;
   images: {
-    /** Path under public/, starting with "/". */
+    /** Path under public/, starting with "/", or an https:// address. */
     src: string;
     width: number;
     height: number;

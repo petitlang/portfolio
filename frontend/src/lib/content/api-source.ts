@@ -53,9 +53,25 @@ export function createApiSource(client: ApiClient): ContentSource {
     async getProjectSlugs() {
       return (await projects("en")).map((p) => p.slug);
     },
-    // The API has no journal yet: sites built from it show no timeline.
-    getJournal: async () => [],
-    getJournalEntry: async () => null,
+    async getJournal(slug, lang) {
+      const { data, response } = await client.GET(
+        "/api/v1/projects/{slug}/journal",
+        { params: { path: { slug }, query: { lang } } },
+      );
+      // An API from before the journals answers 404: the site then shows no timeline.
+      if (response.status === 404) return [];
+      return data ?? fail(`GET /api/v1/projects/${slug}/journal`, response);
+    },
+    async getJournalEntry(slug, id, lang) {
+      const { data, response } = await client.GET(
+        "/api/v1/projects/{slug}/journal/{entry}",
+        { params: { path: { slug, entry: id }, query: { lang } } },
+      );
+      if (response.status === 404) return null;
+      return (
+        data ?? fail(`GET /api/v1/projects/${slug}/journal/${id}`, response)
+      );
+    },
     async getOpsTopology(lang) {
       const { data, response } = await client.GET("/api/v1/ops/topology", {
         params: { query: { lang } },

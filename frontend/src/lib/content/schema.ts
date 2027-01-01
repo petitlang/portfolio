@@ -102,6 +102,7 @@ export const projectsFile = z.array(
     }),
 );
 
+const httpsUrl = z.url({ protocol: /^https$/ });
 const figure = z.strictObject({ amount: z.number().min(0), text: i18nText });
 
 const journalEntry = z.strictObject({
@@ -131,7 +132,7 @@ const journalEntry = z.strictObject({
   images: z
     .array(
       z.strictObject({
-        src: z.string().startsWith("/"),
+        src: z.union([httpsUrl, z.string().startsWith("/")]),
         width: z.number().int().positive(),
         height: z.number().int().positive(),
         alt: i18nText,
@@ -139,14 +140,15 @@ const journalEntry = z.strictObject({
       }),
     )
     .max(2),
-  links: z.array(z.strictObject({ label: i18nText, url })),
+  links: z.array(z.strictObject({ label: i18nText, url: httpsUrl })),
   tags: z.array(z.string().min(1)),
 });
 
 /**
  * Journal entries, checked against the projects they belong to. Everything in
- * this file is public: there is no draft state, and entries of confidential
- * projects link nothing.
+ * this file is public: drafts exist only in the API's database, and entries of
+ * confidential projects link nothing. The admin API checks the same rules
+ * (AdminJournalEntry and JournalAdminService in backend/).
  */
 export function journalFile(
   projects: { slug: string; confidential: boolean }[],
