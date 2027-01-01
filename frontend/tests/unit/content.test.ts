@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { afterEach, describe, expect, test } from "vitest";
 import { getContentSource, localize } from "@/lib/content";
 import { fixtureFiles } from "@/lib/content/schema";
@@ -126,6 +127,73 @@ describe("fixture ContentSource", () => {
     ).toBe(false);
     const { demoAccess: _demoAccess, ...unsaid } = first;
     expect(schema.safeParse([unsaid]).success).toBe(false);
+  });
+
+  test.each([
+    [
+      "fr",
+      [
+        "Génération du planning de la semaine",
+        "Planning brouillon avec les places manquantes",
+        "Services d'un salarié",
+        "Rapport d'heures du mois",
+      ],
+    ],
+    [
+      "en",
+      [
+        "Generating the week's schedule",
+        "Draft schedule with its unfilled shifts",
+        "An employee's shifts",
+        "Monthly hours report",
+      ],
+    ],
+    [
+      "zh",
+      [
+        "生成一周的排班",
+        "排班草稿，标出还缺的人手",
+        "员工自己的班次",
+        "当月工时报表",
+      ],
+    ],
+  ] as const)(
+    "AgendaX shows four screens, described in %s",
+    async (locale, descriptions) => {
+      const project = await src().getProject("agendax", locale);
+      expect(project?.screenshots).toEqual(
+        [
+          "/projects/agendax/planning-generer.webp",
+          "/projects/agendax/planning-brouillon.webp",
+          "/projects/agendax/mes-services.webp",
+          "/projects/agendax/rapport-heures.webp",
+        ].map((src, i) => ({ src, alt: descriptions[i] })),
+      );
+    },
+  );
+
+  test("only AgendaX has screenshots, and every one is a file of the site", async () => {
+    for (const slug of await src().getProjectSlugs()) {
+      const p = await src().getProject(slug, "en");
+      if (slug !== "agendax") expect(p?.screenshots, slug).toEqual([]);
+      for (const { src: file } of p?.screenshots ?? [])
+        expect(existsSync(`public${file}`), file).toBe(true);
+    }
+  });
+
+  test("a screenshot is an in-site path described in all three languages", () => {
+    const [first] = fixtureFiles.projects.data as Record<string, unknown>[];
+    const { schema } = fixtureFiles.projects;
+    const withScreenshot = (screenshot: unknown) =>
+      schema.safeParse([{ ...first, screenshots: [screenshot] }]).success;
+    const alt = { fr: "a", en: "b", zh: "c" };
+    expect(withScreenshot({ src: "/a.webp", alt })).toBe(true);
+    expect(withScreenshot({ src: "https://example.com/a.webp", alt })).toBe(
+      false,
+    );
+    expect(withScreenshot({ src: "/a.webp", alt: { ...alt, zh: "" } })).toBe(
+      false,
+    );
   });
 
   test("confidential projects have no repo link", async () => {

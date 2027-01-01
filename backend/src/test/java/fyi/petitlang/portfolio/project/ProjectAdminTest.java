@@ -114,6 +114,29 @@ class ProjectAdminTest {
                 .isInstanceOf(DataIntegrityViolationException.class);
     }
 
+    /** An editor that does not know the field must not quietly erase the screenshots. */
+    @Test
+    void aProjectSentWithoutItsScreenshotsIsRefused() throws Exception {
+        String without = JsonPath.parse(agendax()).delete("$.screenshots").jsonString();
+        var response = send(put("/api/v1/admin/projects/agendax"), without);
+        assertThat(response.getStatus()).isEqualTo(400);
+        assertThat(body(response)).contains("screenshots");
+        assertThat((List<?>) JsonPath.read(agendax(), "$.screenshots")).hasSize(4);
+    }
+
+    /** What an API from before V9 does when it creates a project, e.g. after a rollback. */
+    @Test
+    void aProjectStoredWithoutScreenshotsHasNone() throws Exception {
+        jdbc.update("""
+                insert into project (slug, sort_order, title, tagline, period, categories, tags, kind, featured,
+                                     role, context, sections, team, confidential)
+                select 'older', 99, title, tagline, period, categories, tags, kind, featured,
+                       role, context, sections, team, confidential
+                from project where slug = 'agendax'
+                """);
+        assertThat((List<?>) JsonPath.read(body(call(get("/api/v1/projects/older"))), "$.screenshots")).isEmpty();
+    }
+
     @Test
     void theSlugCannotChange() throws Exception {
         String renamed = JsonPath.parse(agendax()).set("$.slug", "agenda").jsonString();
