@@ -58,6 +58,7 @@
     "allTechnologies": "All technologies",
     "count": "{count, plural, one {# project} other {# projects}}",
     "liveDemo": "Live demo",
+    "screenshots": "Screenshots",
     "role": "My role",
     "context": "Context",
     "keyFigures": "Key figures",

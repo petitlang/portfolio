@@ -14,6 +14,7 @@ Feature: Pages fit a phone screen
       | /en/                  |
       | /zh/                  |
       | /fr/projects/        |
+      | /fr/projects/agendax/ |
       | /zh/projects/agendax/ |
       | /fr/projects/gogodgo/ |
       | /en/ops/              |

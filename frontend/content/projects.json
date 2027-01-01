@@ -121,6 +121,7 @@
         "value": { "fr": "15 volumes", "en": "15 volumes", "zh": "15 册" }
       }
     ],
+    "screenshots": [],
     "repoUrl": null,
     "team": [],
     "confidential": true
@@ -215,6 +216,40 @@
         }
       }
     ],
+    "screenshots": [
+      {
+        "src": "/projects/agendax/planning-generer.webp",
+        "alt": {
+          "fr": "Génération du planning de la semaine",
+          "en": "Generating the week's schedule",
+          "zh": "生成一周的排班"
+        }
+      },
+      {
+        "src": "/projects/agendax/planning-brouillon.webp",
+        "alt": {
+          "fr": "Planning brouillon avec les places manquantes",
+          "en": "Draft schedule with its unfilled shifts",
+          "zh": "排班草稿，标出还缺的人手"
+        }
+      },
+      {
+        "src": "/projects/agendax/mes-services.webp",
+        "alt": {
+          "fr": "Services d'un salarié",
+          "en": "An employee's shifts",
+          "zh": "员工自己的班次"
+        }
+      },
+      {
+        "src": "/projects/agendax/rapport-heures.webp",
+        "alt": {
+          "fr": "Rapport d'heures du mois",
+          "en": "Monthly hours report",
+          "zh": "当月工时报表"
+        }
+      }
+    ],
     "repoUrl": null,
     "team": [],
     "confidential": false
@@ -301,6 +336,7 @@
         "value": { "fr": "0", "en": "0", "zh": "0 个" }
       }
     ],
+    "screenshots": [],
     "repoUrl": "https://github.com/petitlang/portfolio",
     "team": [],
     "confidential": false
@@ -324,7 +360,7 @@
     "kind": "live-demo",
     "featured": false,
     "demoUrl": "https://ctf2.petitlang.fyi",
-    "demoAccess": "on-request",
+    "demoAccess": "public",
     "opsNodeId": "campusmart",
     "role": {
       "fr": "Projet de groupe du cours de sécurité logicielle à l'ISEP.",
@@ -349,6 +385,7 @@
       }
     ],
     "metrics": [],
+    "screenshots": [],
     "repoUrl": null,
     "team": [],
     "confidential": false
@@ -386,6 +423,7 @@
     },
     "sections": [],
     "metrics": [],
+    "screenshots": [],
     "repoUrl": "https://github.com/petitlang/zooKeeperLab",
     "team": [],
     "confidential": false
@@ -423,6 +461,7 @@
     },
     "sections": [],
     "metrics": [],
+    "screenshots": [],
     "repoUrl": "https://github.com/petitlang/merkle-trees-distributed-audit-logs",
     "team": [],
     "confidential": false
@@ -460,6 +499,7 @@
     },
     "sections": [],
     "metrics": [],
+    "screenshots": [],
     "repoUrl": "https://github.com/petitlang/inclusive-mobility-airflow",
     "team": [],
     "confidential": false
@@ -497,6 +537,7 @@
     },
     "sections": [],
     "metrics": [],
+    "screenshots": [],
     "repoUrl": "https://github.com/petitlang/pixAnime",
     "team": [],
     "confidential": false
@@ -538,6 +579,7 @@
     },
     "sections": [],
     "metrics": [],
+    "screenshots": [],
     "repoUrl": null,
     "team": [],
     "confidential": false
@@ -575,6 +617,7 @@
     },
     "sections": [],
     "metrics": [],
+    "screenshots": [],
     "repoUrl": "https://github.com/petitlang/PaintEmulator",
     "team": [],
     "confidential": false

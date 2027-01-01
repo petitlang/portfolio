@@ -19,6 +19,7 @@ public final class ProjectAdminMapper {
                 e.opsNodeKey,
                 e.role, e.context,
                 e.sections.stream().map(s -> new AdminProject.AdminSection(s.heading(), s.paragraphs())).toList(),
+                e.screenshots.stream().map(s -> new AdminProject.AdminScreenshot(s.src(), s.alt())).toList(),
                 e.repoUrl,
                 e.team.stream().map(t -> new AdminProject.AdminTeamMember(t.name(), t.githubHandle())).toList(),
                 e.confidential, e.published);
@@ -46,6 +47,9 @@ public final class ProjectAdminMapper {
         e.context = p.context();
         e.sections = p.sections().stream()
                 .map(s -> new ProjectEntity.SectionEntry(s.heading(), s.paragraphs()))
+                .toList();
+        e.screenshots = p.screenshots().stream()
+                .map(s -> new ProjectEntity.ScreenshotEntry(s.src(), s.alt()))
                 .toList();
         e.repoUrl = p.repoUrl();
         e.team = p.team().stream().map(t -> new ProjectEntity.TeamEntry(t.name(), t.githubHandle())).toList();

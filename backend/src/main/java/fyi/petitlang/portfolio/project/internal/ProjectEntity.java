@@ -17,6 +17,10 @@ public class ProjectEntity {
     public record SectionEntry(I18nText heading, List<I18nText> paragraphs) {
     }
 
+    /** A screenshot as stored: an in-site path, described in every language. */
+    public record ScreenshotEntry(String src, I18nText alt) {
+    }
+
     /** A teammate as stored. */
     public record TeamEntry(String name, @Nullable String githubHandle) {
     }
@@ -48,6 +52,8 @@ public class ProjectEntity {
     I18nText context;
     @JdbcTypeCode(SqlTypes.JSON)
     List<SectionEntry> sections;
+    @JdbcTypeCode(SqlTypes.JSON)
+    List<ScreenshotEntry> screenshots;
     @Nullable String repoUrl;
     @JdbcTypeCode(SqlTypes.JSON)
     List<TeamEntry> team;

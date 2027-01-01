@@ -80,6 +80,18 @@ describe("API content source", () => {
     expect(requests).toEqual(["/api/v1/projects/nope?lang=en"]);
   });
 
+  // Merging rebuilds the site before the API is upgraded on the home server.
+  test("an API that does not know screenshots yet means there are none", async () => {
+    const project = await fixtureSource.getProject("agendax", "en");
+    const { screenshots: _screenshots, ...older } = { ...project };
+    const { source } = fakeApi(() => ({ status: 200, body: older }));
+
+    expect(await source.getProject("agendax", "en")).toEqual({
+      ...older,
+      screenshots: [],
+    });
+  });
+
   test("any other API error fails the build instead of publishing a half site", async () => {
     const { source } = fakeApi(() => ({
       status: 500,

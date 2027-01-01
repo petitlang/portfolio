@@ -61,10 +61,10 @@ describe("admin forms", () => {
   });
 
   test("a project's demo access survives a save", () => {
-    const campusmart = samples.projects.find(
-      (p) => (p as { slug: string }).slug === "campusmart",
-    );
-    const form = toFormValues("projects", campusmart);
+    const form = toFormValues("projects", {
+      ...(samples.projects[0] as object),
+      demoAccess: "on-request",
+    });
     expect(form.demoAccess).toBe("on-request");
     const result = fromFormValues("projects", form);
     expect(

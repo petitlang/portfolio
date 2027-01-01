@@ -286,6 +286,12 @@
           "role" : {
             "$ref" : "#/components/schemas/I18nText"
           },
+          "screenshots" : {
+            "items" : {
+              "$ref" : "#/components/schemas/AdminScreenshot"
+            },
+            "type" : "array"
+          },
           "sections" : {
             "items" : {
               "$ref" : "#/components/schemas/AdminSection"
@@ -321,7 +327,20 @@
             "$ref" : "#/components/schemas/I18nText"
           }
         },
-        "required" : [ "categories", "confidential", "context", "demoAccess", "demoUrl", "featured", "kind", "opsNodeId", "period", "published", "repoUrl", "role", "sections", "slug", "sortOrder", "tagline", "tags", "team", "title" ],
+        "required" : [ "categories", "confidential", "context", "demoAccess", "demoUrl", "featured", "kind", "opsNodeId", "period", "published", "repoUrl", "role", "screenshots", "sections", "slug", "sortOrder", "tagline", "tags", "team", "title" ],
+        "type" : "object"
+      },
+      "AdminScreenshot" : {
+        "properties" : {
+          "alt" : {
+            "$ref" : "#/components/schemas/I18nText"
+          },
+          "src" : {
+            "pattern" : "^/\\S*$",
+            "type" : "string"
+          }
+        },
+        "required" : [ "alt", "src" ],
         "type" : "object"
       },
       "AdminSection" : {
@@ -731,6 +750,12 @@
           "role" : {
             "type" : "string"
           },
+          "screenshots" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Screenshot"
+            },
+            "type" : "array"
+          },
           "sections" : {
             "items" : {
               "$ref" : "#/components/schemas/Section"
@@ -759,7 +784,7 @@
             "type" : "string"
           }
         },
-        "required" : [ "categories", "confidential", "context", "demoAccess", "demoUrl", "featured", "kind", "metrics", "opsNodeId", "period", "repoUrl", "role", "sections", "slug", "tagline", "tags", "team", "title" ],
+        "required" : [ "categories", "confidential", "context", "demoAccess", "demoUrl", "featured", "kind", "metrics", "opsNodeId", "period", "repoUrl", "role", "screenshots", "sections", "slug", "tagline", "tags", "team", "title" ],
         "type" : "object"
       },
       "ProjectKind" : {
@@ -821,6 +846,18 @@
           }
         },
         "required" : [ "categories", "demoAccess", "demoUrl", "featured", "kind", "opsNodeId", "period", "slug", "tagline", "tags", "title" ],
+        "type" : "object"
+      },
+      "Screenshot" : {
+        "properties" : {
+          "alt" : {
+            "type" : "string"
+          },
+          "src" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "alt", "src" ],
         "type" : "object"
       },
       "Section" : {
