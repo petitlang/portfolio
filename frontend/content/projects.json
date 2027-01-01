@@ -324,7 +324,7 @@
     "kind": "live-demo",
     "featured": false,
     "demoUrl": "https://ctf2.petitlang.fyi",
-    "demoAccess": "on-request",
+    "demoAccess": "public",
     "opsNodeId": "campusmart",
     "role": {
       "fr": "Projet de groupe du cours de sécurité logicielle à l'ISEP.",
