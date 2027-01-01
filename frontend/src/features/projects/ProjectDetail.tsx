@@ -19,6 +19,7 @@ import type {
 import { withDateTexts } from "@/lib/dates";
 import { CategoryChips } from "./CategoryChips";
 import { AccessLock, AccessNote } from "./DemoAccess";
+import { ProjectLogo } from "./ProjectLogo";
 import { Screenshots } from "./Screenshots";
 
 function DemoButton({
@@ -97,6 +98,7 @@ export async function ProjectDetail({
       </Link>
 
       <header className="mt-6 max-w-3xl motion-safe:animate-fade-in">
+        <ProjectLogo slug={project.slug} size={72} className="mb-5" />
         <p className="font-mono text-sm text-muted">{project.period}</p>
         <h1 className="mt-2 text-[2.2rem] leading-[1.08] font-bold tracking-tight [font-stretch:118%] sm:text-[2.8rem]">
           {project.title}

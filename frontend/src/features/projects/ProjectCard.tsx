@@ -4,6 +4,7 @@ import type { JournalTeaser } from "@/features/journal/journal";
 import { Link } from "@/i18n/navigation";
 import type { ProjectSummary } from "@/lib/content/types";
 import { CategoryChips } from "./CategoryChips";
+import { ProjectLogo } from "./ProjectLogo";
 
 /** A project as a module on the board; the whole card opens the project. */
 export function ProjectCard({
@@ -25,6 +26,7 @@ export function ProjectCard({
         aria-hidden
         className="absolute top-5 right-5 size-5 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent motion-reduce:transition-none"
       />
+      <ProjectLogo slug={project.slug} size={44} className="mb-3" />
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1 pr-7 text-xs text-muted">
         <span className="font-mono">{project.period}</span>
         {project.kind === "live-demo" ? (
