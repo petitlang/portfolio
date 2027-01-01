@@ -57,6 +57,22 @@ describe("sitemapEntries", () => {
   });
 });
 
+describe("sitemap entries of journals", () => {
+  test("every journal entry is a page of its own, in every language", () => {
+    const urls = sitemapEntries(
+      ["gogodgo"],
+      [{ slug: "gogodgo", entry: "on-device-distance" }],
+    ).map((e) => e.url);
+    // the 15 pages above, and one entry in 3 languages
+    expect(urls).toHaveLength(18);
+    for (const locale of ["fr", "en", "zh"]) {
+      expect(urls).toContain(
+        `https://petitlang.fyi/${locale}/projects/gogodgo/journal/on-device-distance/`,
+      );
+    }
+  });
+});
+
 describe("pageMetadata", () => {
   test("gives a page its title, description, language links and link preview", async () => {
     const meta = await pageMetadata({
