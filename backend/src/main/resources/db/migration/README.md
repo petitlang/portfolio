@@ -1,12 +1,11 @@
 # Migrations
 
 `V1`–`V5` have been frozen since the first production deploy on 2026-12-13,
-and `V6`–`V9` since their own deploys: production has applied them, so never
+and `V6`–`V12` since their own deploys: production has applied them, so never
 edit them (Flyway would refuse to start). A migration freezes as soon as it is deployed.
 
-- every schema change is a new migration, numbered after the last one;
-- `V9_1` ships before `V10` and `V11`, which the project timelines bring: once
-  production has a higher version, Flyway refuses a lower one that is new;
+- every schema change is a new migration, numbered after the last one (`V13` is
+  taken, the next is `V14`): Flyway refuses a new one below the highest applied;
 - content changes go in a new migration or through `/admin`: content now lives
   in the database, so `V2__seed_content.sql` is no longer regenerated from
   `frontend/content/*.json` and CI no longer runs the seed `--check`;
