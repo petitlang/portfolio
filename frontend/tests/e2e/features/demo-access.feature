@@ -44,6 +44,12 @@ Feature: A demo open to everyone asks the visitor for nothing
       | /en/projects/agendax/ | Open the demo  | Context  | The demo is a clickable prototype with fictional data; the production app is reserved for the client. |
       | /zh/projects/agendax/ | 打开演示       | 背景     | Demo 是可点击的原型，数据均为虚构；正式系统只供客户使用。 |
 
+  Scenario: The home page keeps its place while a demo opens beside it
+    Given I open "/fr/"
+    When I open the demo "AgendaX · planning pour la restauration" from its card
+    Then "https://claude.ai/artifact/E7v6u2KJuvsVLVQbhp2g3k" opens in a new tab
+    And the page is still "/fr/"
+
   Scenario Outline: The ops panel opens the demos with no lock
     When I open "<path>"
     And I click the service "<service>"

@@ -154,23 +154,26 @@ test("a public demo has no lock and asks for no email", async () => {
   }
 });
 
-describe("the demo button of a project page", () => {
+describe("a demo on another website opens in a new tab, one on this site does not", () => {
   test.each([
     ["agendax", true],
     ["campusmart", true],
     ["petitlang-fyi", false],
-  ])(
-    "%s: another website opens in a new tab, this one does not (%s)",
-    async (slug, newTab) => {
-      const project = await getContentSource().getProject(slug, "fr");
-      if (!project?.demoUrl) throw new Error(`${slug} has no demo to open`);
-      const page = await html(
-        "fr",
-        <ProjectDetail project={project} locale="fr" contactEmail={EMAIL} />,
-      );
-      const demo = link(page, project.demoUrl);
-      expect(demo.includes('target="_blank"')).toBe(newTab);
-      expect(demo.includes('rel="noopener"')).toBe(newTab);
-    },
-  );
+  ])("%s: new tab %s", async (slug, newTab) => {
+    const project = await getContentSource().getProject(slug, "fr");
+    if (!project?.demoUrl) throw new Error(`${slug} has no demo to open`);
+    const places = {
+      "project page": (
+        <ProjectDetail project={project} locale="fr" contactEmail={EMAIL} />
+      ),
+      "home card": (
+        <DemoCards projects={[project]} locale="fr" contactEmail={EMAIL} />
+      ),
+    };
+    for (const [place, children] of Object.entries(places)) {
+      const demo = link(await html("fr", children), project.demoUrl);
+      expect(demo.includes('target="_blank"'), place).toBe(newTab);
+      expect(demo.includes('rel="noopener"'), place).toBe(newTab);
+    }
+  });
 });

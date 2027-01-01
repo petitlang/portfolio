@@ -41,16 +41,27 @@ Then(
   },
 );
 
-When(
-  "I click the {string} button",
-  async ({ context, demoLinks }, name: string) => {
-    // Demos are other websites: the scenario answers for them.
-    await context.route(/^https:/, (route) =>
+/** Demos are other websites: the scenario answers for them. */
+async function clickDemo(link: Locator) {
+  await link
+    .page()
+    .context()
+    .route(/^https:/, (route) =>
       route.fulfill({ contentType: "text/html", body: "<h1>Demo</h1>" }),
     );
-    await demoLinks.projectHeader
-      .getByRole("link", { name, exact: true })
-      .click();
+  await link.click();
+}
+
+When("I click the {string} button", async ({ demoLinks }, name: string) => {
+  await clickDemo(
+    demoLinks.projectHeader.getByRole("link", { name, exact: true }),
+  );
+});
+
+When(
+  "I open the demo {string} from its card",
+  async ({ demoLinks }, demo: string) => {
+    await clickDemo(demoLinks.openLink(demo));
   },
 );
 
