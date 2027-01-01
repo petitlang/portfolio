@@ -93,6 +93,8 @@ export interface ProjectDetail extends ProjectSummary {
   context: string;
   sections: { heading: string; paragraphs: string[] }[];
   metrics: { label: string; value: string }[];
+  /** Screens of the application; `src` is an in-site path starting with "/". */
+  screenshots: { src: string; alt: string }[];
   repoUrl: string | null;
   team: { name: string; githubHandle: string | null }[];
   confidential: boolean;

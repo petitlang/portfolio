@@ -66,6 +66,10 @@ function toDetail(p: ProjectRow, l: Locale): ProjectDetail {
       label: localize(m.label, l),
       value: localize(m.value, l),
     })),
+    screenshots: p.screenshots.map((s) => ({
+      src: s.src,
+      alt: localize(s.alt, l),
+    })),
     repoUrl: p.repoUrl,
     team: p.team.map((m) => ({ name: m.name, githubHandle: m.githubHandle })),
     confidential: p.confidential,

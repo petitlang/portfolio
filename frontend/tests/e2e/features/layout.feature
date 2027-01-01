@@ -9,16 +9,17 @@ Feature: Pages fit a phone screen
     Then the page does not scroll sideways
 
     Examples:
-      | path                                                    |
-      | /fr/                                                    |
-      | /en/                                                    |
-      | /zh/                                                    |
-      | /fr/projects/                                           |
-      | /zh/projects/agendax/                                   |
-      | /fr/projects/gogodgo/                                   |
-      | /fr/projects/petitlang-fyi/                             |
-      | /fr/projects/petitlang-fyi/journal/explorable-diagram/  |
+      | path                                                      |
+      | /fr/                                                      |
+      | /en/                                                      |
+      | /zh/                                                      |
+      | /fr/projects/                                             |
+      | /fr/projects/agendax/                                     |
+      | /zh/projects/agendax/                                     |
+      | /fr/projects/gogodgo/                                     |
+      | /fr/projects/petitlang-fyi/                               |
+      | /fr/projects/petitlang-fyi/journal/explorable-diagram/    |
       | /zh/projects/petitlang-fyi/journal/new-look-the-same-day/ |
-      | /fr/projects/gogodgo/journal/on-device-distance/        |
-      | /en/ops/                                                |
-      | /zh/cv/                                                 |
+      | /fr/projects/gogodgo/journal/on-device-distance/          |
+      | /en/ops/                                                  |
+      | /zh/cv/                                                   |

@@ -23,13 +23,22 @@ Feature: Projects are listed and detailed in the visitor's language
     And the JSON at "$.demoUrl" is "https://agendax-test.petitlang.fyi"
     And the JSON at "$.metrics" has 2 items
 
-  Scenario: A demo behind a sign-in says access is on request
+  Scenario: Every demo is open to everyone, CampusMart included
     When I GET "/api/v1/projects/campusmart?lang=en"
-    Then the JSON at "$.demoAccess" is "on-request"
-    When I GET "/api/v1/projects/agendax?lang=en"
     Then the JSON at "$.demoAccess" is "public"
     When I GET "/api/v1/projects?lang=en"
-    Then the JSON at "$[?(@.demoAccess == 'on-request')].slug" lists "campusmart"
+    Then every JSON value at "$[*].demoAccess" is "public"
+
+  Scenario: AgendaX shows its screens, described in the visitor's language
+    When I GET "/api/v1/projects/agendax?lang=fr"
+    Then the JSON at "$.screenshots[*].src" lists "/projects/agendax/planning-generer.webp, /projects/agendax/planning-brouillon.webp, /projects/agendax/mes-services.webp, /projects/agendax/rapport-heures.webp"
+    And the JSON at "$.screenshots[0].alt" is "Génération du planning de la semaine"
+    When I GET "/api/v1/projects/agendax?lang=en"
+    Then the JSON at "$.screenshots[0].alt" is "Generating the week's schedule"
+
+  Scenario: A project without screenshots has an empty list
+    When I GET "/api/v1/projects/campusmart?lang=en"
+    Then the JSON at "$.screenshots" has 0 items
 
   Scenario: The confidential project links no repository
     When I GET "/api/v1/projects/gogodgo?lang=fr"

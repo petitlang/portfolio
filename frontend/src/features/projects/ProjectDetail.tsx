@@ -19,6 +19,7 @@ import type {
 import { withDateTexts } from "@/lib/dates";
 import { CategoryChips } from "./CategoryChips";
 import { AccessLock, AccessNote } from "./DemoAccess";
+import { Screenshots } from "./Screenshots";
 
 function DemoButton({
   href,
@@ -138,6 +139,8 @@ export async function ProjectDetail({
           </p>
         ) : null}
       </header>
+
+      <Screenshots title={t("screenshots")} screenshots={project.screenshots} />
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
         <div className="space-y-10 text-[1.02rem] leading-relaxed *:max-w-prose *:data-wide:max-w-none">

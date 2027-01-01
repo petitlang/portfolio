@@ -644,6 +644,7 @@ export interface components {
             published: boolean;
             repoUrl: string | null;
             role: components["schemas"]["I18nText"];
+            screenshots: components["schemas"]["AdminScreenshot"][];
             sections: components["schemas"]["AdminSection"][];
             slug: string;
             /** Format: int32 */
@@ -652,6 +653,10 @@ export interface components {
             tags: string[];
             team: components["schemas"]["AdminTeamMember"][];
             title: components["schemas"]["I18nText"];
+        };
+        AdminScreenshot: {
+            alt: components["schemas"]["I18nText"];
+            src: string;
         };
         AdminSection: {
             heading: components["schemas"]["I18nText"];
@@ -833,6 +838,7 @@ export interface components {
             period: string;
             repoUrl: string | null;
             role: string;
+            screenshots: components["schemas"]["Screenshot"][];
             sections: components["schemas"]["Section"][];
             slug: string;
             tagline: string;
@@ -858,6 +864,10 @@ export interface components {
             tagline: string;
             tags: string[];
             title: string;
+        };
+        Screenshot: {
+            alt: string;
+            src: string;
         };
         Section: {
             heading: string;

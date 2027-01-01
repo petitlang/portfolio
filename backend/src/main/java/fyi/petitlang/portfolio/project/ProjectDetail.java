@@ -20,6 +20,7 @@ public record ProjectDetail(
         String context,
         List<Section> sections,
         List<ProjectMetric> metrics,
+        List<Screenshot> screenshots,
         @Nullable String repoUrl,
         List<TeamMember> team,
         boolean confidential) {

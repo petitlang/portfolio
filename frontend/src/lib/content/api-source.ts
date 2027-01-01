@@ -48,7 +48,10 @@ export function createApiSource(client: ApiClient): ContentSource {
         params: { path: { slug }, query: { lang } },
       });
       if (response.status === 404) return null;
-      return data ?? fail(`GET /api/v1/projects/${slug}`, response);
+      const project = data ?? fail(`GET /api/v1/projects/${slug}`, response);
+      // Merging rebuilds the site before the API is upgraded on the home
+      // server: until then it answers without this field.
+      return { ...project, screenshots: project.screenshots ?? [] };
     },
     async getProjectSlugs() {
       return (await projects("en")).map((p) => p.slug);

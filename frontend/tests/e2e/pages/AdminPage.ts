@@ -10,6 +10,8 @@ export class AdminPage {
   /** The last journal entry sent, and the address it was sent to. */
   savedJournalEntry: { path: string; body: unknown } | null = null;
   refusal: { field: string; message: string } | null = null;
+  /** Slugs of the projects whose demo the admin API says is on request. */
+  readonly onRequest: string[] = [];
 
   constructor(readonly page: Page) {}
 

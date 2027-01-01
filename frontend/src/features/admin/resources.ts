@@ -182,6 +182,7 @@ export const RESOURCES: Record<ResourceName, ResourceSpec> = {
       i18n("role", "Role", true),
       i18n("context", "Context", true),
       json("sections", "Sections"),
+      json("screenshots", "Screenshots"),
       text("repoUrl", "Repository URL", true),
       json("team", "Team"),
       bool("confidential", "Confidential"),

@@ -83,7 +83,7 @@ class OpenApiContractTest {
         JsonNode detail = doc.at("/components/schemas/ProjectDetail");
         List<String> required = new ArrayList<>();
         detail.get("required").values().forEach(v -> required.add(v.asString()));
-        assertThat(required).contains("repoUrl", "team", "confidential", "demoUrl");
+        assertThat(required).contains("repoUrl", "team", "confidential", "demoUrl", "screenshots");
         assertThat(detail.at("/properties/repoUrl/type").toString()).isEqualTo("[\"string\",\"null\"]");
         assertThat(detail.at("/properties/title/type").asString()).isEqualTo("string");
     }

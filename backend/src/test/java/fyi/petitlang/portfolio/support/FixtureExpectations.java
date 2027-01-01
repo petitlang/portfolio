@@ -159,6 +159,12 @@ public final class FixtureExpectations {
             mo.put("label", loc(m.get("label"), lang));
             mo.put("value", loc(m.get("value"), lang));
         });
+        ArrayNode screenshots = o.putArray("screenshots");
+        p.get("screenshots").values().forEach(s -> {
+            ObjectNode so = screenshots.addObject();
+            so.put("src", s.get("src").asString());
+            so.put("alt", loc(s.get("alt"), lang));
+        });
         o.set("repoUrl", p.get("repoUrl"));
         o.set("team", p.get("team"));
         o.set("confidential", p.get("confidential"));

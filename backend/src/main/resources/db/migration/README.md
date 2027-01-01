@@ -1,7 +1,7 @@
 # Migrations
 
 `V1`–`V5` have been frozen since the first production deploy on 2026-12-13,
-and `V6` and `V7` since their deploy: production has applied them, so never
+and `V6`–`V9` since their own deploys: production has applied them, so never
 edit them (Flyway would refuse to start). A migration freezes as soon as it is deployed.
 
 - every schema change is a new migration, numbered after the last one;
@@ -13,8 +13,6 @@ edit them (Flyway would refuse to start). A migration freezes as soon as it is d
 
 ## The project journals
 
-- `V8` and `V9` belong to another branch and must be deployed before `V10`:
-  Flyway refuses a migration numbered below one it has already applied.
 - `V10__project_journal.sql` is the table. `V11__journal_content.sql` holds the
   published entries and is generated from `frontend/content/journal.json`.
   Until `V11` is deployed, change the JSON and run
