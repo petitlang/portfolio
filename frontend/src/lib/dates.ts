@@ -21,3 +21,16 @@ export async function formatDay(date: string | null, locale: Locale) {
   if (!day) return month;
   return locale === "zh" ? `${month}${day}日` : `${day} ${month}`;
 }
+
+/** Journal entries with their dates written out, for components in the browser. */
+export async function withDateTexts<T extends { date: string | null }>(
+  entries: T[],
+  locale: Locale,
+) {
+  return Promise.all(
+    entries.map(async (entry) => ({
+      ...entry,
+      dateText: await formatDay(entry.date, locale),
+    })),
+  );
+}

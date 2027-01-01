@@ -8,6 +8,7 @@ import { Hero } from "@/features/profile/Hero";
 import { SkillsGrid } from "@/features/profile/SkillsGrid";
 import { getContentSource } from "@/lib/content";
 import type { Locale } from "@/lib/content/types";
+import { journalTeasers } from "@/lib/journal-pages";
 import { pageMetadata, personJsonLd } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -38,6 +39,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       content.getProjects(locale),
     ],
   );
+  const featured = projects.filter((p) => p.featured);
+  const journals = await journalTeasers(content, featured, locale);
   const jsonLd = JSON.stringify(personJsonLd(profile, locale)).replace(
     /</g,
     "\\u003c",
@@ -61,7 +64,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         />
         <ExperienceTimeline experiences={experiences} locale={locale} />
         <FeaturedProjects
-          projects={projects.filter((p) => p.featured)}
+          projects={featured}
+          journals={journals}
           locale={locale}
         />
         <EducationList education={education} locale={locale} />

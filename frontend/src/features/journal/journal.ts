@@ -18,6 +18,19 @@ export function latestEntry(
   return entries.findLast((e) => e.date !== null) ?? entries.at(-1) ?? null;
 }
 
+/** What a project card says about the project's journal. */
+export interface JournalTeaser {
+  count: number;
+  latest: string;
+}
+
+/** Null when the journal is too short to show a timeline. */
+export function teaser(entries: JournalEntrySummary[]): JournalTeaser | null {
+  const latest = latestEntry(entries);
+  if (!hasTimeline(entries) || !latest) return null;
+  return { count: entries.length, latest: latest.title };
+}
+
 /** The kinds a journal uses, for its filter. */
 export function kindsOf(entries: JournalEntrySummary[]): JournalKind[] {
   return JOURNAL_KINDS.filter((kind) => entries.some((e) => e.kind === kind));
@@ -91,4 +104,14 @@ export function isOngoing(period: string, presentWord: string): boolean {
 /** An entry's address, without its language. */
 export function entryPath(projectSlug: string, id: string): string {
   return `/projects/${projectSlug}/journal/${id}/`;
+}
+
+/** Where an entry sits on its project page, to come back to it. */
+export function entryAnchor(id: string): string {
+  return `journal-${id}`;
+}
+
+/** Shared by an entry's title on the timeline and on its own page, so that one becomes the other. */
+export function titleName(projectSlug: string, id: string): string {
+  return `journal-title-${projectSlug}-${id}`;
 }

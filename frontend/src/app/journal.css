@@ -1,0 +1,431 @@
+/*
+ * The journal: a project's story routed like a trace on a board. Copper runs
+ * from pad to pad with 45° bends; a signal lights what it reaches. Everything
+ * is lit by default. Motion is added only where the browser supports it and
+ * the visitor has not asked for less.
+ */
+
+/* ---------- Geometry ---------- */
+
+/*
+ * Pads alternate between two columns, --a and --b. --pad-y is a pad's centre,
+ * measured from the top of its entry; cards start at --face.
+ */
+.journal {
+  --a: 18px;
+  --b: 42px;
+  --face: 80px;
+  --pad: 36px;
+  --pad-y: 30px;
+}
+
+@media (width < 40rem) {
+  .journal {
+    --a: 14px;
+    --b: 24px;
+    --face: 50px;
+    --pad: 28px;
+    --pad-y: 27px;
+  }
+}
+
+.journal-lead {
+  --x0: var(--a);
+  --x1: var(--a);
+  --skew: 0px;
+  position: relative;
+  min-height: 2.5rem;
+  padding: 1rem 0 1.5rem var(--face);
+}
+
+.journal-entry,
+.journal-end {
+  position: relative;
+  scroll-margin-top: 35vh;
+}
+
+.journal-entry {
+  padding-bottom: 1.125rem;
+}
+
+:is(.journal-entry, .journal-end):nth-child(odd) {
+  --x0: var(--a);
+  --x1: var(--b);
+  --skew: 0.41px;
+}
+
+:is(.journal-entry, .journal-end):nth-child(even) {
+  --x0: var(--b);
+  --x1: var(--a);
+  --skew: -0.41px;
+}
+
+/* From this pad's centre to the next one's. */
+.journal-trace {
+  --bend: calc(var(--b) - var(--a));
+  --bend-end: calc(var(--pad) / 2 + 12px);
+  --y1: calc(100% - var(--bend-end) - var(--bend));
+  --y2: calc(100% - var(--bend-end));
+  position: absolute;
+  top: var(--pad-y);
+  left: 0;
+  width: var(--face);
+  height: 100%;
+  container-type: size;
+  pointer-events: none;
+}
+
+.journal-lead > .journal-trace {
+  top: 0;
+  height: calc(100% + var(--pad-y));
+}
+
+/* A 2 px line; --skew keeps it 2 px wide along the bend too. */
+.journal-copper,
+.journal-light {
+  position: absolute;
+  inset: 0;
+}
+
+.journal-copper,
+.journal-glow {
+  clip-path: none;
+}
+
+.journal-copper,
+.journal-light {
+  clip-path: polygon(
+    calc(var(--x0) - 1px) 0,
+    calc(var(--x0) - 1px) calc(var(--y1) + var(--skew)),
+    calc(var(--x1) - 1px) calc(var(--y2) + var(--skew)),
+    calc(var(--x1) - 1px) 100%,
+    calc(var(--x1) + 1px) 100%,
+    calc(var(--x1) + 1px) calc(var(--y2) - var(--skew)),
+    calc(var(--x0) + 1px) calc(var(--y1) - var(--skew)),
+    calc(var(--x0) + 1px) 0
+  );
+}
+
+.journal-copper {
+  background: var(--color-trace);
+}
+
+.journal-glow {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 0 4px rgb(34 211 238 / 0.55));
+}
+
+/* Lit from the top: a gradient whose bright part grows. */
+.journal-light {
+  --lit: 100%;
+  background:
+    linear-gradient(var(--color-accent), var(--color-accent)) top / 100%
+    var(--lit) no-repeat;
+}
+
+.journal-entry:has(+ .journal-end) .journal-light {
+  background-image: linear-gradient(
+    var(--color-accent) 30%,
+    var(--color-led-up)
+  );
+}
+
+.journal-spark {
+  position: absolute;
+  top: -4px;
+  left: calc(var(--x0) - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow:
+    0 0 6px 2px var(--color-accent),
+    0 0 20px 6px rgb(34 211 238 / 0.45);
+  opacity: 0;
+}
+
+/* ---------- Pads and cards ---------- */
+
+.journal-pad {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--pad-y) - var(--pad) / 2);
+  left: calc(var(--x0) - var(--pad) / 2);
+  display: grid;
+  place-items: center;
+  width: var(--pad);
+  height: var(--pad);
+  border: 1px solid var(--color-trace);
+  border-radius: 0.5rem;
+  background: var(--color-panel);
+  color: var(--color-muted);
+}
+
+.journal-pad-lit {
+  position: absolute;
+  inset: -1px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(34 211 238 / 0.65);
+  border-radius: inherit;
+  background: linear-gradient(rgb(34 211 238 / 0.16), rgb(34 211 238 / 0.05))
+    var(--color-panel);
+  color: var(--color-accent);
+  box-shadow: 0 0 22px -6px var(--color-accent);
+}
+
+.journal-card {
+  margin-left: var(--face);
+  padding: 1rem 1.25rem 1.125rem;
+}
+
+/* The short trace from the pad to its card. */
+.journal-card::after {
+  --lit: 100%;
+  content: "";
+  position: absolute;
+  top: calc(var(--pad-y) - 2px);
+  right: 100%;
+  width: calc(var(--face) - var(--x0) - var(--pad) / 2);
+  height: 2px;
+  background:
+    linear-gradient(rgb(34 211 238 / 0.55), rgb(34 211 238 / 0.55)) left /
+    var(--lit) 100% no-repeat,
+    var(--color-trace);
+}
+
+.journal-end {
+  display: flex;
+  align-items: center;
+  height: calc(var(--pad-y) * 2);
+  padding-left: calc(var(--x0) + 1.25rem);
+}
+
+.journal-led {
+  position: absolute;
+  top: calc(var(--pad-y) - 6px);
+  left: calc(var(--x0) - 6px);
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--color-led-up);
+  box-shadow: 0 0 12px var(--color-led-up);
+}
+
+/* Left out by the filter: the card and its pad step back, the trace does not. */
+.journal-entry > :is(.journal-pad, .journal-card) {
+  transition:
+    opacity 0.3s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.journal-entry[data-dimmed] > :is(.journal-pad, .journal-card) {
+  opacity: 0.25;
+}
+
+.journal-entry[data-dimmed]:is(:hover, :focus-within)
+  > :is(.journal-pad, .journal-card) {
+  opacity: 0.8;
+}
+
+/* The filter needs scripts: without them it is not shown. */
+@media (scripting: none) {
+  .journal-filter {
+    display: none;
+  }
+}
+
+/* ---------- The signal follows the scroll ---------- */
+
+@property --lit {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+/*
+ * The head of the signal stays at 62% of the screen's height. Each entry turns
+ * its own crossing of that line into progress, so the pieces of trace fill one
+ * after the other without a gap.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .journal-lead,
+    .journal-entry {
+      view-timeline: --step block;
+      view-timeline-inset: 0 38%;
+    }
+
+    .journal-light,
+    .journal-card::after {
+      animation: journal-fill linear both;
+      animation-timeline: --step;
+    }
+
+    .journal-light {
+      animation-range: entry calc(0% + var(--pad-y)) entry
+        calc(100% + var(--pad-y));
+    }
+
+    .journal-lead .journal-light {
+      animation-range: entry 0% entry calc(100% + var(--pad-y));
+    }
+
+    .journal-pad-lit {
+      animation: journal-reach linear both;
+      animation-timeline: --step;
+      animation-range: entry calc(0% + var(--pad-y) - var(--pad) / 2) entry
+        calc(0% + var(--pad-y) + 4px);
+    }
+
+    .journal-card::after {
+      animation-range: entry calc(0% + var(--pad-y)) entry
+        calc(0% + var(--pad-y) + 40px);
+    }
+  }
+}
+
+@keyframes journal-fill {
+  from {
+    --lit: 0%;
+  }
+  to {
+    --lit: 100%;
+  }
+}
+
+@keyframes journal-reach {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Pointing at an entry sends it a spark ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .journal-entry:has(+ .journal-entry > .journal-card:is(:hover, :focus-within))
+    > .journal-trace
+    > .journal-spark,
+  .journal-lead:has(
+      + ol
+        > .journal-entry:first-child
+        > .journal-card:is(:hover, :focus-within)
+    )
+    > .journal-trace
+    > .journal-spark {
+    animation: journal-spark 0.5s linear;
+  }
+
+  .journal-entry:has(> .journal-card:is(:hover, :focus-within)) > .journal-pad {
+    animation: journal-arrive 0.5s 0.42s ease-out both;
+  }
+
+  /* The card lights once the spark has reached its pad. */
+  .journal-card:is(:hover, :focus-within) {
+    transition-delay: 0s, 0.38s, 0.38s, 0s;
+  }
+}
+
+@keyframes journal-spark {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  62% {
+    transform: translate(0, calc(100cqh - var(--bend-end) - var(--bend)));
+  }
+  78% {
+    transform: translate(
+      calc(var(--x1) - var(--x0)),
+      calc(100cqh - var(--bend-end))
+    );
+  }
+  100% {
+    opacity: 1;
+    transform: translate(calc(var(--x1) - var(--x0)), 100cqh);
+  }
+}
+
+@keyframes journal-arrive {
+  from {
+    box-shadow: 0 0 0 0 rgb(34 211 238 / 0.9);
+  }
+  to {
+    box-shadow: 0 0 0 12px rgb(34 211 238 / 0);
+  }
+}
+
+/* ---------- The timeline in small, on a project card ---------- */
+
+.journal-strip {
+  overflow: visible;
+}
+
+.journal-strip path {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.journal-strip-trace {
+  stroke: #2b4052;
+}
+
+.journal-strip-signal {
+  stroke: var(--color-accent);
+  stroke-linecap: round;
+  stroke-dasharray: 0.16 2;
+  stroke-dashoffset: 0.17;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px var(--color-accent));
+}
+
+.journal-strip-pad {
+  fill: var(--color-panel);
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+.journal-strip-pad:last-of-type {
+  fill: var(--color-accent);
+  filter: drop-shadow(0 0 4px var(--color-accent));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .group:is(:hover, :focus-within) .journal-strip-signal {
+    animation: journal-strip-run 0.95s linear;
+  }
+
+  .group:is(:hover, :focus-within) .journal-strip-pad:not(:last-of-type) {
+    animation: journal-strip-light 0.5s ease-out both;
+  }
+}
+
+@keyframes journal-strip-run {
+  from {
+    opacity: 1;
+    stroke-dashoffset: 0.16;
+  }
+  to {
+    opacity: 1;
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes journal-strip-light {
+  from {
+    fill: var(--color-panel);
+  }
+  40% {
+    fill: #fff;
+  }
+  to {
+    fill: var(--color-accent);
+  }
+}

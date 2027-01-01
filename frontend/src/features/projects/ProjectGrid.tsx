@@ -3,12 +3,20 @@
 import { ChevronDown, SlidersHorizontal } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useId, useState } from "react";
+import type { JournalTeaser } from "@/features/journal/journal";
 import type { ProjectSummary } from "@/lib/content/types";
 import { filterByTag, tagOptions } from "./filter";
 import { ProjectCard } from "./ProjectCard";
 
 /** Project cards with a technology filter; filtering happens in the browser. */
-export function ProjectGrid({ projects }: { projects: ProjectSummary[] }) {
+export function ProjectGrid({
+  projects,
+  journals,
+}: {
+  projects: ProjectSummary[];
+  /** What each card says about its project's journal, by slug. */
+  journals: Record<string, JournalTeaser | null>;
+}) {
   const t = useTranslations("projects");
   const locale = useLocale();
   const selectId = useId();
@@ -54,7 +62,11 @@ export function ProjectGrid({ projects }: { projects: ProjectSummary[] }) {
       <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((project) => (
           <li key={project.slug}>
-            <ProjectCard project={project} liveDemoLabel={t("liveDemo")} />
+            <ProjectCard
+              project={project}
+              liveDemoLabel={t("liveDemo")}
+              journal={journals[project.slug]}
+            />
           </li>
         ))}
       </ul>

@@ -128,5 +128,33 @@
     "data": "Data",
     "devops": "DevOps",
     "testing": "Tests"
+  },
+  "journal": {
+    "title": "Journal de bord",
+    "cardLabel": "Journal de bord · {count, plural, one {# étape} other {# étapes}}",
+    "latest": "Dernière étape : {title}",
+    "ongoing": "En cours",
+    "filterLabel": "Afficher seulement",
+    "filterAll": "Tout",
+    "position": "Étape {index} sur {total}",
+    "kinds": {
+      "feedback": "Retour client",
+      "problem": "Problème résolu",
+      "decision": "Choix technique",
+      "milestone": "Jalon"
+    },
+    "situation": "Ce qui s'est passé",
+    "reasoning": "Mon analyse",
+    "action": "Ce que j'ai fait",
+    "result": "Résultat",
+    "lesson": "Ce que j'en retiens",
+    "before": "avant",
+    "after": "après",
+    "links": "Liens",
+    "previous": "Étape précédente",
+    "next": "Étape suivante",
+    "pager": "Étapes voisines",
+    "keys": "Les touches ← et → changent d'étape.",
+    "back": "Retour au projet"
   }
 }

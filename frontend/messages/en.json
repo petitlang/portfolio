@@ -128,5 +128,33 @@
     "data": "Data",
     "devops": "DevOps",
     "testing": "Testing"
+  },
+  "journal": {
+    "title": "Build journal",
+    "cardLabel": "Build journal · {count, plural, one {# entry} other {# entries}}",
+    "latest": "Latest: {title}",
+    "ongoing": "In progress",
+    "filterLabel": "Show only",
+    "filterAll": "All",
+    "position": "Entry {index} of {total}",
+    "kinds": {
+      "feedback": "Client feedback",
+      "problem": "Problem solved",
+      "decision": "Technical decision",
+      "milestone": "Milestone"
+    },
+    "situation": "What happened",
+    "reasoning": "How I saw it",
+    "action": "What I did",
+    "result": "Result",
+    "lesson": "What I learned",
+    "before": "before",
+    "after": "after",
+    "links": "Links",
+    "previous": "Previous entry",
+    "next": "Next entry",
+    "pager": "Neighbouring entries",
+    "keys": "The ← and → keys move between entries.",
+    "back": "Back to the project"
   }
 }
