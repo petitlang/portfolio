@@ -117,6 +117,18 @@ public class AdminSteps {
         asAdmin(HttpMethod.POST, path, body, true);
     }
 
+    /** A complete journal entry that does not say whether it is published. */
+    @When("I write the journal entry {string} of {string} as the admin")
+    public void iWriteTheJournalEntry(String id, String project) {
+        asAdmin(HttpMethod.POST, "/api/v1/admin/projects/" + project + "/journal", """
+                {"id": "%s", "sortOrder": 6, "date": "2026-12", "kind": "feedback",
+                 "title": {"fr": "Un client a répondu", "en": "A client wrote back", "zh": "客户回信了"},
+                 "gist": {"fr": "a", "en": "b", "zh": "c"}, "situation": {"fr": "a", "en": "b", "zh": "c"},
+                 "reasoning": null, "action": {"fr": "a", "en": "b", "zh": "c"}, "result": null, "lesson": null,
+                 "highlight": null, "images": [], "links": [], "tags": []}
+                """.formatted(id), true);
+    }
+
     @When("I DELETE {string} as the admin")
     public void iDeleteAsTheAdmin(String path) {
         asAdmin(HttpMethod.DELETE, path, null, true);

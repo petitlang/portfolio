@@ -46,6 +46,13 @@ public class PublishSteps {
         await().atMost(Duration.ofSeconds(5)).until(() -> coalescer.waitingChanges() >= before + times);
     }
 
+    /** Content changes reach the publisher after commit, on another thread. */
+    @Then("{int} change(s) wait(s) for the publisher")
+    public void changesWaitForThePublisher(int count) {
+        await().atMost(Duration.ofSeconds(5)).until(() -> coalescer.waitingChanges() >= count);
+        assertThat(coalescer.waitingChanges()).isEqualTo(count);
+    }
+
     @When("the clock moves on {int} seconds")
     public void theClockMovesOn(int seconds) {
         clock.advance(Duration.ofSeconds(seconds));
