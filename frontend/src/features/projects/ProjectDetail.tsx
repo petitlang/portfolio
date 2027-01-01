@@ -38,7 +38,13 @@ function DemoButton({
       {content}
     </Link>
   ) : (
-    <a href={href} className={className} title={onRequestLabel}>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener"
+      className={className}
+      title={onRequestLabel}
+    >
       {content}
     </a>
   );
