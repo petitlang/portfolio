@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
+import { ViewTransition } from "react";
 import { ProjectDetail } from "@/features/projects/ProjectDetail";
 import { getContentSource } from "@/lib/content";
 import type { Locale } from "@/lib/content/types";
@@ -40,11 +41,16 @@ export default async function ProjectPage({
   ]);
   if (!project) notFound();
   return (
-    <ProjectDetail
-      project={project}
-      journal={journal}
-      locale={locale}
-      contactEmail={profile.email}
-    />
+    <ViewTransition
+      exit={{ "journal-open": "journal-fade", default: "none" }}
+      default="none"
+    >
+      <ProjectDetail
+        project={project}
+        journal={journal}
+        locale={locale}
+        contactEmail={profile.email}
+      />
+    </ViewTransition>
   );
 }

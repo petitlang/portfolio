@@ -83,7 +83,7 @@ export async function ProjectDetail({
   const onRequest = project.demoAccess === "on-request";
 
   return (
-    <article className="mx-auto max-w-6xl px-5 pt-10 sm:px-8 lg:pt-14">
+    <article className="journal-page mx-auto max-w-6xl px-5 pt-10 sm:px-8 lg:pt-14">
       <Link
         href="/projects"
         className="group inline-flex items-center gap-1.5 text-[0.95rem] text-accent-ink no-underline hover:text-accent"

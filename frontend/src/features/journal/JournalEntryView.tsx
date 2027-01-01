@@ -38,7 +38,7 @@ export async function JournalEntryView({
       enter={{
         "journal-next": "journal-in-next",
         "journal-prev": "journal-in-prev",
-        default: "journal-in",
+        default: "none",
       }}
       exit={{
         "journal-next": "journal-out-next",

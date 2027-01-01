@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
+import { ViewTransition } from "react";
 import { BackToProject } from "@/features/journal/BackToProject";
 import { JournalRail } from "@/features/journal/JournalRail";
 import { hasTimeline } from "@/features/journal/journal";
@@ -22,15 +23,20 @@ export default async function JournalLayout({
   if (!project || !hasTimeline(journal)) notFound();
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pt-10 sm:px-8 lg:pt-14">
-      <BackToProject projectSlug={slug} projectTitle={project.title} />
-      <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-16">
-        <JournalRail
-          projectSlug={slug}
-          entries={await withDateTexts(journal, locale)}
-        />
-        {children}
+    <ViewTransition
+      exit={{ "journal-close": "journal-fade", default: "none" }}
+      default="none"
+    >
+      <div className="journal-page mx-auto max-w-6xl px-5 pt-10 sm:px-8 lg:pt-14">
+        <BackToProject projectSlug={slug} projectTitle={project.title} />
+        <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-16">
+          <JournalRail
+            projectSlug={slug}
+            entries={await withDateTexts(journal, locale)}
+          />
+          {children}
+        </div>
       </div>
-    </div>
+    </ViewTransition>
   );
 }

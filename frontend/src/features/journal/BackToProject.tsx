@@ -20,6 +20,7 @@ export function BackToProject({
   return (
     <Link
       href={`/projects/${projectSlug}/${anchor}`}
+      transitionTypes={["journal-close"]}
       data-testid="journal-back"
       className="group inline-flex flex-wrap items-center gap-x-1.5 text-[0.95rem] text-accent-ink no-underline hover:text-accent"
     >

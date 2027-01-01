@@ -115,6 +115,7 @@ function Entry({
           <h3 className="mt-1.5 w-fit text-lg leading-snug font-semibold [font-stretch:108%]">
             <Link
               href={entryPath(projectSlug, entry.id)}
+              transitionTypes={["journal-open"]}
               className="no-underline after:absolute after:inset-0 after:rounded-lg after:content-['']"
             >
               {entry.title}
