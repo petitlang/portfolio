@@ -11,15 +11,12 @@ export function ProjectCard({
   project,
   liveDemoLabel,
   journal,
-  headingLevel = 2,
 }: {
   project: ProjectSummary;
   liveDemoLabel: string;
   /** Set when the project has a timeline to follow. */
   journal?: JournalTeaser | null;
-  headingLevel?: 2 | 3;
 }) {
-  const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <article className="module group flex h-full flex-col p-5 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0">
       <ArrowUpRight
@@ -39,14 +36,14 @@ export function ProjectCard({
           </span>
         ) : null}
       </p>
-      <Heading className="mt-3 text-lg leading-snug font-semibold [font-stretch:108%]">
+      <h2 className="mt-3 text-lg leading-snug font-semibold [font-stretch:108%]">
         <Link
           href={`/projects/${project.slug}`}
           className="no-underline after:absolute after:inset-0 after:rounded-lg after:content-[''] group-hover:text-accent-ink"
         >
           {project.title}
         </Link>
-      </Heading>
+      </h2>
       <div className="mt-3">
         <CategoryChips categories={project.categories} />
       </div>
