@@ -14,6 +14,17 @@ Feature: The home page presents Mouzheng like a professional profile
       | /en/ | ISEP engineering student · Full-stack, embedded & AI  | full-stack development      |
       | /zh/ | ISEP 工程师在读 · 全栈、嵌入式与 AI                   | 全栈开发                    |
 
+  Scenario Outline: The profile says when the internship starts and must end
+    When I open "<path>"
+    Then the internship wanted mentions "<start>"
+    And the internship wanted mentions "<end>"
+
+    Examples:
+      | path | start                      | end                                   |
+      | /fr/ | début en février 2027      | fin au plus tard fin août 2027        |
+      | /en/ | starting in February 2027  | ending by the end of August 2027      |
+      | /zh/ | 2027 年 2 月开始           | 最晚 2027 年 8 月底结束               |
+
   Scenario: The visitor can get in touch from the profile
     When I open "/en/"
     Then the "Email me" link points to "mailto:mouzheng.li@petitlang.fyi"
