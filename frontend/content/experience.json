@@ -26,14 +26,14 @@
         "zh": "基于 Zephyr（nRF Connect SDK）的 nRF54L15 固件：分层架构、电源管理、BLE GATT 协议、MCUboot 和 BLE OTA 升级；主机单元测试和 GitHub Actions CI。"
       },
       {
-        "fr": "IA embarquée : données terrain IMU + GNSS sur 15 chiens ; réseau de 961 paramètres (PyTorch → C, ~5 Ko) ; erreur de distance réduite de 24 % à 9,5 % (validation leave-one-dog-out).",
-        "en": "Edge AI: collected IMU + GNSS field data from 15 dogs; trained a 961-parameter network in PyTorch and ported it to C (~5 KB of flash); cut distance error from 24% to 9.5% (leave-one-dog-out validation).",
-        "zh": "端侧 AI：采集 15 只狗的 IMU + GNSS 实测数据；用 PyTorch 训练 961 个参数的小网络并移植成 C（约 5 KB Flash）；距离误差从 24% 降到 9.5%（留一狗验证）。"
+        "fr": "IA embarquée : données terrain IMU + GNSS sur 15 chiens ; réseau de 961 paramètres (PyTorch → C, ~5 Ko) ; erreur de distance réduite de 20 % à 9,5 % (validation leave-one-dog-out).",
+        "en": "Edge AI: collected IMU + GNSS field data from 15 dogs; trained a 961-parameter network in PyTorch and ported it to C (~5 KB of flash); cut distance error from 20% to 9.5% (leave-one-dog-out validation).",
+        "zh": "端侧 AI：采集 15 只狗的 IMU + GNSS 实测数据；用 PyTorch 训练 961 个参数的小网络并移植成 C（约 5 KB Flash）；距离误差从 20% 降到 9.5%（留一狗验证）。"
       },
       {
-        "fr": "Prototype ESP32-S3 (ESP-IDF, FreeRTOS, LVGL, OTA à double partition), puis migration vers nRF54L15 ; spécification technique en 15 volumes livrée au client.",
-        "en": "ESP32-S3 prototype (ESP-IDF, FreeRTOS, LVGL, dual-partition OTA), then migration to nRF54L15; wrote the 15-volume technical specification delivered to the client.",
-        "zh": "ESP32-S3 原型（ESP-IDF、FreeRTOS、LVGL、双分区 OTA），之后迁移到 nRF54L15；编写并交付客户 15 册技术规格书。"
+        "fr": "Prototype ESP32-S3 (ESP-IDF, FreeRTOS, LVGL, OTA à double partition), puis migration vers nRF54L15 ; rédaction d'une spécification technique en 15 volumes, décidée avec la marque partenaire.",
+        "en": "ESP32-S3 prototype (ESP-IDF, FreeRTOS, LVGL, dual-partition OTA), then migration to nRF54L15; wrote the 15-volume technical specification, agreed with the partner brand.",
+        "zh": "ESP32-S3 原型（ESP-IDF、FreeRTOS、LVGL、双分区 OTA），之后迁移到 nRF54L15；编写 15 册技术规格书，和合作品牌一起商定。"
       },
       {
         "fr": "Industrialisation : PCB (KiCad, LCEDA), firmware et poste de test de production (Python, pytest, behave) ; visites de fournisseurs à Shenzhen (juillet 2026).",

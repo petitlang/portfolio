@@ -21,9 +21,9 @@
       "zh": "我想要一个网站，用三种语言介绍我的经历，也能让人看到正在运行的项目。API 和数据库要跑在我家里的一台小主机上。"
     },
     "reasoning": {
-      "fr": "Une machine à la maison peut perdre le courant. Les pages ne devaient donc pas dépendre d'elle.",
-      "en": "A machine at home can lose power. So the pages must not depend on it.",
-      "zh": "家里的机器可能会断电。所以页面不能依赖它。"
+      "fr": "Une machine à la maison peut perdre le courant : les pages ne devaient donc pas dépendre d'elle. Cloudflare offre un CDN gratuit pour les pages, et mon propre serveur suffit pour le back-end.",
+      "en": "A machine at home can lose power, so the pages must not depend on it. Cloudflare has a free CDN for the pages, and my own server is enough for the back end.",
+      "zh": "家里的机器可能会断电，所以页面不能依赖它。Cloudflare 有免费的 CDN，适合放页面；后端用自己的服务器就够了。"
     },
     "action": {
       "fr": "J'ai exporté le front-end Next.js en pages statiques, générées à l'avance et servies par le CDN de Cloudflare. L'API Spring Boot et PostgreSQL restent sur le mini-PC, accessibles par un tunnel Cloudflare.",
@@ -327,7 +327,7 @@
     "id": "esp32-s3-prototype",
     "projectSlug": "gogodgo",
     "sortOrder": 1,
-    "date": "2026-05",
+    "date": "2025-12",
     "kind": "milestone",
     "title": {
       "fr": "Un prototype ESP32-S3 pour valider le produit",
@@ -335,25 +335,25 @@
       "zh": "用 ESP32-S3 原型验证产品"
     },
     "gist": {
-      "fr": "Avant le passage au nRF54L15, un prototype a validé le produit.",
-      "en": "Before the move to the nRF54L15, a prototype validated the product.",
-      "zh": "换到 nRF54L15 之前，先用原型验证了产品。"
+      "fr": "D'abord un prototype, avec deux versions du firmware.",
+      "en": "A prototype came first, with two versions of the firmware.",
+      "zh": "先做原型验证产品，前后写了两版固件。"
     },
     "situation": {
-      "fr": "GOGODGO est une médaille connectée pour chiens, développée pour une marque cliente. Il fallait d'abord valider le produit avec un prototype.",
-      "en": "GOGODGO is a smart tag for dogs, developed for a client brand. The product first had to be validated with a prototype.",
-      "zh": "GOGODGO 是为品牌客户开发的智能狗牌。第一步是用原型验证产品。"
+      "fr": "GOGODGO est une médaille connectée pour chiens, développée avec une marque partenaire. Il fallait d'abord valider le produit avec un prototype.",
+      "en": "GOGODGO is a smart tag for dogs, developed with a partner brand. The product first had to be validated with a prototype.",
+      "zh": "GOGODGO 是和合作品牌一起开发的智能狗牌。第一步是用原型验证产品。"
     },
     "reasoning": null,
     "action": {
-      "fr": "J'ai construit le prototype sur un ESP32-S3, avec ESP-IDF et FreeRTOS. L'interface utilise LVGL, et les mises à jour OTA passent par deux partitions.",
-      "en": "I built the prototype on an ESP32-S3, with ESP-IDF and FreeRTOS. The interface uses LVGL, and OTA updates go through two partitions.",
-      "zh": "我用 ESP32-S3 做了原型，固件基于 ESP-IDF 和 FreeRTOS。界面用 LVGL，OTA 升级用双分区。"
+      "fr": "J'ai construit le prototype sur un ESP32-S3, avec ESP-IDF et FreeRTOS. Le premier firmware, dès décembre 2025, gérait des animations à l'écran, le capteur de mouvement, l'appairage Bluetooth et une première version des mises à jour OTA à deux partitions. En mai 2026, j'ai écrit une nouvelle version, avec une interface LVGL.",
+      "en": "I built the prototype on an ESP32-S3, with ESP-IDF and FreeRTOS. The first firmware, from December 2025, had screen animations, the motion sensor, Bluetooth pairing and an early version of OTA updates through two partitions. In May 2026 I wrote a new version, with an LVGL interface.",
+      "zh": "我用 ESP32-S3 做原型，基于 ESP-IDF 和 FreeRTOS。第一版固件从 2025 年 12 月开始写，有屏幕动画、运动传感器、蓝牙配对，还有双分区 OTA 的雏形。2026 年 5 月我重新写了一版，界面用 LVGL。"
     },
     "result": {
-      "fr": "Le prototype a validé le produit. Le projet est ensuite passé au nRF54L15.",
-      "en": "The prototype validated the product. The project then moved to the nRF54L15.",
-      "zh": "原型验证了产品。之后项目迁移到 nRF54L15。"
+      "fr": "Le prototype a validé le produit. Le produit lui-même est ensuite passé à une puce plus économe.",
+      "en": "The prototype validated the product. The product itself later moved to a lower-power chip.",
+      "zh": "原型验证了产品。正式产品后来换成了更省电的芯片。"
     },
     "lesson": null,
     "highlight": null,
@@ -362,65 +362,119 @@
     "tags": ["ESP32-S3", "ESP-IDF", "FreeRTOS", "LVGL"]
   },
   {
-    "id": "shenzhen-suppliers",
+    "id": "first-field-recordings",
     "projectSlug": "gogodgo",
     "sortOrder": 2,
-    "date": "2026-07",
-    "kind": "milestone",
+    "date": "2026-01",
+    "kind": "problem",
     "title": {
-      "fr": "Visites de fournisseurs à Shenzhen",
-      "en": "Supplier visits in Shenzhen",
-      "zh": "走访深圳供应商"
+      "fr": "Quand le chien court, le capteur sature",
+      "en": "When the dog runs, the sensor clips",
+      "zh": "狗一跑起来，传感器就超量程"
     },
     "gist": {
-      "fr": "J'ai visité des fournisseurs à Shenzhen, pour préparer la production.",
-      "en": "I went to Shenzhen to visit suppliers, to prepare for manufacturing.",
-      "zh": "为了准备量产，我去深圳走访了供应商。"
+      "fr": "Dans les premiers enregistrements, chaque course dépassait la plage du capteur.",
+      "en": "In the first field recordings, every run went beyond the sensor's range.",
+      "zh": "第一批实地记录里，每次跑步都超出了传感器的量程。"
     },
     "situation": {
-      "fr": "En plus du firmware, je m'occupe de l'industrialisation de la médaille. Cela comprend plusieurs itérations du PCB, un firmware de test et un poste de test de production.",
-      "en": "Besides the firmware, I handle the manufacturing side of the tag. That covers several PCB iterations, test firmware and a production test station.",
-      "zh": "除了固件，我也负责狗牌的量产准备。这包括 PCB 的多轮迭代、产测固件和测试工位。"
+      "fr": "Pour calculer une distance, il fallait d'abord de vraies données de mouvement. En janvier 2026, nous avons mesuré 50 mètres, tracé des repères à la craie, puis fait marcher et courir six chiens de tailles différentes avec un des premiers enregistreurs.",
+      "en": "To work out distance, the tag first needed real movement data. In January 2026 we measured out 50 metres, chalked marks on the ground, and had six dogs of different sizes walk and run with an early recorder.",
+      "zh": "要让狗牌算出距离，先得有真实的运动数据。2026 年 1 月，我们在地上量好 50 米，用粉笔画上刻度，让 6 只不同体型的狗戴着早期的采集器走和跑。"
     },
-    "reasoning": null,
+    "reasoning": {
+      "fr": "Les huit enregistrements de course ont tous atteint la limite du capteur : il ne mesurait l'accélération que jusqu'à ±2 g. Ce qui dépassait était perdu et impossible à retrouver ensuite.",
+      "en": "All eight running recordings hit the sensor's limit: it could only record acceleration up to ±2 g. Whatever went beyond was lost, and could not be recovered later.",
+      "zh": "8 份跑步记录全都到了传感器的上限：加速度最多只能记到 ±2g。超出的部分没有记下来，后期也补不回来。"
+    },
     "action": {
-      "fr": "En juillet 2026, j'ai visité des fournisseurs à Shenzhen.",
-      "en": "In July 2026 I visited suppliers in Shenzhen.",
-      "zh": "2026 年 7 月，我在深圳走访了供应商。"
+      "fr": "L'enregistreur suivant utilise une plage de ±16 g. Ces anciens enregistrements n'ont pas servi à entraîner le modèle.",
+      "en": "The later recorder uses a ±16 g range. The old recordings were not used to train the model.",
+      "zh": "后来的采集器改用 ±16g 的量程。这批旧数据没有再用来训练模型。"
     },
-    "result": null,
+    "result": {
+      "fr": "Avec cette plage plus large, l'accélération pendant la course ne dépasse presque plus la limite.",
+      "en": "With the wider range, acceleration while running almost never goes over the limit.",
+      "zh": "换成大量程以后，跑步时的加速度基本不再超限。"
+    },
     "lesson": null,
-    "highlight": null,
-    "images": [],
+    "highlight": {
+      "label": {
+        "fr": "Plage d'accélération",
+        "en": "Acceleration range",
+        "zh": "加速度量程"
+      },
+      "value": {
+        "fr": "±2 g → ±16 g",
+        "en": "±2 g → ±16 g",
+        "zh": "±2 g → ±16 g"
+      }
+    },
+    "images": [
+      {
+        "src": "/journal/gogodgo/early-recorder.webp",
+        "width": 1000,
+        "height": 667,
+        "alt": {
+          "fr": "Un Shiba Inu noir vu de côté, un petit boîtier blanc fixé à son harnais.",
+          "en": "A black Shiba Inu seen from the side, with a small white box clipped to its harness.",
+          "zh": "一只黑色柴犬侧身站着，胸背带上夹着一个白色小盒子。"
+        },
+        "caption": {
+          "fr": "Janvier 2026 : un des premiers enregistreurs sur le dos du chien, avec des repères à la craie au sol.",
+          "en": "January 2026: an early recorder on the dog's back, with chalk marks on the ground.",
+          "zh": "2026 年 1 月：狗背上的早期采集器，地上是粉笔刻度。"
+        }
+      },
+      {
+        "src": "/journal/gogodgo/mark-44.webp",
+        "width": 1000,
+        "height": 666,
+        "alt": {
+          "fr": "Un chien en laisse marche sur un sol sombre, à côté du nombre 44 écrit à la craie rose.",
+          "en": "A dog on a lead walks across dark ground, next to the number 44 in pink chalk.",
+          "zh": "一只牵着绳的狗走在深色地面上，旁边是粉色粉笔写的 44。"
+        },
+        "caption": {
+          "fr": "Passage au repère 44.",
+          "en": "Passing the mark labelled 44.",
+          "zh": "走过标着 44 的刻度。"
+        }
+      }
+    ],
     "links": [],
-    "tags": ["KiCad", "LCEDA", "pytest"]
+    "tags": ["BMI160", "IMU"]
   },
   {
     "id": "move-to-nrf54l15",
     "projectSlug": "gogodgo",
     "sortOrder": 3,
-    "date": "2026-09",
+    "date": "2026-07",
     "kind": "decision",
     "title": {
-      "fr": "Passage au nRF54L15",
-      "en": "Moving to the nRF54L15",
-      "zh": "换到 nRF54L15"
+      "fr": "Passage au nRF54L15 pour économiser l'énergie",
+      "en": "Moving to the nRF54L15 to save power",
+      "zh": "为了省电，换到 nRF54L15"
     },
     "gist": {
-      "fr": "Le firmware quitte l'ESP32-S3 du prototype pour le nRF54L15, sous Zephyr.",
-      "en": "The firmware leaves the prototype's ESP32-S3 for the nRF54L15, on Zephyr.",
-      "zh": "固件从原型的 ESP32-S3 换到 nRF54L15，运行在 Zephyr 上。"
+      "fr": "La médaille fonctionne sur batterie : elle est passée à une puce plus économe.",
+      "en": "The tag runs on a battery, so it moved to a lower-power chip.",
+      "zh": "狗牌靠电池工作，所以换成了更省电的芯片。"
     },
     "situation": {
-      "fr": "Le prototype tournait sur un ESP32-S3. Le projet est ensuite passé au nRF54L15.",
-      "en": "The prototype ran on an ESP32-S3. The project then moved to the nRF54L15.",
-      "zh": "原型用的是 ESP32-S3。之后项目迁移到 nRF54L15。"
+      "fr": "Le prototype tournait sur un ESP32-S3. Le matériel du produit a d'abord été conçu autour d'un nRF52840.",
+      "en": "The prototype ran on an ESP32-S3. The product hardware was first designed around an nRF52840.",
+      "zh": "原型用的是 ESP32-S3。正式产品的硬件先按 nRF52840 设计过一版。"
     },
-    "reasoning": null,
+    "reasoning": {
+      "fr": "La médaille fonctionne sur batterie, donc la consommation compte. D'après une estimation à partir des fiches techniques, la consommation de base de la carte, écran éteint, passe d'environ 35 mW avec le nRF52840 à environ 21 mW avec le nRF54L15.",
+      "en": "The tag runs on a battery, so power matters. An estimate from the chip datasheets put the board's base consumption, with the screen off, at about 21 mW with the nRF54L15, against about 35 mW with the nRF52840.",
+      "zh": "狗牌靠电池工作，省电很重要。按芯片规格书估算，屏幕不亮时，整块板的基础功耗从 nRF52840 的约 35 mW 降到 nRF54L15 的约 21 mW。"
+    },
     "action": {
-      "fr": "J'ai écrit le firmware sous Zephyr (nRF Connect SDK), en couches, avec une gestion d'énergie à plusieurs états. L'application mobile lui parle par un protocole BLE GATT, et les mises à jour passent par BLE avec MCUboot et MCUmgr.",
-      "en": "I wrote the firmware on Zephyr (nRF Connect SDK), in layers, with multi-state power management. The mobile app talks to it over a BLE GATT protocol, and updates arrive over BLE with MCUboot and MCUmgr.",
-      "zh": "我基于 Zephyr（nRF Connect SDK）写固件，分层组织，带多状态电源管理。手机 App 通过 BLE GATT 协议和它通信，升级也走 BLE，用 MCUboot 和 MCUmgr。"
+      "fr": "En juillet 2026, nous avons choisi le nRF54L15 comme puce principale. À partir de septembre, j'ai écrit le firmware sous Zephyr (nRF Connect SDK), en couches, avec une gestion d'énergie à plusieurs états. L'application mobile lui parle par un protocole BLE GATT, et les mises à jour passent par BLE avec MCUboot et MCUmgr.",
+      "en": "In July 2026 we changed the main chip to the nRF54L15. From September I wrote the firmware on Zephyr (nRF Connect SDK), in layers, with multi-state power management. The mobile app talks to it over a BLE GATT protocol, and updates arrive over BLE with MCUboot and MCUmgr.",
+      "zh": "2026 年 7 月，我们把主控换成 nRF54L15。9 月起，我基于 Zephyr（nRF Connect SDK）写固件，分层组织，带多状态电源管理。手机 App 通过 BLE GATT 协议和它通信，升级也走 BLE，用 MCUboot 和 MCUmgr。"
     },
     "result": {
       "fr": "Le firmware a ses tests unitaires, qui tournent sur un PC, et une CI GitHub Actions.",
@@ -434,25 +488,94 @@
     "tags": ["nRF54L15", "Zephyr", "BLE", "MCUboot"]
   },
   {
-    "id": "fifteen-volume-specification",
+    "id": "shenzhen-suppliers",
     "projectSlug": "gogodgo",
     "sortOrder": 4,
+    "date": "2026-07",
+    "kind": "milestone",
+    "title": {
+      "fr": "Choix d'une usine à Shenzhen",
+      "en": "Choosing a factory in Shenzhen",
+      "zh": "去深圳定下工厂"
+    },
+    "gist": {
+      "fr": "Pour préparer la production, j'ai visité des fournisseurs à Shenzhen, et nous avons choisi une usine.",
+      "en": "To prepare for manufacturing, I visited suppliers in Shenzhen, and we chose a factory.",
+      "zh": "为了准备量产，我去深圳走访供应商，定下了工厂。"
+    },
+    "situation": {
+      "fr": "En plus du firmware, je m'occupe de l'industrialisation de la médaille. Cela comprend plusieurs itérations du PCB, un firmware de test et un poste de test de production.",
+      "en": "Besides the firmware, I handle the manufacturing side of the tag. That covers several PCB iterations, test firmware and a production test station.",
+      "zh": "除了固件，我也负责狗牌的量产准备。这包括 PCB 的多轮迭代、产测固件和测试工位。"
+    },
+    "reasoning": null,
+    "action": {
+      "fr": "En juillet 2026, j'ai visité des fournisseurs à Shenzhen.",
+      "en": "In July 2026 I visited suppliers in Shenzhen.",
+      "zh": "2026 年 7 月，我在深圳走访了供应商。"
+    },
+    "result": {
+      "fr": "Après ces visites, nous avons choisi l'usine avec laquelle travailler.",
+      "en": "After the visits, we chose the factory to work with.",
+      "zh": "走访之后，我们定下了合作的工厂。"
+    },
+    "lesson": null,
+    "highlight": null,
+    "images": [
+      {
+        "src": "/journal/gogodgo/led-workshop.webp",
+        "width": 590,
+        "height": 590,
+        "alt": {
+          "fr": "Une longue rangée de machines identiques, chacune avec un écran et un voyant.",
+          "en": "A long row of identical machines, each with a screen and a signal light.",
+          "zh": "车间里一长排同样的机器，每台都有屏幕和信号灯。"
+        },
+        "caption": {
+          "fr": "Un atelier de LED, vu pendant les visites.",
+          "en": "An LED workshop, seen during the visits.",
+          "zh": "走访时看到的灯珠车间。"
+        }
+      },
+      {
+        "src": "/journal/gogodgo/wire-bonder.webp",
+        "width": 720,
+        "height": 720,
+        "alt": {
+          "fr": "La machine de près : un microscope à gauche et une lumière rouge au point de travail.",
+          "en": "Close-up of the machine: a microscope on the left and a red light at the working point.",
+          "zh": "机器近景：左边是显微镜，加工的位置亮着一点红光。"
+        },
+        "caption": {
+          "fr": "Une machine de câblage par fil (wire bonding) en marche.",
+          "en": "A wire bonder at work.",
+          "zh": "正在工作的焊线机。"
+        }
+      }
+    ],
+    "links": [],
+    "tags": ["KiCad", "LCEDA", "pytest"]
+  },
+  {
+    "id": "fifteen-volume-specification",
+    "projectSlug": "gogodgo",
+    "sortOrder": 5,
     "date": "2026-09",
     "kind": "milestone",
     "title": {
-      "fr": "Une spécification en 15 volumes",
-      "en": "A 15-volume specification",
-      "zh": "交付 15 册规格书"
+      "fr": "Rédaction d'une spécification en 15 volumes",
+      "en": "Writing a 15-volume specification",
+      "zh": "编写 15 册技术规格书"
     },
     "gist": {
-      "fr": "La spécification technique complète est écrite et livrée au client.",
-      "en": "The full technical specification is written and delivered to the client.",
-      "zh": "写完整套技术规格书，交付给客户。"
+      "fr": "J'ai rédigé toute la spécification technique, et son contenu a été décidé avec la marque partenaire.",
+      "en": "I wrote the full technical specification and agreed its content with the partner brand.",
+      "zh": "我编写了整套技术规格书，内容和合作品牌一起商定。"
     },
     "situation": {
-      "fr": "GOGODGO est un projet pour une marque cliente, dont le code et les schémas restent confidentiels. La spécification technique fait partie de ce que je lui livre.",
-      "en": "GOGODGO is a project for a client brand, and its code and schematics stay confidential. The technical specification is part of what I deliver.",
-      "zh": "GOGODGO 是为品牌客户做的项目，代码和原理图保密。技术规格书是交付内容的一部分。"
+      "fr": "GOGODGO est un projet avec une marque partenaire, dont le code et les schémas restent confidentiels. Le matériel, le firmware et l'application mobile doivent suivre la même spécification.",
+      "en": "GOGODGO is a project with a partner brand, and its code and schematics stay confidential. The hardware, the firmware and the mobile app all have to follow the same specification.",
+      "zh": "GOGODGO 是和合作品牌一起做的项目，代码和原理图保密。硬件、固件和手机 App 都要按同一份规格来做。"
     },
     "reasoning": null,
     "action": {
@@ -461,16 +584,16 @@
       "zh": "我编写了这套技术规格书，一共 15 册。"
     },
     "result": {
-      "fr": "Les 15 volumes ont été livrés au client.",
-      "en": "The 15 volumes were delivered to the client.",
-      "zh": "15 册已经交付给客户。"
+      "fr": "La marque partenaire a accès à la spécification, et les modifications se décident ensemble.",
+      "en": "The partner brand can read the specification, and changes are agreed together.",
+      "zh": "合作品牌能看到这套规格书，修改由双方一起商定。"
     },
     "lesson": null,
     "highlight": {
       "label": {
-        "fr": "Spécification livrée",
-        "en": "Specification delivered",
-        "zh": "交付的规格书"
+        "fr": "Spécification technique",
+        "en": "Technical specification",
+        "zh": "技术规格书"
       },
       "value": {
         "fr": "15 volumes",
@@ -483,15 +606,57 @@
     "tags": []
   },
   {
+    "id": "battery-life-conditions",
+    "projectSlug": "gogodgo",
+    "sortOrder": 6,
+    "date": "2026-09",
+    "kind": "feedback",
+    "title": {
+      "fr": "Autonomie : préciser d'abord les conditions",
+      "en": "Battery life: state the conditions first",
+      "zh": "续航写几天，先说清条件"
+    },
+    "gist": {
+      "fr": "Le document de la marque partenaire donnait plusieurs durées d'autonomie, sans leurs conditions.",
+      "en": "The partner brand's document gave several battery life figures, but not the conditions behind them.",
+      "zh": "合作品牌的文档里有几个续航天数，但没写各自的使用条件。"
+    },
+    "situation": {
+      "fr": "La marque partenaire a envoyé une description du produit presque finale. Elle donnait plusieurs durées d'autonomie différentes, sans préciser les conditions de chacune.",
+      "en": "The partner brand sent a product description that was nearly final. It gave several different battery life figures, without the conditions behind each one.",
+      "zh": "合作品牌发来准备定稿的产品说明，里面有几个不同的续航天数，但没写各自的使用条件。"
+    },
+    "reasoning": {
+      "fr": "Chaque durée correspondait à une utilisation différente. Sans les conditions, on les prendrait pour un seul et même objectif.",
+      "en": "Each figure matched a different way of using the tag. Without the conditions, people would read them as one and the same target.",
+      "zh": "这几个数对应不同的用法。不写条件，后面的人会把它们当成同一个标准。"
+    },
+    "action": {
+      "fr": "J'ai refait l'estimation composant par composant. J'ai annoté directement le fichier de la marque, avec les questions auxquelles elle devait répondre et mes propositions.",
+      "en": "I estimated the battery life again, component by component. I wrote my comments directly in their file, with the questions they needed to answer and my suggestions.",
+      "zh": "我按每个器件的耗电重新估算，直接在对方的文件上批注，并附上需要对方回答的问题和我的建议。"
+    },
+    "result": {
+      "fr": "Dans la spécification, chaque durée d'autonomie a maintenant ses conditions, et reste une estimation tant qu'elle n'est pas mesurée.",
+      "en": "In the specification, each battery life figure now has its conditions, and is marked as an estimate until it is measured.",
+      "zh": "规格书里，每个续航数字都写明了使用条件，并注明是估算，实测之前不对外承诺。"
+    },
+    "lesson": null,
+    "highlight": null,
+    "images": [],
+    "links": [],
+    "tags": ["nRF54L15", "BLE"]
+  },
+  {
     "id": "on-device-distance",
     "projectSlug": "gogodgo",
-    "sortOrder": 5,
-    "date": null,
+    "sortOrder": 7,
+    "date": "2026-12",
     "kind": "problem",
     "title": {
-      "fr": "L'erreur de distance passe de 24 % à 9,5 %",
-      "en": "Distance error cut from 24% to 9.5%",
-      "zh": "距离误差从 24% 降到 9.5%"
+      "fr": "L'erreur de distance passe de 20 % à 9,5 %",
+      "en": "Distance error cut from 20% to 9.5%",
+      "zh": "距离误差从 20% 降到 9.5%"
     },
     "gist": {
       "fr": "Un réseau de 961 paramètres estime la distance parcourue, directement sur la médaille.",
@@ -499,22 +664,30 @@
       "zh": "一个只有 961 个参数的网络，直接在狗牌上估算运动距离。"
     },
     "situation": {
-      "fr": "La médaille doit estimer elle-même la distance parcourue par le chien. L'erreur était de 24 %.",
-      "en": "The tag has to estimate by itself how far the dog has travelled. The error was 24%.",
-      "zh": "狗牌要自己估算狗狗跑了多远。原来的误差是 24%。"
+      "fr": "La médaille doit estimer elle-même la distance parcourue par le chien. La première version utilisait une formule physique, avec une erreur moyenne de 20 % sur 15 chiens.",
+      "en": "The tag has to estimate by itself how far the dog has travelled. The first version used a physics formula, with an average error of 20% over 15 dogs.",
+      "zh": "狗牌要自己估算狗狗跑了多远。最早用的是一个物理公式，在 15 只狗上平均误差 20%。"
     },
-    "reasoning": null,
+    "reasoning": {
+      "fr": "Un réseau convolutif seul augmentait l'erreur. En vérifiant les données d'entraînement, j'ai trouvé deux passages où le GNSS montrait un chien en pleine course, alors que le capteur de mouvement bougeait à peine. C'étaient les données de référence qui étaient fausses.",
+      "en": "A convolutional network on its own made the error larger. I checked the training data and found two passages where the GNSS showed a dog running fast while the motion sensor barely moved. The reference data was wrong.",
+      "zh": "单独换成卷积网络，误差反而更大。我检查训练数据，发现有两段 GNSS 显示狗在高速跑，运动传感器却几乎没动。所以错的是参考数据。"
+    },
     "action": {
-      "fr": "J'ai collecté des données terrain IMU et GNSS sur 15 chiens, environ 3,5 heures en tout. J'ai entraîné un réseau de 961 paramètres en PyTorch, puis je l'ai porté en C sur la médaille.",
-      "en": "I collected IMU and GNSS field data from 15 dogs, about 3.5 hours in all. I trained a 961-parameter network in PyTorch, then ported it to C on the tag.",
-      "zh": "我采集了 15 只狗、一共约 3.5 小时的 IMU 和 GNSS 实测数据。用 PyTorch 训练了一个 961 个参数的网络，再移植成 C 放到狗牌上。"
+      "fr": "J'ai collecté des données terrain IMU et GNSS sur 15 chiens, environ 3,5 heures en tout. J'ai entraîné un réseau de 961 paramètres en PyTorch, puis je l'ai porté en C sur la médaille. Enfin, j'ai retiré les deux passages faux et relancé l'entraînement.",
+      "en": "I collected IMU and GNSS field data from 15 dogs, about 3.5 hours in all. I trained a 961-parameter network in PyTorch, then ported it to C on the tag. Finally I removed the two wrong passages and trained it again.",
+      "zh": "我采集了 15 只狗、一共约 3.5 小时的 IMU 和 GNSS 实测数据。用 PyTorch 训练了一个 961 个参数的网络，再移植成 C 放到狗牌上。最后我去掉那两段错误的数据，重新训练。"
     },
     "result": {
-      "fr": "L'erreur est descendue à 9,5 %, mesurée à chaque fois sur un chien que le réseau n'avait pas vu. Le modèle occupe environ 5 Ko de mémoire flash.",
-      "en": "The error fell to 9.5%, each time measured on a dog the network had not seen. The model takes about 5 KB of flash.",
-      "zh": "误差降到 9.5%，每次都用网络没见过的狗来验证。模型大约占 5 KB Flash。"
+      "fr": "L'erreur est descendue à 9,5 %, mesurée à chaque fois sur un chien que le réseau n'avait pas vu, avec le GNSS comme référence. Le modèle occupe environ 5 Ko de mémoire flash.",
+      "en": "The error fell to 9.5%, each time measured on a dog the network had not seen, with GNSS as the reference. The model takes about 5 KB of flash.",
+      "zh": "误差降到 9.5%。每次都用网络没见过的狗来验证，参考距离来自 GNSS。模型大约占 5 KB Flash。"
     },
-    "lesson": null,
+    "lesson": {
+      "fr": "Quand un modèle se trompe, vérifier les données avant de changer de modèle.",
+      "en": "When a model is off, check the data before changing the model.",
+      "zh": "模型不准时，先查数据，再换模型。"
+    },
     "highlight": {
       "label": {
         "fr": "Erreur de distance",
@@ -522,11 +695,11 @@
         "zh": "距离误差"
       },
       "before": {
-        "amount": 24,
+        "amount": 20,
         "text": {
-          "fr": "24 %",
-          "en": "24%",
-          "zh": "24%"
+          "fr": "20 %",
+          "en": "20%",
+          "zh": "20%"
         }
       },
       "after": {
@@ -541,5 +714,149 @@
     "images": [],
     "links": [],
     "tags": ["PyTorch", "C", "IMU", "GNSS"]
+  },
+  {
+    "id": "schedule-on-the-punch-clock",
+    "projectSlug": "agendax",
+    "sortOrder": 1,
+    "date": "2026-11",
+    "kind": "feedback",
+    "title": {
+      "fr": "Voir son planning sans installer l'application",
+      "en": "Seeing the schedule without the app",
+      "zh": "不装 App 也能看班表"
+    },
+    "gist": {
+      "fr": "Les employés consultent leur semaine sur la pointeuse du restaurant.",
+      "en": "Employees can check their week on the restaurant's punch clock.",
+      "zh": "员工在店里的打卡机上就能看自己一周的班。"
+    },
+    "situation": {
+      "fr": "Un client voulait que les employés voient leurs horaires sans installer l'application.",
+      "en": "A client wanted employees to see their shifts without installing the app.",
+      "zh": "客户希望员工不装 App 也能看到自己的班。"
+    },
+    "reasoning": null,
+    "action": {
+      "fr": "J'ai ajouté à la pointeuse le planning de la semaine en cours et de la suivante. Chaque employé peut n'afficher que ses horaires. Rien n'y est modifiable, et les autres restaurants restent invisibles.",
+      "en": "I added this week's and next week's schedule to the punch clock. Employees can show only their own shifts. Nothing can be changed there, and other restaurants stay hidden.",
+      "zh": "我在店里的打卡机上加了本周和下周的班表。员工可以只看自己的班。在这里不能修改，也看不到别的门店。"
+    },
+    "result": {
+      "fr": "L'employé choisit son nom et voit sa semaine. Ce choix s'efface quand il quitte la page.",
+      "en": "An employee picks their name and sees their week. The choice is cleared when they leave the page.",
+      "zh": "员工选自己的名字，就能看到一周的班。离开页面后，这个选择会自动清除。"
+    },
+    "lesson": null,
+    "highlight": null,
+    "images": [],
+    "links": [],
+    "tags": []
+  },
+  {
+    "id": "kitchen-needs-counted-twice",
+    "projectSlug": "agendax",
+    "sortOrder": 2,
+    "date": "2026-11",
+    "kind": "feedback",
+    "title": {
+      "fr": "Pas de manque de personnel, un double comptage",
+      "en": "Not short of staff, just counted twice",
+      "zh": "系统说缺人，其实是算重了"
+    },
+    "gist": {
+      "fr": "Les besoins de la cuisine étaient comptés deux fois, d'où le manque affiché.",
+      "en": "The kitchen's needs were counted twice, so the schedule showed a gap.",
+      "zh": "厨房的需求被算了两遍，所以班表显示缺人。"
+    },
+    "situation": {
+      "fr": "Un restaurant nous a signalé que son planning du samedi midi affichait plusieurs personnes manquantes.",
+      "en": "A restaurant told us that its Saturday lunch schedule showed several people missing.",
+      "zh": "一家餐厅反馈，周六午餐的班表显示缺好几个人。"
+    },
+    "reasoning": {
+      "fr": "Le responsable avait séparé le midi en deux services, salle et cuisine. Le système comptait les besoins de la cuisine dans l'ancien service et dans le nouveau : les personnes manquantes n'existaient pas.",
+      "en": "The manager had split lunch into a dining room shift and a kitchen shift. The system counted the kitchen needs of both the old shift and the new one, so the missing people did not exist.",
+      "zh": "店长把午餐拆成了前厅和厨房两段。系统把旧班段里的厨房需求和新的厨房需求都算了进去，所以缺的人并不存在。"
+    },
+    "action": {
+      "fr": "J'ai d'abord écrit un test qui reproduisait le problème. Le système vérifie maintenant, avant de créer un planning, si deux services viennent d'une même séparation. En cas de doute, il interroge le responsable sur cette seule ligne.",
+      "en": "I first wrote a test that reproduced the problem. Then I made the system check, before it builds a schedule, whether two shifts come from the same split. When it cannot tell, it asks the manager about that line only.",
+      "zh": "我先写出能重现问题的测试，再让系统在生成班表前检查，两段班是不是由同一段拆出来的。分不清时，只请店长确认有疑问的那一行。"
+    },
+    "result": {
+      "fr": "Les besoins sont de nouveau justes. Les horaires fixes et les plannings publiés n'ont pas changé.",
+      "en": "The staffing needs are correct again. Fixed shifts and published schedules did not change.",
+      "zh": "需求人数恢复正确。已经固定的班次和已发布的班表都没有变。"
+    },
+    "lesson": null,
+    "highlight": null,
+    "images": [],
+    "links": [],
+    "tags": ["Java", "Cucumber"]
+  },
+  {
+    "id": "fair-hours",
+    "projectSlug": "agendax",
+    "sortOrder": 3,
+    "date": "2026-11",
+    "kind": "feedback",
+    "title": {
+      "fr": "Même profil, mais l'un travaille toujours plus",
+      "en": "Same profile, but one always works more",
+      "zh": "条件一样的两个人，一个总是排得更多"
+    },
+    "gist": {
+      "fr": "J'ai reproduit le problème, puis rendu la répartition des heures plus équitable.",
+      "en": "I reproduced the problem and made the schedule share hours more evenly.",
+      "zh": "我重现了这个问题，让排班把工时分得更平均。"
+    },
+    "situation": {
+      "fr": "Un client demandait pourquoi, entre deux employés qui conviennent autant, c'était toujours le même qui avait plus d'heures.",
+      "en": "A client asked why, of two equally suitable employees, the same one always got more hours.",
+      "zh": "客户问，两名同样合适的员工，为什么总是其中一个排得更多。"
+    },
+    "reasoning": {
+      "fr": "Je l'ai reproduit avec deux employés fictifs identiques : 50 heures étaient réparties en 35 et 15. La cause était donc l'algorithme, pas les données du restaurant.",
+      "en": "I reproduced it with two identical made-up employees: 50 hours were split into 35 and 15. So the cause was the algorithm, not the restaurant's data.",
+      "zh": "我用两个条件完全相同的虚构员工重现了它：50 小时被分成 35 和 15。所以是算法的问题，不是门店资料的问题。"
+    },
+    "action": {
+      "fr": "Parmi les plannings qui respectent aussi bien les règles existantes, le système choisit maintenant le plus équilibré.",
+      "en": "Among schedules that meet the existing rules equally well, the system now picks the one with more even hours.",
+      "zh": "在同样满足原有规则的方案里，系统现在优先选工时更平均的。"
+    },
+    "result": {
+      "fr": "Le même test donne maintenant 25 et 25 heures, et chaque service reste couvert.",
+      "en": "The same test now gives 25 and 25 hours, and every shift is still covered.",
+      "zh": "同一个测试变成 25 和 25 小时，所有班次照样有人上。"
+    },
+    "lesson": null,
+    "highlight": {
+      "label": {
+        "fr": "Heures des deux employés",
+        "en": "Hours for the two employees",
+        "zh": "两名员工的工时"
+      },
+      "before": {
+        "amount": 35,
+        "text": {
+          "fr": "35 h / 15 h",
+          "en": "35 h / 15 h",
+          "zh": "35 / 15 小时"
+        }
+      },
+      "after": {
+        "amount": 25,
+        "text": {
+          "fr": "25 h / 25 h",
+          "en": "25 h / 25 h",
+          "zh": "25 / 25 小时"
+        }
+      }
+    },
+    "images": [],
+    "links": [],
+    "tags": ["Java"]
   }
 ]

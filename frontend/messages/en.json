@@ -66,7 +66,7 @@
     "team": "Team",
     "openDemo": "Open the demo",
     "sourceCode": "Source code",
-    "confidential": "Client project: source code and hardware files are not public.",
+    "confidential": "Partner project: source code and hardware files are not public.",
     "allProjects": "All projects",
     "categoriesLabel": "Categories"
   },
