@@ -26,7 +26,7 @@ export function FigureBar({ highlight }: { highlight: JournalHighlight }) {
   return (
     <figure className="module p-5 sm:p-6">
       <figcaption className="text-sm text-muted">{label}</figcaption>
-      <p className="mt-2 flex items-center gap-4 font-mono font-semibold tabular-nums">
+      <p className="mt-2 flex flex-wrap items-center gap-x-4 font-mono font-semibold whitespace-nowrap tabular-nums">
         <span className="text-2xl text-muted">
           <span className="sr-only">{t("before")} </span>
           <span data-testid="figure-before">{before.text}</span>
