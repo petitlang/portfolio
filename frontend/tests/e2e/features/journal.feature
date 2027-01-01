@@ -148,7 +148,7 @@ Feature: Each project tells its story along a timeline
     When I open "/en/projects/petitlang-fyi/"
     And I open the entry "The status light was lying"
     Then the main heading is "The status light was lying"
-    And the page says "A redirect to the sign-in page now counts as a failure. The monitoring presents a service token to get past that page, and sends it only to the protected addresses."
+    And the page says "A redirect to the sign-in page now counts as a failure. The monitoring presented a service token to get past that page, and sent it only to the protected addresses."
     When I go to the previous entry
     Then the main heading is "The back end goes live"
 
