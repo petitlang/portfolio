@@ -9,6 +9,7 @@ import {
   latestEntry,
   neighbours,
   stepForKey,
+  teaser,
 } from "@/features/journal/journal";
 import { getContentSource } from "@/lib/content";
 import type { JournalEntrySummary, JournalKind } from "@/lib/content/types";
@@ -46,6 +47,17 @@ describe("latestEntry", () => {
     const undated = ["a", "b"].map((id) => entry(id, "milestone", null));
     expect(latestEntry(undated)?.id).toBe("b");
     expect(latestEntry([])).toBeNull();
+  });
+});
+
+describe("teaser", () => {
+  test("is what a project card says about the journal", () => {
+    expect(teaser(three)).toEqual({ count: 3, latest: "c" });
+  });
+
+  test("a journal too short for a timeline is not announced", () => {
+    expect(teaser(three.slice(0, 2))).toBeNull();
+    expect(teaser([])).toBeNull();
   });
 });
 

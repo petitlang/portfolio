@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { htmlLang } from "@/i18n/routing";
-import { CATEGORIES } from "@/lib/content/types";
+import { CATEGORIES, JOURNAL_KINDS } from "@/lib/content/types";
 import en from "../../messages/en.json";
 import fr from "../../messages/fr.json";
 import zh from "../../messages/zh.json";
@@ -71,6 +71,20 @@ describe("category labels", () => {
         [...CATEGORIES].sort(),
       );
     }
+  });
+});
+
+describe("journal labels", () => {
+  test.each([
+    ["fr", fr, "Journal de bord"],
+    ["en", en, "Build journal"],
+    ["zh", zh, "开发日记"],
+  ])("%s names the journal and every kind of entry", (_, messages, name) => {
+    expect(messages).toHaveProperty("journal.title", name);
+    const { kinds } = (messages as { journal?: { kinds: object } }).journal ?? {
+      kinds: {},
+    };
+    expect(Object.keys(kinds).sort()).toEqual([...JOURNAL_KINDS].sort());
   });
 });
 
