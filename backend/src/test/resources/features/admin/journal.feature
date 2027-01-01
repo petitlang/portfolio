@@ -39,7 +39,7 @@ Feature: The admin writes a project's journal, as a draft first
     Then 1 site rebuild has been requested
 
   Scenario: The journal of a confidential project links nothing
-    When I set "$.links" to the JSON value "[{"label": {"fr": "a", "en": "b", "zh": "c"}, "url": "https://example.com"}]" in "/api/v1/admin/projects/gogodgo/journal/esp32-s3-prototype" as the admin
+    When I set "$.links" to the JSON value '[{"label": {"fr": "a", "en": "b", "zh": "c"}, "url": "https://example.com"}]' in "/api/v1/admin/projects/gogodgo/journal/esp32-s3-prototype" as the admin
     Then the response is a problem with status 400 and title "Bad Request"
     And the JSON at "$.detail" is "the journal of a confidential project must not link anything"
 

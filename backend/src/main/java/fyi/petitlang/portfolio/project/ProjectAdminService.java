@@ -5,6 +5,8 @@ import static fyi.petitlang.portfolio.shared.AdminChecks.existing;
 import static fyi.petitlang.portfolio.shared.AdminChecks.sameId;
 
 import fyi.petitlang.portfolio.ops.OpsNodes;
+import fyi.petitlang.portfolio.project.internal.JournalAdminMapper;
+import fyi.petitlang.portfolio.project.internal.JournalEntryRepository;
 import fyi.petitlang.portfolio.project.internal.ProjectAdminMapper;
 import fyi.petitlang.portfolio.project.internal.ProjectMetricEntity;
 import fyi.petitlang.portfolio.project.internal.ProjectMetricRepository;
@@ -27,14 +29,17 @@ public class ProjectAdminService {
 
     private final ProjectRepository projects;
     private final ProjectMetricRepository metrics;
+    private final JournalEntryRepository journal;
     private final OpsNodes opsNodes;
     private final ApplicationEventPublisher events;
     private final Clock clock;
 
-    ProjectAdminService(ProjectRepository projects, ProjectMetricRepository metrics, OpsNodes opsNodes,
-                        ApplicationEventPublisher events, Clock clock) {
+    ProjectAdminService(ProjectRepository projects, ProjectMetricRepository metrics,
+                        JournalEntryRepository journal, OpsNodes opsNodes, ApplicationEventPublisher events,
+                        Clock clock) {
         this.projects = projects;
         this.metrics = metrics;
+        this.journal = journal;
         this.opsNodes = opsNodes;
         this.events = events;
         this.clock = clock;
@@ -70,7 +75,7 @@ public class ProjectAdminService {
         return ProjectAdminMapper.toAdmin(entity);
     }
 
-    /** Deletes the project; the database deletes its metrics with it. */
+    /** Deletes the project; the database deletes its metrics and its journal with it. */
     public void delete(String slug) {
         projects.delete(existing(projects, slug, "project"));
         projects.flush();
@@ -113,6 +118,11 @@ public class ProjectAdminService {
     private void checkRules(AdminProject project) {
         if (project.confidential() && project.repoUrl() != null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "confidential projects must not link a repository");
+        }
+        if (project.confidential() && journal.findAllByProjectSlugOrderBySortOrderAscIdAsc(project.slug()).stream()
+                .anyMatch(JournalAdminMapper::hasLinks)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "its journal has links: remove them before making the project confidential");
         }
         if (project.opsNodeId() != null && !opsNodes.exists(project.opsNodeId())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "no ops node '" + project.opsNodeId() + "'");

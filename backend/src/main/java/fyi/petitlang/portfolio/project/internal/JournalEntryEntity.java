@@ -17,8 +17,6 @@ import org.jspecify.annotations.Nullable;
 @Table(name = "project_entry")
 public class JournalEntryEntity {
 
-    static final String PUBLISHED = "published";
-
     /** Either a value, or before and after. */
     public record HighlightEntry(I18nText label, @Nullable I18nText value,
                                  @Nullable FigureEntry before, @Nullable FigureEntry after) {
