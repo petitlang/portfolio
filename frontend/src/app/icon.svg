@@ -1,0 +1,7 @@
+<!-- biome-ignore lint/a11y/noSvgWithoutTitle: a favicon file, never read out by screen readers -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="7" fill="#050608"/>
+  <path d="M9.5 9.5V26" stroke="#e8f7fa" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+  <circle cx="14.6" cy="14.6" r="5.1" stroke="#e8f7fa" stroke-width="3.6" fill="none"/>
+  <rect x="21.5" y="22.6" width="6.5" height="3.4" rx="0.6" fill="#22d3ee"/>
+</svg>
