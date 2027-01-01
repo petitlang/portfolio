@@ -13,6 +13,20 @@ export class ProjectPage {
     return this.page.getByRole("region", { name: title, exact: true });
   }
 
+  /** A part of the story (My role, Context...), found by its title. */
+  story(title: string): Locator {
+    return this.page
+      .getByRole("main")
+      .locator("section")
+      .filter({
+        has: this.page.getByRole("heading", {
+          level: 2,
+          name: title,
+          exact: true,
+        }),
+      });
+  }
+
   /** The screenshots inside a section, or anywhere on the page. */
   screenshots(within: Locator = this.page.getByRole("main")): Locator {
     return within.getByTestId("screenshot");
