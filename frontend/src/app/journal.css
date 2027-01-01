@@ -429,3 +429,376 @@
     fill: var(--color-accent);
   }
 }
+
+/* ---------- Beside an entry: the rail ---------- */
+
+/* On a phone: a progress bar across the top, one pad per entry. */
+.rail {
+  --a: 15px;
+  --b: 29px;
+}
+
+.rail ol {
+  display: flex;
+  margin-top: 0.5rem;
+}
+
+.rail-entry {
+  position: relative;
+  flex: 1 1 0;
+  height: 44px;
+}
+
+.rail-entry:nth-child(odd) {
+  --from: var(--a);
+  --to: var(--b);
+  --skew: 0.41px;
+}
+
+.rail-entry:nth-child(even) {
+  --from: var(--b);
+  --to: var(--a);
+  --skew: -0.41px;
+}
+
+.rail-link {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  color: var(--color-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.rail-trace {
+  --half: 7px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+}
+
+.rail-copper,
+.rail-light {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    0 calc(var(--from) - 1px),
+    calc(50% - var(--half) + var(--skew)) calc(var(--from) - 1px),
+    calc(50% + var(--half) + var(--skew)) calc(var(--to) - 1px),
+    100% calc(var(--to) - 1px),
+    100% calc(var(--to) + 1px),
+    calc(50% + var(--half) - var(--skew)) calc(var(--to) + 1px),
+    calc(50% - var(--half) - var(--skew)) calc(var(--from) + 1px),
+    0 calc(var(--from) + 1px)
+  );
+}
+
+.rail-copper {
+  background: #2b4052;
+}
+
+/* Lit up to the entry being read. */
+.rail-light {
+  --lit: 0%;
+  background:
+    linear-gradient(var(--color-accent), var(--color-accent)) left / var(--lit)
+    100% no-repeat;
+  transition: --lit 0.45s cubic-bezier(0.3, 0.7, 0.1, 1);
+}
+
+.rail-entry[data-passed] .rail-light {
+  --lit: 100%;
+}
+
+.rail-pad,
+.rail-cursor {
+  position: absolute;
+  top: var(--from);
+  left: 50%;
+  border-radius: 999px;
+  translate: -50% -50%;
+}
+
+.rail-pad {
+  z-index: 1;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #3a5266;
+  background: var(--color-paper);
+  transition: border-color 0.3s;
+}
+
+.rail-entry[data-passed] .rail-pad {
+  border-color: var(--color-accent);
+}
+
+.rail-cursor {
+  z-index: 2;
+  width: 23px;
+  height: 23px;
+  border: 2px solid var(--color-accent);
+  background: radial-gradient(
+      circle,
+      var(--color-accent) 0 4px,
+      transparent 4.5px
+    )
+    var(--color-panel);
+  box-shadow: 0 0 18px -2px var(--color-accent);
+}
+
+.rail-plate {
+  display: none;
+}
+
+/* On a wide screen: the timeline itself, always in view. */
+@media (width >= 64rem) {
+  .rail {
+    --a: 12px;
+    --b: 28px;
+    position: sticky;
+    top: 6.5rem;
+    align-self: start;
+  }
+
+  .rail ol {
+    display: block;
+    margin-top: 0.875rem;
+  }
+
+  .rail-entry {
+    height: auto;
+  }
+
+  .rail-link {
+    position: relative;
+    display: block;
+    padding: 0.5rem 0.75rem 0.75rem 3.25rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .rail-link:hover,
+  .rail-link[aria-current] {
+    color: var(--color-ink);
+  }
+
+  .rail-trace {
+    --bend: calc(var(--b) - var(--a));
+    --y1: calc(100% - 14px - var(--bend));
+    --y2: calc(100% - 14px);
+    top: 18px;
+    left: 0;
+    width: 40px;
+  }
+
+  .rail-copper,
+  .rail-light {
+    clip-path: polygon(
+      calc(var(--from) - 1px) 0,
+      calc(var(--from) - 1px) calc(var(--y1) + var(--skew)),
+      calc(var(--to) - 1px) calc(var(--y2) + var(--skew)),
+      calc(var(--to) - 1px) 100%,
+      calc(var(--to) + 1px) 100%,
+      calc(var(--to) + 1px) calc(var(--y2) - var(--skew)),
+      calc(var(--from) + 1px) calc(var(--y1) - var(--skew)),
+      calc(var(--from) + 1px) 0
+    );
+  }
+
+  .rail-light {
+    background-position: top;
+    background-size: 100% var(--lit);
+  }
+
+  .rail-pad,
+  .rail-cursor {
+    top: 18px;
+    left: var(--from);
+  }
+
+  .rail-plate {
+    position: absolute;
+    display: block;
+    inset: 0 0 0 var(--from);
+    border-radius: 0.5rem;
+    background: linear-gradient(90deg, rgb(34 211 238 / 0.14), transparent 85%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail-light,
+  .rail-pad {
+    transition: none;
+  }
+}
+
+/* ---------- The story of an entry ---------- */
+
+.story-part {
+  display: grid;
+  gap: 0.375rem;
+  padding-block: 1.375rem;
+  border-top: 1px solid var(--color-rule);
+}
+
+@media (width >= 40rem) {
+  .story-part {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+/* The old length stays as hatching; the new one is lit and gets there once. */
+.figure-track {
+  position: relative;
+  height: 14px;
+  margin-top: 1.25rem;
+}
+
+.figure-before,
+.figure-after {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 3px;
+}
+
+.figure-before {
+  border: 1px solid #2b4052;
+  background: repeating-linear-gradient(
+    -45deg,
+    #22323f 0 3px,
+    transparent 3px 8px
+  );
+}
+
+.figure-after {
+  width: var(--after);
+  background: var(--color-accent);
+  box-shadow: 0 0 20px -4px var(--color-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .figure-after {
+    animation: figure-settle 1.2s 0.7s cubic-bezier(0.6, 0, 0.15, 1) both;
+  }
+}
+
+@keyframes figure-settle {
+  from {
+    width: var(--before);
+  }
+}
+
+/* ---------- From one page to the next ---------- */
+
+/* Clicks reach the page while it is still moving. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+}
+
+/* The header does not move. */
+::view-transition-group(site-header) {
+  z-index: 100;
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+/* A title on the timeline becomes the title of its page. */
+::view-transition-group(.journal-title) {
+  z-index: 10;
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.1, 1);
+}
+
+::view-transition-old(.journal-title),
+::view-transition-new(.journal-title) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+  animation-duration: 0.3s;
+}
+
+/* The cursor slides to its new place instead of fading there. */
+::view-transition-group(.journal-slide) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.1, 1);
+}
+
+::view-transition-old(.journal-slide) {
+  display: none;
+}
+
+::view-transition-new(.journal-slide) {
+  animation: none;
+}
+
+/* The story follows its title, or comes in from the side the signal runs to. */
+::view-transition-new(.journal-in) {
+  animation: journal-appear 0.45s 0.18s ease-out both;
+}
+
+::view-transition-old(.journal-out-next) {
+  --shift: -48px;
+  animation: journal-leave 0.18s ease-in both;
+}
+
+::view-transition-old(.journal-out-prev) {
+  --shift: 48px;
+  animation: journal-leave 0.18s ease-in both;
+}
+
+::view-transition-new(.journal-in-next) {
+  --shift: 72px;
+  animation: journal-arrive-from 0.42s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+::view-transition-new(.journal-in-prev) {
+  --shift: -72px;
+  animation: journal-arrive-from 0.42s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes journal-appear {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@keyframes journal-leave {
+  to {
+    opacity: 0;
+    translate: var(--shift);
+  }
+}
+
+@keyframes journal-arrive-from {
+  from {
+    opacity: 0;
+    translate: var(--shift);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    /* biome-ignore lint/complexity/noImportantStyles: no transition above may outrank the visitor's choice */
+    animation: none !important;
+  }
+}
