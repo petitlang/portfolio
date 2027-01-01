@@ -53,22 +53,26 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD built from our own content, "<" escaped
         dangerouslySetInnerHTML={{ __html: jsonLd }}
       />
-      <div className="mx-auto max-w-6xl px-5 pt-10 sm:px-8 lg:pt-16">
+      <div className="wired mx-auto max-w-6xl px-5 pt-6 sm:px-8 lg:pt-9">
         <Hero profile={profile} locale={locale} />
-      </div>
-      <div className="mx-auto mt-16 max-w-6xl space-y-20 px-5 pb-6 sm:px-8 lg:mt-20">
-        <DemoCards
-          projects={projects.filter((p) => p.kind === "live-demo")}
-          locale={locale}
-          contactEmail={profile.email}
-        />
-        <ExperienceTimeline experiences={experiences} locale={locale} />
         <FeaturedProjects
           projects={featured}
           journals={journals}
           locale={locale}
         />
-        <EducationList education={education} locale={locale} />
+      </div>
+      <div className="mx-auto mt-16 max-w-6xl space-y-20 px-5 pb-6 sm:px-8 lg:mt-20">
+        <ExperienceTimeline experiences={experiences} locale={locale} />
+        <DemoCards
+          projects={projects.filter((p) => p.kind === "live-demo")}
+          locale={locale}
+          contactEmail={profile.email}
+        />
+        <EducationList
+          education={education}
+          languages={profile.languages}
+          locale={locale}
+        />
         <SkillsGrid groups={skills} locale={locale} />
       </div>
     </>

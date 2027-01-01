@@ -1,0 +1,60 @@
+/* The wires from the chip to the three main projects on the home page. */
+
+.wire-stem,
+.wire {
+  position: absolute;
+  color: #2f475b;
+  transition: color 0.25s ease;
+}
+
+.wire-stem {
+  inset-block: 0;
+  width: 1.5px;
+  margin-left: -0.75px;
+  background: currentColor;
+}
+
+.wire {
+  top: 0;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.wire circle {
+  fill: var(--color-paper);
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+/* Pointing at a project lights the wire that leads to it. */
+.wired:has(.main-project:nth-child(1):is(:hover, :focus-within))
+  :is(.wire-stem, .wire):nth-child(1),
+.wired:has(.main-project:nth-child(2):is(:hover, :focus-within))
+  :is(.wire-stem, .wire):nth-child(2),
+.wired:has(.main-project:nth-child(3):is(:hover, :focus-within))
+  :is(.wire-stem, .wire):nth-child(3) {
+  color: var(--color-accent);
+}
+
+/* Once, on load: current runs from the chip to each logo, then settles. */
+@media (prefers-reduced-motion: no-preference) {
+  .wire {
+    animation: wire-run 0.9s cubic-bezier(0.5, 0, 0.2, 1) backwards;
+  }
+}
+
+@keyframes wire-run {
+  from {
+    clip-path: inset(0 100% 0 -4px);
+    color: var(--color-accent);
+  }
+  70% {
+    color: var(--color-accent);
+  }
+  to {
+    clip-path: inset(-6px -20px -6px -4px);
+  }
+}
