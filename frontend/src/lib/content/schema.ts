@@ -1,11 +1,12 @@
 import { z } from "zod";
 import education from "../../../content/education.json";
 import experience from "../../../content/experience.json";
+import journal from "../../../content/journal.json";
 import opsTopology from "../../../content/ops-topology.json";
 import profile from "../../../content/profile.json";
 import projects from "../../../content/projects.json";
 import skills from "../../../content/skills.json";
-import { CATEGORIES, DEMO_ACCESS } from "./types";
+import { CATEGORIES, DEMO_ACCESS, JOURNAL_KINDS } from "./types";
 
 /** Every translatable field must be filled in all three languages. */
 export const i18nText = z.object({
@@ -101,6 +102,78 @@ export const projectsFile = z.array(
     }),
 );
 
+const figure = z.strictObject({ amount: z.number().min(0), text: i18nText });
+
+const journalEntry = z.strictObject({
+  id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+  projectSlug: z.string().min(1),
+  sortOrder: z.number().int(),
+  date: z
+    .union([
+      z.iso.date(),
+      z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, "expected YYYY-MM"),
+    ])
+    .nullable(),
+  kind: z.enum(JOURNAL_KINDS),
+  title: i18nText,
+  gist: i18nText,
+  situation: i18nText,
+  reasoning: i18nText.nullable(),
+  action: i18nText,
+  result: i18nText.nullable(),
+  lesson: i18nText.nullable(),
+  highlight: z
+    .union([
+      z.strictObject({ label: i18nText, value: i18nText }),
+      z.strictObject({ label: i18nText, before: figure, after: figure }),
+    ])
+    .nullable(),
+  images: z
+    .array(
+      z.strictObject({
+        src: z.string().startsWith("/"),
+        width: z.number().int().positive(),
+        height: z.number().int().positive(),
+        alt: i18nText,
+        caption: i18nText,
+      }),
+    )
+    .max(2),
+  links: z.array(z.strictObject({ label: i18nText, url })),
+  tags: z.array(z.string().min(1)),
+});
+
+/**
+ * Journal entries, checked against the projects they belong to. Everything in
+ * this file is public: there is no draft state, and entries of confidential
+ * projects link nothing.
+ */
+export function journalFile(
+  projects: { slug: string; confidential: boolean }[],
+) {
+  const bySlug = new Map(projects.map((p) => [p.slug, p]));
+  return z.array(journalEntry).superRefine((entries, context) => {
+    const seen = new Set<string>();
+    entries.forEach((entry, index) => {
+      const reject = (field: string, message: string) =>
+        context.addIssue({ code: "custom", path: [index, field], message });
+      const project = bySlug.get(entry.projectSlug);
+      if (!project) {
+        reject("projectSlug", `no project is called ${entry.projectSlug}`);
+      }
+      if (project?.confidential && entry.links.length > 0) {
+        reject(
+          "links",
+          "confidential projects must not link anything from their journal",
+        );
+      }
+      const key = `${entry.projectSlug}/${entry.id}`;
+      if (seen.has(key)) reject("id", `${key} is used twice`);
+      seen.add(key);
+    });
+  });
+}
+
 export const opsTopologyFile = z.object({
   nodes: z.array(
     z.object({
@@ -137,5 +210,6 @@ export const fixtureFiles = {
   education: { schema: educationFile, data: education },
   skills: { schema: skillsFile, data: skills },
   projects: { schema: projectsFile, data: projects },
+  journal: { schema: journalFile(projects), data: journal },
   "ops-topology": { schema: opsTopologyFile, data: opsTopology },
 };

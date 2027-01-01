@@ -53,6 +53,9 @@ export function createApiSource(client: ApiClient): ContentSource {
     async getProjectSlugs() {
       return (await projects("en")).map((p) => p.slug);
     },
+    // The API has no journal yet: sites built from it show no timeline.
+    getJournal: async () => [],
+    getJournalEntry: async () => null,
     async getOpsTopology(lang) {
       const { data, response } = await client.GET("/api/v1/ops/topology", {
         params: { query: { lang } },

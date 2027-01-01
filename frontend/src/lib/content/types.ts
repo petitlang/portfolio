@@ -21,6 +21,15 @@ export type Category = (typeof CATEGORIES)[number];
 export const DEMO_ACCESS = ["public", "on-request"] as const;
 export type DemoAccess = (typeof DEMO_ACCESS)[number];
 
+/** What a journal entry tells: something a client said, a problem, a choice, a step reached. */
+export const JOURNAL_KINDS = [
+  "feedback",
+  "problem",
+  "decision",
+  "milestone",
+] as const;
+export type JournalKind = (typeof JOURNAL_KINDS)[number];
+
 export interface Profile {
   fullName: string;
   headline: string;
@@ -89,6 +98,48 @@ export interface ProjectDetail extends ProjectSummary {
   confidential: boolean;
 }
 
+/** One step of a project, as its timeline shows it. */
+export interface JournalEntrySummary {
+  /** Unique within its project; the last part of the entry's address. */
+  id: string;
+  /** YYYY-MM-DD or YYYY-MM, or null when the date is not known. */
+  date: string | null;
+  kind: JournalKind;
+  title: string;
+  /** One sentence. */
+  gist: string;
+}
+
+/** `amount` sets the length of the bar; `text` is what the visitor reads. */
+export interface JournalFigure {
+  amount: number;
+  text: string;
+}
+
+export type JournalHighlight =
+  | { label: string; value: string }
+  | { label: string; before: JournalFigure; after: JournalFigure };
+
+/** The whole story of one step. What is not known is null and not shown. */
+export interface JournalEntry extends JournalEntrySummary {
+  situation: string;
+  reasoning: string | null;
+  action: string;
+  result: string | null;
+  lesson: string | null;
+  highlight: JournalHighlight | null;
+  images: {
+    /** Path under public/, starting with "/". */
+    src: string;
+    width: number;
+    height: number;
+    alt: string;
+    caption: string;
+  }[];
+  links: { label: string; url: string }[];
+  tags: string[];
+}
+
 export type NodeStatus =
   | "unknown"
   | "up"
@@ -138,5 +189,15 @@ export interface ContentSource {
   getProjects(locale: Locale): Promise<ProjectSummary[]>;
   getProject(slug: string, locale: Locale): Promise<ProjectDetail | null>;
   getProjectSlugs(): Promise<string[]>;
+  /** A project's journal, oldest entry first; empty when it has none. */
+  getJournal(
+    projectSlug: string,
+    locale: Locale,
+  ): Promise<JournalEntrySummary[]>;
+  getJournalEntry(
+    projectSlug: string,
+    id: string,
+    locale: Locale,
+  ): Promise<JournalEntry | null>;
   getOpsTopology(locale: Locale): Promise<OpsTopology>;
 }

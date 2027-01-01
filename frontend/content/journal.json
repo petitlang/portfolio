@@ -1,0 +1,545 @@
+[
+  {
+    "id": "choosing-the-architecture",
+    "projectSlug": "petitlang-fyi",
+    "sortOrder": 1,
+    "date": "2026-12-12",
+    "kind": "decision",
+    "title": {
+      "fr": "Choisir l'architecture",
+      "en": "Choosing the architecture",
+      "zh": "选定架构"
+    },
+    "gist": {
+      "fr": "Les pages chez Cloudflare, l'API et la base de données sur un mini-PC à la maison, reliées par un tunnel.",
+      "en": "Pages on Cloudflare, the API and the database on a mini PC at home, joined by a tunnel.",
+      "zh": "页面放在 Cloudflare，API 和数据库放在家里的小主机上，中间用隧道连接。"
+    },
+    "situation": {
+      "fr": "Je voulais un site qui présente mon parcours en trois langues et qui montre mes projets en fonctionnement. L'API et la base de données devaient tourner sur un mini-PC chez moi.",
+      "en": "I wanted a site that presents my background in three languages and shows my projects running. The API and the database had to run on a mini PC at home.",
+      "zh": "我想要一个网站，用三种语言介绍我的经历，也能让人看到正在运行的项目。API 和数据库要跑在我家里的一台小主机上。"
+    },
+    "reasoning": {
+      "fr": "Une machine à la maison peut perdre le courant. Les pages ne devaient donc pas dépendre d'elle.",
+      "en": "A machine at home can lose power. So the pages must not depend on it.",
+      "zh": "家里的机器可能会断电。所以页面不能依赖它。"
+    },
+    "action": {
+      "fr": "J'ai exporté le front-end Next.js en pages statiques, générées à l'avance et servies par le CDN de Cloudflare. L'API Spring Boot et PostgreSQL restent sur le mini-PC, accessibles par un tunnel Cloudflare.",
+      "en": "I exported the Next.js front end as static pages, generated ahead of time and served from Cloudflare's CDN. The Spring Boot API and PostgreSQL stay on the mini PC, reached through a Cloudflare Tunnel.",
+      "zh": "我把 Next.js 前端导出成静态页面，提前生成好，由 Cloudflare 的 CDN 分发。Spring Boot API 和 PostgreSQL 留在小主机上，经 Cloudflare 隧道访问。"
+    },
+    "result": {
+      "fr": "Le serveur n'ouvre aucun port. Quand il est éteint, les pages et le CV s'ouvrent toujours, et seul l'état en direct manque.",
+      "en": "The server opens no port. When it is off, the pages and the CV still open, and only the live status is missing.",
+      "zh": "服务器不开放任何端口。它关机时，页面和简历照样能打开，只是看不到实时状态。"
+    },
+    "lesson": null,
+    "highlight": {
+      "label": {
+        "fr": "Ports ouverts sur le serveur",
+        "en": "Open ports on the server",
+        "zh": "服务器开放端口"
+      },
+      "value": {
+        "fr": "0",
+        "en": "0",
+        "zh": "0 个"
+      }
+    },
+    "images": [],
+    "links": [
+      {
+        "label": {
+          "fr": "Pull request 2 : le site statique",
+          "en": "Pull request 2: the static site",
+          "zh": "Pull request 2：静态网站"
+        },
+        "url": "https://github.com/petitlang/portfolio/pull/2"
+      }
+    ],
+    "tags": ["Next.js", "Cloudflare", "Spring Boot", "PostgreSQL"]
+  },
+  {
+    "id": "new-look-the-same-day",
+    "projectSlug": "petitlang-fyi",
+    "sortOrder": 2,
+    "date": "2026-12-12",
+    "kind": "decision",
+    "title": {
+      "fr": "Jeter la première apparence",
+      "en": "Throwing away the first look",
+      "zh": "推翻第一版外观"
+    },
+    "gist": {
+      "fr": "La première version avait l'air d'une feuille de papier ; le jour même, elle est devenue un circuit imprimé noir et cyan.",
+      "en": "The first version looked like a sheet of paper; the same day it became a black and cyan circuit board.",
+      "zh": "第一版像一张浅色的纸，当天就改成了黑底青色的电路板。"
+    },
+    "situation": {
+      "fr": "La première version du site était claire : fond presque blanc, texte sombre, liens verts. Seul le bloc des démos en ligne ressemblait à un circuit imprimé.",
+      "en": "The first version of the site was light: an almost white ground, dark text, green links. Only the live demos block looked like a circuit board.",
+      "zh": "网站的第一版是浅色的：接近白色的底、深色的字、绿色的链接。只有在线演示那一块像电路板。"
+    },
+    "reasoning": {
+      "fr": "Mon premier circuit imprimé était vert et cuivre, et je ne le trouvais pas beau. Je voulais un fond noir, plus technologique.",
+      "en": "My first circuit board was green and copper, and I did not find it attractive. I wanted a black, more technological look.",
+      "zh": "电路板的第一版配色是绿色加铜色，我觉得不好看。我想要黑底、更有科技感的样子。"
+    },
+    "action": {
+      "fr": "J'ai étendu le circuit imprimé à tout le site, avec une puce animée en page d'accueil, des icônes et des étiquettes de catégorie. Puis j'ai remplacé le vert et le cuivre par un fond noir et un signal cyan.",
+      "en": "I spread the circuit board over the whole site, with an animated chip on the home page, icons and category labels. Then I replaced the green and copper with a black ground and a cyan signal.",
+      "zh": "我把电路板铺到整个网站：首页加了一块会动的芯片，各处加了图标和分类标签。然后把绿色和铜色换成黑底和青色信号。"
+    },
+    "result": {
+      "fr": "Seule l'apparence a changé : les 32 tests unitaires et les 42 tests de bout en bout de l'époque passaient toujours. Les animations s'arrêtent quand le visiteur demande moins de mouvement.",
+      "en": "Only the look changed: the 32 unit tests and 42 end-to-end tests of the time still passed. The animations stop when a visitor asks for less motion.",
+      "zh": "变的只有外观：当时的 32 个单元测试和 42 个端到端测试仍然全部通过。访客要求减少动态效果时，动画会停下。"
+    },
+    "lesson": null,
+    "highlight": null,
+    "images": [
+      {
+        "src": "/journal/petitlang-fyi/first-look.webp",
+        "width": 1280,
+        "height": 576,
+        "alt": {
+          "fr": "Première page d'accueil : fond clair, texte sombre, bouton vert et un bloc sombre pour les démos.",
+          "en": "First home page: light ground, dark text, a green button and one dark block for the demos.",
+          "zh": "第一版首页：浅色底、深色字、绿色按钮，演示区是一块深色面板。"
+        },
+        "caption": {
+          "fr": "Avant : papier clair",
+          "en": "Before: light paper",
+          "zh": "之前：浅色纸面"
+        }
+      },
+      {
+        "src": "/journal/petitlang-fyi/new-look.webp",
+        "width": 1280,
+        "height": 576,
+        "alt": {
+          "fr": "Nouvelle page d'accueil : fond noir et une puce dont les pistes cyan partent dans toutes les directions.",
+          "en": "New home page: black ground and a chip whose cyan traces run out in every direction.",
+          "zh": "新版首页：黑底，一块芯片向四周伸出青色走线。"
+        },
+        "caption": {
+          "fr": "Après : circuit imprimé noir et cyan",
+          "en": "After: black and cyan circuit board",
+          "zh": "之后：黑底青色电路板"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "fr": "Commit 5b205a1 : le circuit imprimé",
+          "en": "Commit 5b205a1: the circuit board",
+          "zh": "提交 5b205a1：电路板风格"
+        },
+        "url": "https://github.com/petitlang/portfolio/commit/5b205a1"
+      },
+      {
+        "label": {
+          "fr": "Commit 8b1b88c : noir et cyan",
+          "en": "Commit 8b1b88c: black and cyan",
+          "zh": "提交 8b1b88c：黑底青色"
+        },
+        "url": "https://github.com/petitlang/portfolio/commit/8b1b88c"
+      }
+    ],
+    "tags": ["Tailwind CSS", "SVG"]
+  },
+  {
+    "id": "explorable-diagram",
+    "projectSlug": "petitlang-fyi",
+    "sortOrder": 3,
+    "date": "2026-12-12",
+    "kind": "milestone",
+    "title": {
+      "fr": "Le schéma d'architecture devient cliquable",
+      "en": "The architecture diagram becomes clickable",
+      "zh": "架构图能点了"
+    },
+    "gist": {
+      "fr": "On pouvait seulement regarder le schéma des services ; on peut maintenant cliquer, déplacer et filtrer.",
+      "en": "The service diagram could only be looked at; now you can click, drag and filter it.",
+      "zh": "服务图从只能看，变成可以点、可以拖、可以筛选。"
+    },
+    "situation": {
+      "fr": "La première page de supervision montrait mes services sur un schéma fixe. Je voulais qu'un visiteur puisse l'explorer, pas seulement le regarder.",
+      "en": "The first ops page showed my services on a fixed diagram. I wanted visitors to explore it, not only look at it.",
+      "zh": "第一版运维页用一张固定的图展示我的服务。我希望访客能自己探索它，而不只是看。"
+    },
+    "reasoning": {
+      "fr": "Une fois interactif, le schéma n'était plus dessiné que par les scripts. Il devait rester dans la page elle-même.",
+      "en": "Once interactive, the diagram was drawn only by scripts. It had to stay in the page itself.",
+      "zh": "加上交互以后，图变成只由脚本来画。但它应该留在页面本身里。"
+    },
+    "action": {
+      "fr": "Un clic sur un service allume ses voisins et affiche son rôle et ses connexions. On peut aussi filtrer par type, déplacer les services et zoomer. J'ai ensuite écrit un test qui exige le schéma dans le HTML de la page, et je l'ai fait passer.",
+      "en": "Clicking a service lights its neighbours and shows what it does and what it connects to. You can also filter by type, drag services and zoom. I then wrote a test that requires the diagram in the page's HTML, and made it pass.",
+      "zh": "点一个服务，会亮起相邻的服务，并显示它的作用和连接。还可以按类型筛选、拖动服务和缩放。然后我写了一个测试，要求图必须出现在页面的 HTML 里，再改代码让它通过。"
+    },
+    "result": {
+      "fr": "Le schéma complet s'affiche avant le chargement du moindre script, puis devient interactif. J'ai lancé ces scénarios 55 fois en parallèle, ce qui a révélé deux tests instables, corrigés depuis.",
+      "en": "The whole diagram shows before any script loads, then becomes interactive. I ran these scenarios 55 times in parallel, which exposed two flaky tests, both fixed since.",
+      "zh": "任何脚本加载之前，整张图就已经显示出来，之后才变得可以操作。我把这些场景并行跑了 55 遍，找出两个偶尔失败的测试，都修好了。"
+    },
+    "lesson": null,
+    "highlight": null,
+    "images": [],
+    "links": [
+      {
+        "label": {
+          "fr": "Commit b8d9144 : le schéma interactif",
+          "en": "Commit b8d9144: the interactive diagram",
+          "zh": "提交 b8d9144：可交互的图"
+        },
+        "url": "https://github.com/petitlang/portfolio/commit/b8d9144"
+      },
+      {
+        "label": {
+          "fr": "Commit f0fd1bf : le schéma dans le HTML",
+          "en": "Commit f0fd1bf: the diagram in the HTML",
+          "zh": "提交 f0fd1bf：图回到 HTML 里"
+        },
+        "url": "https://github.com/petitlang/portfolio/commit/f0fd1bf"
+      }
+    ],
+    "tags": ["React Flow", "TypeScript", "Playwright"]
+  },
+  {
+    "id": "backend-online",
+    "projectSlug": "petitlang-fyi",
+    "sortOrder": 4,
+    "date": "2026-12-13",
+    "kind": "milestone",
+    "title": {
+      "fr": "Le back-end est en ligne",
+      "en": "The back end goes live",
+      "zh": "后端上线"
+    },
+    "gist": {
+      "fr": "L'API, la supervision et l'administration sont en place, après une relecture qui a trouvé 10 problèmes sérieux.",
+      "en": "The API, the monitoring and the admin page are in place, after a review that found 10 serious problems.",
+      "zh": "API、监控和后台都上线了；合并前的复查找出了 10 个严重或重要的问题。"
+    },
+    "situation": {
+      "fr": "Jusque-là, le contenu du site venait de fichiers JSON et aucun état n'était mesuré. Il fallait une API, une supervision des services et une page d'administration réservée à moi.",
+      "en": "Until then, the site's content came from JSON files and no status was measured. It needed an API, service monitoring and an admin page only I can enter.",
+      "zh": "在这之前，网站内容来自 JSON 文件，也没有测量任何状态。还缺一个 API、服务监控，以及只有我能进的后台。"
+    },
+    "reasoning": {
+      "fr": "Le site ne devait pas casser si l'API n'était pas encore prête. L'état en direct est donc resté désactivé jusqu'à sa mise en ligne.",
+      "en": "The site must not break while the API was not ready yet. So live status stayed off until the API was online.",
+      "zh": "API 还没准备好的时候，网站不能坏。所以实时状态一直关着，等 API 上线才打开。"
+    },
+    "action": {
+      "fr": "J'ai écrit l'API avec Spring Boot et PostgreSQL. Chaque service est vérifié toutes les 15 secondes, et l'administration s'ouvre avec une clé d'accès (passkey). Avant la fusion, une relecture de toute la branche a trouvé 10 problèmes critiques ou importants ; pour chacun, j'ai d'abord écrit un test.",
+      "en": "I wrote the API with Spring Boot and PostgreSQL. Every service is checked every 15 seconds, and the admin page opens with a passkey. Before merging, a review of the whole branch found 10 critical or important problems; for each one I wrote a test first.",
+      "zh": "我用 Spring Boot 和 PostgreSQL 写了 API。每个服务每 15 秒检查一次，后台用通行密钥登录。合并前对整个分支做了一次复查，找出 10 个严重或重要的问题；每个问题我都先写测试，再修。"
+    },
+    "result": {
+      "fr": "Les 179 tests du back-end passent. Le site construit à partir de l'API donne les mêmes 49 pages qu'avec les fichiers.",
+      "en": "All 179 back-end tests pass. The site built from the API has the same 49 pages as the one built from files.",
+      "zh": "后端的 179 个测试全部通过。用 API 构建的网站，和用文件构建的一样，都是 49 个页面。"
+    },
+    "lesson": null,
+    "highlight": {
+      "label": {
+        "fr": "Tests du back-end réussis",
+        "en": "Back-end tests passing",
+        "zh": "通过的后端测试"
+      },
+      "value": {
+        "fr": "179",
+        "en": "179",
+        "zh": "179 个"
+      }
+    },
+    "images": [],
+    "links": [
+      {
+        "label": {
+          "fr": "Pull request 3 : l'API et la supervision",
+          "en": "Pull request 3: the API and the monitoring",
+          "zh": "Pull request 3：API 和监控"
+        },
+        "url": "https://github.com/petitlang/portfolio/pull/3"
+      }
+    ],
+    "tags": ["Spring Boot", "PostgreSQL", "Prometheus", "Testcontainers"]
+  },
+  {
+    "id": "status-light-that-lied",
+    "projectSlug": "petitlang-fyi",
+    "sortOrder": 5,
+    "date": "2026-12-13",
+    "kind": "problem",
+    "title": {
+      "fr": "Le voyant d'état mentait",
+      "en": "The status light was lying",
+      "zh": "状态灯说谎"
+    },
+    "gist": {
+      "fr": "CampusMart est derrière une page de connexion, et la supervision prenait cette page pour un service en ligne.",
+      "en": "CampusMart sits behind a sign-in page, and the monitoring took that page for a service that was up.",
+      "zh": "CampusMart 在登录页后面，监控却把跳转到登录页当成了在线。"
+    },
+    "situation": {
+      "fr": "CampusMart, ma boutique volontairement vulnérable, est protégée par la page de connexion de Cloudflare. Chaque vérification recevait une redirection vers cette page et la comptait comme « en ligne ».",
+      "en": "CampusMart, my deliberately vulnerable shop, is protected by Cloudflare's sign-in page. Every check got a redirect to that page and counted it as “up”.",
+      "zh": "CampusMart 是我故意留有漏洞的商城，外面有 Cloudflare 的登录页保护。每次检查得到的都是跳转到登录页，监控却把它算成「运行中」。"
+    },
+    "reasoning": {
+      "fr": "Cette redirection voulait dire que la requête n'avait jamais atteint CampusMart. Elle ne prouvait donc pas que le service tournait.",
+      "en": "That redirect meant the request had never reached CampusMart. So it did not prove that the service was running.",
+      "zh": "这个跳转说明请求根本没有到达 CampusMart。所以它不能证明服务在运行。"
+    },
+    "action": {
+      "fr": "Une redirection vers la page de connexion compte maintenant comme un échec. La supervision présente un jeton de service pour passer cette page, et ne l'envoie qu'aux adresses protégées.",
+      "en": "A redirect to the sign-in page now counts as a failure. The monitoring presents a service token to get past that page, and sends it only to the protected addresses.",
+      "zh": "现在，跳转到登录页算检查失败。监控带上专用令牌通过登录页，这个令牌只发给受保护的网址。"
+    },
+    "result": {
+      "fr": "Le voyant montre la réponse de CampusMart, et plus celle de la page de connexion. 197 tests du back-end et 67 tests de bout en bout passent.",
+      "en": "The light now shows CampusMart's own answer, not the sign-in page's. 197 back-end tests and 67 end-to-end tests pass.",
+      "zh": "状态灯现在显示的是 CampusMart 自己的回应，而不是登录页的。后端 197 个测试和 67 个端到端测试通过。"
+    },
+    "lesson": null,
+    "highlight": null,
+    "images": [],
+    "links": [
+      {
+        "label": {
+          "fr": "Pull request 5 : des vérifications honnêtes",
+          "en": "Pull request 5: honest status checks",
+          "zh": "Pull request 5：如实的状态检查"
+        },
+        "url": "https://github.com/petitlang/portfolio/pull/5"
+      }
+    ],
+    "tags": ["Spring Boot", "Cloudflare Access", "Prometheus"]
+  },
+  {
+    "id": "esp32-s3-prototype",
+    "projectSlug": "gogodgo",
+    "sortOrder": 1,
+    "date": "2026-05",
+    "kind": "milestone",
+    "title": {
+      "fr": "Un prototype ESP32-S3 pour valider le produit",
+      "en": "An ESP32-S3 prototype to validate the product",
+      "zh": "用 ESP32-S3 原型验证产品"
+    },
+    "gist": {
+      "fr": "Avant le passage au nRF54L15, un prototype a validé le produit.",
+      "en": "Before the move to the nRF54L15, a prototype validated the product.",
+      "zh": "换到 nRF54L15 之前，先用原型验证了产品。"
+    },
+    "situation": {
+      "fr": "GOGODGO est une médaille connectée pour chiens, développée pour une marque cliente. Il fallait d'abord valider le produit avec un prototype.",
+      "en": "GOGODGO is a smart tag for dogs, developed for a client brand. The product first had to be validated with a prototype.",
+      "zh": "GOGODGO 是为品牌客户开发的智能狗牌。第一步是用原型验证产品。"
+    },
+    "reasoning": null,
+    "action": {
+      "fr": "J'ai construit le prototype sur un ESP32-S3, avec ESP-IDF et FreeRTOS. L'interface utilise LVGL, et les mises à jour OTA passent par deux partitions.",
+      "en": "I built the prototype on an ESP32-S3, with ESP-IDF and FreeRTOS. The interface uses LVGL, and OTA updates go through two partitions.",
+      "zh": "我用 ESP32-S3 做了原型，固件基于 ESP-IDF 和 FreeRTOS。界面用 LVGL，OTA 升级用双分区。"
+    },
+    "result": {
+      "fr": "Le prototype a validé le produit. Le projet est ensuite passé au nRF54L15.",
+      "en": "The prototype validated the product. The project then moved to the nRF54L15.",
+      "zh": "原型验证了产品。之后项目迁移到 nRF54L15。"
+    },
+    "lesson": null,
+    "highlight": null,
+    "images": [],
+    "links": [],
+    "tags": ["ESP32-S3", "ESP-IDF", "FreeRTOS", "LVGL"]
+  },
+  {
+    "id": "shenzhen-suppliers",
+    "projectSlug": "gogodgo",
+    "sortOrder": 2,
+    "date": "2026-07",
+    "kind": "milestone",
+    "title": {
+      "fr": "Visites de fournisseurs à Shenzhen",
+      "en": "Supplier visits in Shenzhen",
+      "zh": "走访深圳供应商"
+    },
+    "gist": {
+      "fr": "Je suis allé à Shenzhen voir des fournisseurs, pour préparer la production.",
+      "en": "I went to Shenzhen to visit suppliers, to prepare for manufacturing.",
+      "zh": "为了准备量产，我去深圳走访了供应商。"
+    },
+    "situation": {
+      "fr": "En plus du firmware, je m'occupe de l'industrialisation de la médaille. Cela comprend plusieurs itérations du PCB, un firmware de test et un poste de test de production.",
+      "en": "Besides the firmware, I handle the manufacturing side of the tag. That covers several PCB iterations, test firmware and a production test station.",
+      "zh": "除了固件，我也负责狗牌的量产准备。这包括 PCB 的多轮迭代、产测固件和测试工位。"
+    },
+    "reasoning": null,
+    "action": {
+      "fr": "En juillet 2026, j'ai visité des fournisseurs à Shenzhen.",
+      "en": "In July 2026 I visited suppliers in Shenzhen.",
+      "zh": "2026 年 7 月，我在深圳走访了供应商。"
+    },
+    "result": null,
+    "lesson": null,
+    "highlight": null,
+    "images": [],
+    "links": [],
+    "tags": ["KiCad", "LCEDA", "pytest"]
+  },
+  {
+    "id": "move-to-nrf54l15",
+    "projectSlug": "gogodgo",
+    "sortOrder": 3,
+    "date": "2026-09",
+    "kind": "decision",
+    "title": {
+      "fr": "Passage au nRF54L15",
+      "en": "Moving to the nRF54L15",
+      "zh": "换到 nRF54L15"
+    },
+    "gist": {
+      "fr": "Le firmware quitte l'ESP32-S3 du prototype pour le nRF54L15, sous Zephyr.",
+      "en": "The firmware leaves the prototype's ESP32-S3 for the nRF54L15, on Zephyr.",
+      "zh": "固件从原型的 ESP32-S3 换到 nRF54L15，运行在 Zephyr 上。"
+    },
+    "situation": {
+      "fr": "Le prototype tournait sur un ESP32-S3. Le projet est ensuite passé au nRF54L15.",
+      "en": "The prototype ran on an ESP32-S3. The project then moved to the nRF54L15.",
+      "zh": "原型用的是 ESP32-S3。之后项目迁移到 nRF54L15。"
+    },
+    "reasoning": null,
+    "action": {
+      "fr": "J'ai écrit le firmware sous Zephyr (nRF Connect SDK), en couches, avec une gestion d'énergie à plusieurs états. L'application mobile lui parle par un protocole BLE GATT, et les mises à jour passent par BLE avec MCUboot et MCUmgr.",
+      "en": "I wrote the firmware on Zephyr (nRF Connect SDK), in layers, with multi-state power management. The mobile app talks to it over a BLE GATT protocol, and updates arrive over BLE with MCUboot and MCUmgr.",
+      "zh": "我基于 Zephyr（nRF Connect SDK）写固件，分层组织，带多状态电源管理。手机 App 通过 BLE GATT 协议和它通信，升级也走 BLE，用 MCUboot 和 MCUmgr。"
+    },
+    "result": {
+      "fr": "Le firmware a ses tests unitaires, qui tournent sur un PC, et une CI GitHub Actions.",
+      "en": "The firmware has its unit tests, which run on a PC, and GitHub Actions CI.",
+      "zh": "固件有能在电脑上运行的单元测试，也有 GitHub Actions CI。"
+    },
+    "lesson": null,
+    "highlight": null,
+    "images": [],
+    "links": [],
+    "tags": ["nRF54L15", "Zephyr", "BLE", "MCUboot"]
+  },
+  {
+    "id": "fifteen-volume-specification",
+    "projectSlug": "gogodgo",
+    "sortOrder": 4,
+    "date": "2026-09",
+    "kind": "milestone",
+    "title": {
+      "fr": "Une spécification en 15 volumes",
+      "en": "A 15-volume specification",
+      "zh": "交付 15 册规格书"
+    },
+    "gist": {
+      "fr": "La spécification technique complète est écrite et livrée au client.",
+      "en": "The full technical specification is written and delivered to the client.",
+      "zh": "写完整套技术规格书，交付给客户。"
+    },
+    "situation": {
+      "fr": "GOGODGO est un projet pour une marque cliente, dont le code et les schémas restent confidentiels. La spécification technique fait partie de ce que je lui livre.",
+      "en": "GOGODGO is a project for a client brand, and its code and schematics stay confidential. The technical specification is part of what I deliver.",
+      "zh": "GOGODGO 是为品牌客户做的项目，代码和原理图保密。技术规格书是交付内容的一部分。"
+    },
+    "reasoning": null,
+    "action": {
+      "fr": "J'ai rédigé la spécification technique, en 15 volumes.",
+      "en": "I wrote the technical specification, in 15 volumes.",
+      "zh": "我编写了这套技术规格书，一共 15 册。"
+    },
+    "result": {
+      "fr": "Les 15 volumes ont été livrés au client.",
+      "en": "The 15 volumes were delivered to the client.",
+      "zh": "15 册已经交付给客户。"
+    },
+    "lesson": null,
+    "highlight": {
+      "label": {
+        "fr": "Spécification livrée",
+        "en": "Specification delivered",
+        "zh": "交付的规格书"
+      },
+      "value": {
+        "fr": "15 volumes",
+        "en": "15 volumes",
+        "zh": "15 册"
+      }
+    },
+    "images": [],
+    "links": [],
+    "tags": []
+  },
+  {
+    "id": "on-device-distance",
+    "projectSlug": "gogodgo",
+    "sortOrder": 5,
+    "date": null,
+    "kind": "problem",
+    "title": {
+      "fr": "L'erreur de distance passe de 24 % à 9,5 %",
+      "en": "Distance error cut from 24% to 9.5%",
+      "zh": "距离误差从 24% 降到 9.5%"
+    },
+    "gist": {
+      "fr": "Un réseau de 961 paramètres estime la distance parcourue, directement sur la médaille.",
+      "en": "A 961-parameter network estimates the distance travelled, right on the tag.",
+      "zh": "一个只有 961 个参数的网络，直接在狗牌上估算运动距离。"
+    },
+    "situation": {
+      "fr": "La médaille doit estimer elle-même la distance parcourue par le chien. L'erreur était de 24 %.",
+      "en": "The tag has to estimate by itself how far the dog has travelled. The error was 24%.",
+      "zh": "狗牌要自己估算狗狗跑了多远。原来的误差是 24%。"
+    },
+    "reasoning": null,
+    "action": {
+      "fr": "J'ai collecté des données terrain IMU et GNSS sur 15 chiens, environ 3,5 heures en tout. J'ai entraîné un réseau de 961 paramètres en PyTorch, puis je l'ai porté en C sur la médaille.",
+      "en": "I collected IMU and GNSS field data from 15 dogs, about 3.5 hours in all. I trained a 961-parameter network in PyTorch, then ported it to C on the tag.",
+      "zh": "我采集了 15 只狗、一共约 3.5 小时的 IMU 和 GNSS 实测数据。用 PyTorch 训练了一个 961 个参数的网络，再移植成 C 放到狗牌上。"
+    },
+    "result": {
+      "fr": "L'erreur est descendue à 9,5 %, mesurée à chaque fois sur un chien que le réseau n'avait pas vu. Le modèle occupe environ 5 Ko de mémoire flash.",
+      "en": "The error fell to 9.5%, each time measured on a dog the network had not seen. The model takes about 5 KB of flash.",
+      "zh": "误差降到 9.5%，每次都用网络没见过的狗来验证。模型大约占 5 KB Flash。"
+    },
+    "lesson": null,
+    "highlight": {
+      "label": {
+        "fr": "Erreur de distance",
+        "en": "Distance error",
+        "zh": "距离误差"
+      },
+      "before": {
+        "amount": 24,
+        "text": {
+          "fr": "24 %",
+          "en": "24%",
+          "zh": "24%"
+        }
+      },
+      "after": {
+        "amount": 9.5,
+        "text": {
+          "fr": "9,5 %",
+          "en": "9.5%",
+          "zh": "9.5%"
+        }
+      }
+    },
+    "images": [],
+    "links": [],
+    "tags": ["PyTorch", "C", "IMU", "GNSS"]
+  }
+]
