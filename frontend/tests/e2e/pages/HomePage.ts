@@ -25,6 +25,10 @@ export class HomePage {
     return this.board(boardTitle).getByTestId("demo-card");
   }
 
+  get featuredLogos(): Locator {
+    return this.page.getByRole("main").getByTestId("project-logo");
+  }
+
   /** The category chips of a card, in order. */
   categories(card: Locator): Locator {
     return card.getByTestId("categories").getByRole("listitem");

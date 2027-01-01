@@ -1,8 +1,12 @@
 import type { Locator, Page } from "@playwright/test";
 
-/** The page of one project: its sections and its screenshots. */
+/** The page of one project: its logo, its sections and its screenshots. */
 export class ProjectPage {
   constructor(readonly page: Page) {}
+
+  get logo(): Locator {
+    return this.page.getByRole("main").getByTestId("project-logo");
+  }
 
   /** The section titles, in reading order. */
   get sectionTitles(): Locator {
