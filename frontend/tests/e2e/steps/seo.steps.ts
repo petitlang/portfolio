@@ -7,6 +7,10 @@ Then("the file mentions {string}", async ({ site }, text: string) => {
 
 const meta = (property: string) => `head meta[property="${property}"]`;
 
+Then("the file does not mention {string}", async ({ site }, text: string) => {
+  expect(site.lastDownload?.body.toString("utf8")).not.toContain(text);
+});
+
 Then("the link preview is titled {string}", async ({ page }, title: string) => {
   await expect(page.locator(meta("og:title"))).toHaveAttribute(
     "content",

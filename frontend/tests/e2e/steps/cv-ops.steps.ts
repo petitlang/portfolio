@@ -93,6 +93,10 @@ Then(
   },
 );
 
+Then("the details panel offers no link", async ({ ops }) => {
+  await expect(ops.details.getByRole("link")).toHaveCount(0);
+});
+
 Then("only these services stay highlighted:", async ({ ops }, table) => {
   const names = (table.hashes() as { service: string }[]).map(
     (row) => row.service,
