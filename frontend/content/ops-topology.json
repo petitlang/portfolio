@@ -165,9 +165,9 @@
       },
       "sublabel": { "fr": "démo", "en": "demo", "zh": "演示" },
       "description": {
-        "fr": "Instance de test d'AgendaX, le SaaS de planning, ouverte à l'essai.",
-        "en": "Test instance of AgendaX, the scheduling SaaS, open for you to try.",
-        "zh": "AgendaX 排班 SaaS 的测试实例，可以直接试用。"
+        "fr": "Instance de test d'AgendaX, le SaaS de planning.",
+        "en": "Test instance of AgendaX, the scheduling SaaS.",
+        "zh": "AgendaX 排班 SaaS 的测试实例。"
       }
     }
   ],
