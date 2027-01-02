@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { Then, When } from "../fixtures";
+import { Given, Then, When } from "../fixtures";
 
 Then(
   "without scrolling I can read the name, the logo and the summary of these projects:",
@@ -119,4 +119,57 @@ Then(
 Then("no language details are shown", async ({ home }) => {
   await expect(home.languageTags).toHaveCount(3);
   await expect(home.languageDetails).toHaveCount(0);
+});
+
+Then(
+  "without scrolling I can read {string} and {string} in the introduction",
+  async ({ home, page }, email: string, phone: string) => {
+    await expect(home.contactDetails.getByRole("definition")).toHaveText([
+      email,
+      phone,
+    ]);
+    for (const text of [email, phone]) {
+      await expect(
+        home.contactDetails.getByText(text, { exact: true }),
+      ).toBeInViewport({ ratio: 1 });
+    }
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  },
+);
+
+Given("the site may use the clipboard", async ({ context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+});
+
+Given("the browser refuses the clipboard", async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.clipboard.writeText = () =>
+      Promise.reject(new DOMException("refused", "NotAllowedError"));
+  });
+});
+
+When("I press the {string} copy button", async ({ page }, name: string) => {
+  await page.getByRole("button", { name, exact: true }).click();
+});
+
+When("I click the text {string}", async ({ home }, text: string) => {
+  await home.contactDetails.getByText(text, { exact: true }).click();
+});
+
+Then("the clipboard holds {string}", async ({ page }, text: string) => {
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toBe(text);
+});
+
+Then("the introduction says {string}", async ({ home }, text: string) => {
+  await expect(
+    home.contactDetails.getByText(text, { exact: true }),
+  ).toBeInViewport({ ratio: 1 });
+});
+
+Then("the selected text is {string}", async ({ page }, text: string) => {
+  await expect
+    .poll(() => page.evaluate(() => String(window.getSelection()).trim()))
+    .toBe(text);
 });

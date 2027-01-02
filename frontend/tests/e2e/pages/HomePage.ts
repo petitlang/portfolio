@@ -17,6 +17,11 @@ export class HomePage {
     return this.page.getByTestId("open-to");
   }
 
+  /** The email and the phone number in the introduction, as plain text. */
+  get contactDetails(): Locator {
+    return this.page.getByTestId("contact-details");
+  }
+
   /** The tags in the introduction: each language spoken, with its level. */
   get languageTags(): Locator {
     return this.page.getByTestId("spoken-languages").getByRole("button");
