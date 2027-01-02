@@ -56,6 +56,16 @@ Feature: The home page presents Mouzheng like a professional profile
       | petitlang.fyi · this website       | Status unknown | /en/ops/                                          |
       | CampusMart · vulnerable shop (CTF) | Status unknown | https://ctf2.petitlang.fyi                        |
 
+  Scenario Outline: The demos board says what runs at home and what a demo opens
+    When I open "<path>"
+    Then the page says "<text>"
+
+    Examples:
+      | path | text |
+      | /fr/ | Ces services tournent sur mon serveur maison ; le voyant de chaque carte montre leur état en direct. Vous pouvez les essayer : pour AgendaX, le bouton ouvre un prototype cliquable avec des données fictives. |
+      | /en/ | These services run on my home server, and the light on each card shows their live status. You can try them: for AgendaX, the button opens a clickable prototype with fictional data. |
+      | /zh/ | 这些服务跑在我家里的服务器上，每张卡片上的指示灯显示实时状态。都可以直接试用，其中 AgendaX 的按钮打开的是可点击的原型，数据均为虚构。 |
+
   Scenario: The demos board shows each demo's live status
     Given the API reports these statuses:
       | node    | status |
