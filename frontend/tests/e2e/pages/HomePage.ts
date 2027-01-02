@@ -17,6 +17,22 @@ export class HomePage {
     return this.page.getByTestId("open-to");
   }
 
+  /** The tags in the introduction: each language spoken, with its level. */
+  get languageTags(): Locator {
+    return this.page.getByTestId("spoken-languages").getByRole("button");
+  }
+
+  languageTag(name: string): Locator {
+    return this.page
+      .getByTestId("spoken-languages")
+      .getByRole("button", { name, exact: true });
+  }
+
+  /** The details of a language that are open right now. */
+  get languageDetails(): Locator {
+    return this.page.getByTestId("language-details").filter({ visible: true });
+  }
+
   board(title: string): Locator {
     return this.page.getByRole("region", { name: title });
   }

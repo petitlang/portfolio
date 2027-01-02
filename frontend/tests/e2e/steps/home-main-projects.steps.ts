@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { Then } from "../fixtures";
+import { Then, When } from "../fixtures";
 
 Then(
   "without scrolling I can read the name, the logo and the summary of these projects:",
@@ -55,15 +55,68 @@ Then(
 );
 
 Then(
-  "the {string} section lists these languages:",
-  async ({ home }, title: string, table) => {
-    const rows = table.hashes() as { language: string; level: string }[];
-    const section = home.board(title);
-    await expect(section.getByRole("term")).toHaveText(
-      rows.map((row) => row.language),
-    );
-    await expect(section.getByRole("definition")).toHaveText(
-      rows.map((row) => row.level),
-    );
+  "without scrolling I can read these language tags in the introduction:",
+  async ({ home, page }, table) => {
+    const rows = table.hashes() as { tag: string }[];
+    await expect(home.languageTags).toHaveCount(rows.length);
+    for (const { tag } of rows) {
+      await expect(home.languageTag(tag)).toBeInViewport({ ratio: 1 });
+    }
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
   },
 );
+
+Then("the languages spoken are written only once", async ({ page }) => {
+  await expect(
+    page
+      .getByRole("main")
+      .getByText("DELF B2", { exact: true })
+      .filter({ visible: true }),
+  ).toHaveCount(1);
+});
+
+When("I point at the {string} tag", async ({ home }, tag: string) => {
+  await home.languageTag(tag).hover();
+});
+
+When("I click the {string} tag", async ({ home }, tag: string) => {
+  await home.languageTag(tag).click();
+});
+
+When("I press Enter on the {string} tag", async ({ home }, tag: string) => {
+  await home.languageTag(tag).press("Enter");
+});
+
+When("I point at the page's title", async ({ page }) => {
+  await page.getByRole("heading", { level: 1 }).hover();
+});
+
+When("I click the page's title", async ({ page }) => {
+  await page.getByRole("heading", { level: 1 }).click();
+});
+
+Then("I can read these language details:", async ({ home }, table) => {
+  const rows = table.hashes() as { fact: string; value: string }[];
+  await expect(home.languageDetails).toHaveCount(1);
+  await expect(home.languageDetails).toBeInViewport({ ratio: 1 });
+  await expect(home.languageDetails.getByRole("term")).toHaveText(
+    rows.map((row) => row.fact),
+  );
+  await expect(home.languageDetails.getByRole("definition")).toHaveText(
+    rows.map((row) => row.value),
+  );
+});
+
+Then(
+  "the details titled {string} fit on the screen",
+  async ({ home }, title: string) => {
+    await expect(home.languageDetails).toHaveCount(1);
+    await expect(home.languageDetails.getByText(title).first()).toBeVisible();
+    await expect(home.languageDetails).toBeInViewport({ ratio: 1 });
+  },
+);
+
+Then("no language details are shown", async ({ home }) => {
+  await expect(home.languageTags).toHaveCount(3);
+  await expect(home.languageDetails).toHaveCount(0);
+});
