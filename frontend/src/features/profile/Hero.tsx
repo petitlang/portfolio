@@ -1,10 +1,11 @@
-import { FileText, Mail, MapPin } from "lucide-react";
+import { FileText, Mail, MapPin, Phone } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons/BrandIcons";
 import { Link } from "@/i18n/navigation";
 import { languageDetails } from "@/lib/content/language-details";
 import type { Locale, Profile } from "@/lib/content/types";
 import { Chip } from "./Chip";
+import { CopyableText } from "./CopyableText";
 import { LanguageTags } from "./LanguageTags";
 import { WireStems } from "./Wires";
 
@@ -31,6 +32,20 @@ export async function Hero({
   locale: Locale;
 }) {
   const t = await getTranslations({ locale, namespace: "home" });
+  const contact = [
+    {
+      label: t("email"),
+      text: profile.email,
+      copyLabel: t("copyEmail"),
+      Icon: Mail,
+    },
+    {
+      label: t("phone"),
+      text: profile.phone,
+      copyLabel: t("copyPhone"),
+      Icon: Phone,
+    },
+  ];
 
   return (
     <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-7 lg:gap-y-3">
@@ -92,7 +107,7 @@ export async function Hero({
         <p>{profile.openTo}</p>
       </div>
 
-      {/* On a computer: beside the text, the two buttons above the two links. */}
+      {/* On a computer: beside the text, the two buttons, the email and phone to copy, the two links. */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3 max-lg:col-span-2 lg:col-start-3 lg:row-span-3 lg:row-start-1 lg:grid lg:grid-cols-[auto_auto] lg:content-center lg:gap-x-3">
         <a
           href={`mailto:${profile.email}`}
@@ -108,6 +123,23 @@ export async function Hero({
           <FileText aria-hidden className="size-4" />
           {t("viewCv")}
         </Link>
+        <dl data-testid="contact-details" className="w-full lg:col-span-2">
+          {contact.map(({ label, text, copyLabel, Icon }) => (
+            <div key={text} className="flex items-center gap-2">
+              <dt>
+                <Icon aria-hidden className="size-4 text-accent" />
+                <span className="sr-only">{label}</span>
+              </dt>
+              <dd className="inline-flex items-center gap-1">
+                <CopyableText
+                  text={text}
+                  copyLabel={copyLabel}
+                  copiedLabel={t("copied")}
+                />
+              </dd>
+            </div>
+          ))}
+        </dl>
         <a
           href={profile.linkedinUrl}
           className="inline-flex items-center gap-2 text-[0.95rem] text-muted no-underline transition-colors hover:text-accent-ink"
