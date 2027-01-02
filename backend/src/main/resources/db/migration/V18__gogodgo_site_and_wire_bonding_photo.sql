@@ -23,3 +23,15 @@ set images = (replace(replace(replace(replace(replace(replace(images::text,
         '正在工作的焊线机。',
         'LED 封装中的焊线工序：机器用极细的金属线，把 LED 芯片和支架的电极连起来。'))::jsonb
 where project_slug = 'gogodgo' and entry_id = 'shenzhen-suppliers';
+
+-- AgendaX's test server is no longer a public demo (visitors get a prototype since V15), so the ops panel stops inviting them to try it.
+
+update ops_node
+set description = (replace(replace(replace(description::text,
+        'Instance de test d''AgendaX, le SaaS de planning, ouverte à l''essai.',
+        'Instance de test d''AgendaX, le SaaS de planning.'),
+        'Test instance of AgendaX, the scheduling SaaS, open for you to try.',
+        'Test instance of AgendaX, the scheduling SaaS.'),
+        'AgendaX 排班 SaaS 的测试实例，可以直接试用。',
+        'AgendaX 排班 SaaS 的测试实例。'))::jsonb
+where key = 'agendax';
