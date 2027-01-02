@@ -8,10 +8,10 @@ Feature: The profile is served in the visitor's language
     And the JSON at "$.profile.headline" is "<headline>"
 
     Examples:
-      | lang | headline                                             |
-      | fr   | Élève-ingénieur ISEP · Full-stack, embarqué & IA     |
-      | en   | ISEP engineering student · Full-stack, embedded & AI |
-      | zh   | ISEP 工程师在读 · 全栈、嵌入式与 AI                  |
+      | lang | headline                                                      |
+      | fr   | Élève-ingénieur ISEP · Agents IA, full-stack & produit IA     |
+      | en   | ISEP engineering student · AI agents, full-stack & AI product |
+      | zh   | ISEP 工程师在读 · AI Agent、全栈与 AI 产品                     |
 
   Scenario: Without a language the profile is in French
     When I GET "/api/v1/profile"

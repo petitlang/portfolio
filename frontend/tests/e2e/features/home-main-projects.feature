@@ -121,3 +121,40 @@ Feature: The home page leads with the three main projects
     Then the details titled "DELF B2" fit on the screen
     When I click the page's title
     Then no language details are shown
+
+  # Asked on 2027-01-02: "leave the phone number and the email too, in plain text,
+  # easy to copy".
+  Scenario Outline: The introduction gives the email and the phone number in plain text
+    Given my screen is <width> by <height> pixels
+    When I open "<path>"
+    Then without scrolling I can read "mouzheng.li@petitlang.fyi" and "+33 6 18 78 73 42" in the introduction
+
+    Examples:
+      | path | width | height |
+      | /fr/ | 1366  | 650    |
+      | /en/ | 1024  | 768    |
+      | /zh/ | 390   | 844    |
+
+  Scenario Outline: One click copies the email or the phone number
+    Given the site may use the clipboard
+    When I open "<path>"
+    And I press the "<button>" copy button
+    Then the clipboard holds "<value>"
+    And the introduction says "<confirmation>"
+
+    Examples:
+      | path | button                  | value                     | confirmation |
+      | /fr/ | Copier l'adresse e-mail | mouzheng.li@petitlang.fyi | Copié        |
+      | /en/ | Copy the phone number   | +33 6 18 78 73 42         | Copied       |
+      | /zh/ | 复制邮箱                | mouzheng.li@petitlang.fyi | 已复制       |
+
+  Scenario: One click on the text selects all of it
+    When I open "/en/"
+    And I click the text "+33 6 18 78 73 42"
+    Then the selected text is "+33 6 18 78 73 42"
+
+  Scenario: Where the browser refuses the clipboard, the text is selected instead
+    Given the browser refuses the clipboard
+    When I open "/en/"
+    And I press the "Copy the email address" copy button
+    Then the selected text is "mouzheng.li@petitlang.fyi"
