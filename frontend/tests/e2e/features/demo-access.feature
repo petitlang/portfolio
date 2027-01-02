@@ -40,8 +40,8 @@ Feature: A demo open to everyone asks the visitor for nothing
 
     Examples:
       | path                  | button         | section  | note |
-      | /fr/projects/agendax/ | Ouvrir la démo | Contexte | La démo est un prototype cliquable avec des données fictives ; l'application en production est réservée au client. |
-      | /en/projects/agendax/ | Open the demo  | Context  | The demo is a clickable prototype with fictional data; the production app is reserved for the client. |
+      | /fr/projects/agendax/ | Ouvrir la démo | Contexte | La démo est un prototype cliquable avec des données fictives ; la vraie application est réservée au client. |
+      | /en/projects/agendax/ | Open the demo  | Context  | The demo is a clickable prototype with fictional data; the real app is reserved for the client. |
       | /zh/projects/agendax/ | 打开演示       | 背景     | Demo 是可点击的原型，数据均为虚构；正式系统只供客户使用。 |
 
   Scenario: The home page keeps its place while a demo opens beside it

@@ -29,8 +29,8 @@ Feature: Projects are listed and detailed in the visitor's language
 
     Examples:
       | lang | context |
-      | fr   | Application web et mobile pour des restaurants : plannings, pointage et heures travaillées selon le droit du travail français. La démo est un prototype cliquable avec des données fictives ; l'application en production est réservée au client. |
-      | en   | Web and mobile app for restaurants: schedules, time tracking and worked hours under French labour rules. The demo is a clickable prototype with fictional data; the production app is reserved for the client. |
+      | fr   | Application web et mobile pour des restaurants : plannings, pointage et heures travaillées selon le droit du travail français. La démo est un prototype cliquable avec des données fictives ; la vraie application est réservée au client. |
+      | en   | Web and mobile app for restaurants: schedules, time tracking and worked hours under French labour rules. The demo is a clickable prototype with fictional data; the real app is reserved for the client. |
       | zh   | 面向餐厅的 Web 和移动应用：按法国劳动法处理排班、考勤和工时。Demo 是可点击的原型，数据均为虚构；正式系统只供客户使用。 |
 
   Scenario: Every demo is open to everyone, CampusMart included

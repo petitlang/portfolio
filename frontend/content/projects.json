@@ -135,9 +135,9 @@
       "zh": "AgendaX · 餐饮排班"
     },
     "tagline": {
-      "fr": "Planning et pointage en production chez un client multi-établissements, avec plannings générés sous contraintes.",
-      "en": "Scheduling and time tracking in production for a multi-site client, with constraint-based schedule generation.",
-      "zh": "已在多门店客户处上线的排班与考勤系统，按约束自动生成排班。"
+      "fr": "Planning et pointage en phase pilote chez un client multi-établissements, avec plannings générés sous contraintes.",
+      "en": "Scheduling and time tracking in pilot with a multi-site client, with constraint-based schedule generation.",
+      "zh": "正在多门店客户处试运行的排班与考勤系统，按约束自动生成排班。"
     },
     "period": {
       "fr": "mai 2026 – aujourd'hui",
@@ -164,8 +164,8 @@
       "zh": "全栈开发，主要贡献者。"
     },
     "context": {
-      "fr": "Application web et mobile pour des restaurants : plannings, pointage et heures travaillées selon le droit du travail français. La démo est un prototype cliquable avec des données fictives ; l'application en production est réservée au client.",
-      "en": "Web and mobile app for restaurants: schedules, time tracking and worked hours under French labour rules. The demo is a clickable prototype with fictional data; the production app is reserved for the client.",
+      "fr": "Application web et mobile pour des restaurants : plannings, pointage et heures travaillées selon le droit du travail français. La démo est un prototype cliquable avec des données fictives ; la vraie application est réservée au client.",
+      "en": "Web and mobile app for restaurants: schedules, time tracking and worked hours under French labour rules. The demo is a clickable prototype with fictional data; the real app is reserved for the client.",
       "zh": "面向餐厅的 Web 和移动应用：按法国劳动法处理排班、考勤和工时。Demo 是可点击的原型，数据均为虚构；正式系统只供客户使用。"
     },
     "sections": [
