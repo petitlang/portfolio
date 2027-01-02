@@ -58,7 +58,7 @@ export function CopyableText({
           {copied ? (
             <>
               <Check aria-hidden className="size-4" />
-              <span>{copiedLabel}</span>
+              <span className="max-[359px]:sr-only">{copiedLabel}</span>
             </>
           ) : null}
         </span>
