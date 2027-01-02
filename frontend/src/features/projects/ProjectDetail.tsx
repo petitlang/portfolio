@@ -121,7 +121,10 @@ export async function ProjectDetail({
             {project.demoUrl ? (
               <DemoButton
                 href={project.demoUrl}
-                label={t("openDemo")}
+                label={t(
+                  // A case study has nothing to try: its link is the product's own website.
+                  project.kind === "case-study" ? "officialSite" : "openDemo",
+                )}
                 onRequestLabel={onRequest ? taccess("onRequest") : undefined}
               />
             ) : null}
