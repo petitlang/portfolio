@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { KINDS } from "@/features/ops/kinds";
 import { LiveStatusLed } from "@/features/ops/LiveStatusLed";
+import { withVisitorLinks } from "@/features/ops/links";
 import { OfflineBanner } from "@/features/ops/OfflineBanner";
 import { OpsBoard } from "@/features/ops/OpsBoard";
 import { StatusLegend } from "@/features/ops/StatusLegend";
@@ -39,10 +40,11 @@ export default async function OpsPage({ params }: PageProps<"/[locale]/ops">) {
   const ts = await getTranslations({ locale, namespace: "status" });
   const taccess = await getTranslations({ locale, namespace: "demoAccess" });
   const content = getContentSource();
-  const [topology, projects] = await Promise.all([
+  const [services, projects] = await Promise.all([
     content.getOpsTopology(locale),
     content.getProjects(locale),
   ]);
+  const topology = withVisitorLinks(services, projects);
   // A service whose demo sits behind a sign-in says so on its link, as its project does.
   const onRequest = projects.flatMap((p) =>
     p.demoAccess === "on-request" && p.opsNodeId ? [p.opsNodeId] : [],
