@@ -31,10 +31,21 @@ Feature: The home page presents Mouzheng like a professional profile
 
   Scenario: The visitor can get in touch from the profile
     When I open "/en/"
-    Then the "Email me" link points to "mailto:mouzheng.li@petitlang.fyi"
+    Then the "Email me" link points to "mailto:mouzhengli2002@gmail.com"
     And the "LinkedIn" link points to "https://www.linkedin.com/in/mouzheng-li"
     And the "GitHub" link points to "https://github.com/petitlang"
     And the "View CV" link points to "/en/cv/"
+
+  # Chosen on 2027-01-02: "keep my gmail", the address the CV gives too.
+  Scenario Outline: Every page gives the same email address
+    When I open "<path>"
+    Then every email link on the page writes to "mouzhengli2002@gmail.com"
+
+    Examples:
+      | path                  |
+      | /fr/                  |
+      | /en/cv/               |
+      | /zh/projects/agendax/ |
 
   Scenario: The live demos board lists what runs on the home server
     When I open "/en/"

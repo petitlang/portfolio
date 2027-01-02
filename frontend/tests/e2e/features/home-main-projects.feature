@@ -127,7 +127,7 @@ Feature: The home page leads with the three main projects
   Scenario Outline: The introduction gives the email and the phone number in plain text
     Given my screen is <width> by <height> pixels
     When I open "<path>"
-    Then without scrolling I can read "mouzheng.li@petitlang.fyi" and "+33 6 18 78 73 42" in the introduction
+    Then without scrolling I can read "mouzhengli2002@gmail.com" and "+33 6 18 78 73 42" in the introduction
 
     Examples:
       | path | width | height |
@@ -144,9 +144,9 @@ Feature: The home page leads with the three main projects
 
     Examples:
       | path | button                  | value                     | confirmation |
-      | /fr/ | Copier l'adresse e-mail | mouzheng.li@petitlang.fyi | Copié        |
+      | /fr/ | Copier l'adresse e-mail | mouzhengli2002@gmail.com | Copié        |
       | /en/ | Copy the phone number   | +33 6 18 78 73 42         | Copied       |
-      | /zh/ | 复制邮箱                | mouzheng.li@petitlang.fyi | 已复制       |
+      | /zh/ | 复制邮箱                | mouzhengli2002@gmail.com | 已复制       |
 
   Scenario: One click on the text selects all of it
     When I open "/en/"
@@ -157,4 +157,4 @@ Feature: The home page leads with the three main projects
     Given the browser refuses the clipboard
     When I open "/en/"
     And I press the "Copy the email address" copy button
-    Then the selected text is "mouzheng.li@petitlang.fyi"
+    Then the selected text is "mouzhengli2002@gmail.com"

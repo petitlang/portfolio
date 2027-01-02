@@ -54,3 +54,15 @@ Then("the live demos carry these categories:", async ({ home }, table) => {
     await expect(home.categories(card)).toHaveText(list(row.categories));
   }
 });
+
+Then(
+  "every email link on the page writes to {string}",
+  async ({ page }, address: string) => {
+    const links = page.locator('a[href^="mailto:"]');
+    await expect(links.first()).toBeAttached();
+    const targets = await links.evaluateAll((all) =>
+      all.map((link) => link.getAttribute("href")),
+    );
+    expect([...new Set(targets)]).toEqual([`mailto:${address}`]);
+  },
+);

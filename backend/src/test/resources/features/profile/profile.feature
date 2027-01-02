@@ -16,6 +16,7 @@ Feature: The profile is served in the visitor's language
   Scenario: Without a language the profile is in French
     When I GET "/api/v1/profile"
     Then the JSON at "$.profile.location" is "Vanves (Île-de-France)"
+    And the JSON at "$.profile.email" is "mouzhengli2002@gmail.com"
 
   Scenario: Experiences come newest first, skills in their set order
     When I GET "/api/v1/profile?lang=en"
