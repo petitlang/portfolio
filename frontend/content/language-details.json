@@ -1,0 +1,176 @@
+[
+  {
+    "level": {
+      "fr": "Langue maternelle",
+      "en": "Native",
+      "zh": "母语"
+    },
+    "title": {
+      "fr": "Chinois (mandarin)",
+      "en": "Chinese (Mandarin)",
+      "zh": "中文（普通话）"
+    },
+    "facts": [
+      {
+        "label": {
+          "fr": "Niveau",
+          "en": "Level",
+          "zh": "水平"
+        },
+        "value": {
+          "fr": "Langue maternelle",
+          "en": "Native speaker",
+          "zh": "母语"
+        }
+      }
+    ]
+  },
+  {
+    "level": {
+      "fr": "DELF B2",
+      "en": "DELF B2",
+      "zh": "DELF B2"
+    },
+    "title": {
+      "fr": "DELF B2",
+      "en": "DELF B2",
+      "zh": "DELF B2"
+    },
+    "facts": [
+      {
+        "label": {
+          "fr": "Score total",
+          "en": "Total score",
+          "zh": "总分"
+        },
+        "value": {
+          "fr": "57/100",
+          "en": "57/100",
+          "zh": "57/100"
+        }
+      },
+      {
+        "label": {
+          "fr": "Niveau européen",
+          "en": "European level",
+          "zh": "欧洲标准等级"
+        },
+        "value": {
+          "fr": "B2",
+          "en": "B2",
+          "zh": "B2"
+        }
+      },
+      {
+        "label": {
+          "fr": "Obtenu en",
+          "en": "Awarded",
+          "zh": "取得时间"
+        },
+        "value": {
+          "fr": "mai 2022, à Lyon",
+          "en": "May 2022, Lyon",
+          "zh": "2022年5月，里昂"
+        }
+      },
+      {
+        "label": {
+          "fr": "En France",
+          "en": "In France",
+          "zh": "在法国"
+        },
+        "value": {
+          "fr": "Études depuis 2020",
+          "en": "Studying since 2020",
+          "zh": "2020 年起留学"
+        }
+      }
+    ]
+  },
+  {
+    "level": {
+      "fr": "TOEIC 890/990",
+      "en": "TOEIC 890/990",
+      "zh": "TOEIC 890/990"
+    },
+    "title": {
+      "fr": "TOEIC Listening and Reading",
+      "en": "TOEIC Listening and Reading",
+      "zh": "TOEIC Listening and Reading"
+    },
+    "facts": [
+      {
+        "label": {
+          "fr": "Score total",
+          "en": "Total score",
+          "zh": "总分"
+        },
+        "value": {
+          "fr": "890/990",
+          "en": "890/990",
+          "zh": "890/990"
+        }
+      },
+      {
+        "label": {
+          "fr": "Compréhension orale",
+          "en": "Listening",
+          "zh": "听力"
+        },
+        "value": {
+          "fr": "440/495",
+          "en": "440/495",
+          "zh": "440/495"
+        }
+      },
+      {
+        "label": {
+          "fr": "Compréhension écrite",
+          "en": "Reading",
+          "zh": "阅读"
+        },
+        "value": {
+          "fr": "450/495",
+          "en": "450/495",
+          "zh": "450/495"
+        }
+      },
+      {
+        "label": {
+          "fr": "Niveau européen",
+          "en": "European level",
+          "zh": "欧洲标准等级"
+        },
+        "value": {
+          "fr": "B2",
+          "en": "B2",
+          "zh": "B2"
+        }
+      },
+      {
+        "label": {
+          "fr": "Passé le",
+          "en": "Taken on",
+          "zh": "考试日期"
+        },
+        "value": {
+          "fr": "11 nov. 2026",
+          "en": "11 Nov 2026",
+          "zh": "2026年11月11日"
+        }
+      },
+      {
+        "label": {
+          "fr": "Valable jusqu'en",
+          "en": "Valid until",
+          "zh": "有效期至"
+        },
+        "value": {
+          "fr": "nov. 2028",
+          "en": "Nov 2028",
+          "zh": "2028年11月"
+        }
+      }
+    ]
+  }
+]

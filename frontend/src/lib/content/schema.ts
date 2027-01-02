@@ -2,6 +2,7 @@ import { z } from "zod";
 import education from "../../../content/education.json";
 import experience from "../../../content/experience.json";
 import journal from "../../../content/journal.json";
+import languageDetails from "../../../content/language-details.json";
 import opsTopology from "../../../content/ops-topology.json";
 import profile from "../../../content/profile.json";
 import projects from "../../../content/projects.json";
@@ -33,6 +34,16 @@ export const profileFile = z.object({
   photo: siteImage.nullable(),
   languages: z.array(z.object({ name: i18nText, level: i18nText })).min(1),
 });
+
+/** What stands behind a level on the language tags: the certificate's scores. */
+export const languageDetailsFile = z.array(
+  z.object({
+    /** The level as the profile writes it: "DELF B2". */
+    level: i18nText,
+    title: i18nText,
+    facts: z.array(z.object({ label: i18nText, value: i18nText })).min(1),
+  }),
+);
 
 export const experienceFile = z.array(
   z.object({
@@ -209,6 +220,7 @@ export const opsTopologyFile = z.object({
 /** Raw fixture files with the schema each one must satisfy. */
 export const fixtureFiles = {
   profile: { schema: profileFile, data: profile },
+  "language-details": { schema: languageDetailsFile, data: languageDetails },
   experience: { schema: experienceFile, data: experience },
   education: { schema: educationFile, data: education },
   skills: { schema: skillsFile, data: skills },

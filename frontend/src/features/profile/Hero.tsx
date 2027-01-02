@@ -2,8 +2,10 @@ import { FileText, Mail, MapPin } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons/BrandIcons";
 import { Link } from "@/i18n/navigation";
+import { languageDetails } from "@/lib/content/language-details";
 import type { Locale, Profile } from "@/lib/content/types";
 import { Chip } from "./Chip";
+import { LanguageTags } from "./LanguageTags";
 import { WireStems } from "./Wires";
 
 export function initials(fullName: string) {
@@ -16,7 +18,8 @@ export function initials(fullName: string) {
 }
 
 /**
- * A short introduction: who, where, looking for what, and how to get in touch.
+ * A short introduction: who, where, which languages, looking for what, and how
+ * to get in touch.
  * It stays short so that the main projects show on the first screen; the chip
  * is where their wires start.
  */
@@ -30,8 +33,8 @@ export async function Hero({
   const t = await getTranslations({ locale, namespace: "home" });
 
   return (
-    <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-7 lg:gap-y-3.5">
-      <div className="flex flex-col lg:row-span-2">
+    <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-7 lg:gap-y-3">
+      <div className="flex flex-col lg:row-span-3">
         {profile.photo ? (
           // biome-ignore lint/performance/noImgElement: static export serves images unoptimized
           <img
@@ -65,6 +68,16 @@ export async function Hero({
         </p>
       </div>
 
+      <div className="max-lg:col-span-2 lg:col-start-2">
+        <h2 className="sr-only">{t("languages")}</h2>
+        <LanguageTags
+          languages={profile.languages.map((language) => ({
+            ...language,
+            details: languageDetails(language.level, locale),
+          }))}
+        />
+      </div>
+
       <div
         data-testid="open-to"
         className="max-w-xl text-[0.95rem] leading-relaxed max-lg:col-span-2 lg:col-start-2"
@@ -80,7 +93,7 @@ export async function Hero({
       </div>
 
       {/* On a computer: beside the text, the two buttons above the two links. */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-3 max-lg:col-span-2 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:grid lg:grid-cols-[auto_auto] lg:content-center lg:gap-x-3">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-3 max-lg:col-span-2 lg:col-start-3 lg:row-span-3 lg:row-start-1 lg:grid lg:grid-cols-[auto_auto] lg:content-center lg:gap-x-3">
         <a
           href={`mailto:${profile.email}`}
           className="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 font-semibold text-paper no-underline transition-colors hover:bg-accent-ink"

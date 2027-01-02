@@ -53,7 +53,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD built from our own content, "<" escaped
         dangerouslySetInnerHTML={{ __html: jsonLd }}
       />
-      <div className="wired mx-auto max-w-6xl px-5 pt-6 sm:px-8 lg:pt-9">
+      <div className="wired mx-auto max-w-6xl px-5 pt-6 sm:px-8 lg:pt-8">
         <Hero profile={profile} locale={locale} />
         <FeaturedProjects
           projects={featured}
@@ -68,11 +68,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           locale={locale}
           contactEmail={profile.email}
         />
-        <EducationList
-          education={education}
-          languages={profile.languages}
-          locale={locale}
-        />
+        <EducationList education={education} locale={locale} />
         <SkillsGrid groups={skills} locale={locale} />
       </div>
     </>
