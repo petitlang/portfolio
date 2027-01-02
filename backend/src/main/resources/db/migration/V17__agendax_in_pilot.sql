@@ -24,3 +24,13 @@ set tagline = replace(replace(replace(tagline::text,
         'l''application en production est réservée au client', 'la vraie application est réservée au client'),
         'the production app is reserved for the client', 'the real app is reserved for the client')::jsonb
 where slug = 'agendax';
+
+-- The role as the CV gives it: back end first, then both ends from client feedback.
+
+update experience
+set role = '{"en": "Back-end, then full-stack developer", "fr": "Développeur back-end puis full-stack", "zh": "先做后端，之后做全栈开发"}'::jsonb
+where id = 'agendax';
+
+update project
+set role = '{"en": "Back-end developer at first, then full-stack, working from client feedback.", "fr": "Développeur back-end au départ, puis full-stack à partir des retours du client.", "zh": "先做后端，之后按客户反馈前后端都改。"}'::jsonb
+where slug = 'agendax';
