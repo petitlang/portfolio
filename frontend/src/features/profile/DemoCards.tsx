@@ -133,7 +133,13 @@ function DemoLink({
     );
   }
   return (
-    <a href={project.demoUrl} className={className} title={title}>
+    <a
+      href={project.demoUrl}
+      target="_blank"
+      rel="noopener"
+      className={className}
+      title={title}
+    >
       {label}
     </a>
   );

@@ -34,7 +34,7 @@ Feature: Projects show what Mouzheng built and how
   Scenario: A project page tells the story and links to the live demo
     When I open "/en/projects/agendax/"
     Then the main heading is "AgendaX · restaurant scheduling"
-    And the "Open the demo" link points to "https://agendax-test.petitlang.fyi"
+    And the "Open the demo" link points to "https://claude.ai/artifact/E7v6u2KJuvsVLVQbhp2g3k"
     And the page has these sections:
       | section    |
       | My role    |

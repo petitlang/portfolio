@@ -36,10 +36,10 @@ Feature: The home page presents Mouzheng like a professional profile
     When I open "/en/"
     Then the "Running right now" board shows 3 demos
     And these demos show:
-      | demo                               | status         | open link                          |
-      | AgendaX · restaurant scheduling    | Status unknown | https://agendax-test.petitlang.fyi |
-      | petitlang.fyi · this website       | Status unknown | /en/ops/                           |
-      | CampusMart · vulnerable shop (CTF) | Status unknown | https://ctf2.petitlang.fyi         |
+      | demo                               | status         | open link                                         |
+      | AgendaX · restaurant scheduling    | Status unknown | https://claude.ai/artifact/E7v6u2KJuvsVLVQbhp2g3k |
+      | petitlang.fyi · this website       | Status unknown | /en/ops/                                          |
+      | CampusMart · vulnerable shop (CTF) | Status unknown | https://ctf2.petitlang.fyi                        |
 
   Scenario: The demos board shows each demo's live status
     Given the API reports these statuses:
@@ -47,8 +47,8 @@ Feature: The home page presents Mouzheng like a professional profile
       | agendax | up     |
     When I open "/en/"
     Then these demos show:
-      | demo                            | status | open link                          |
-      | AgendaX · restaurant scheduling | Up     | https://agendax-test.petitlang.fyi |
+      | demo                            | status | open link                                         |
+      | AgendaX · restaurant scheduling | Up     | https://claude.ai/artifact/E7v6u2KJuvsVLVQbhp2g3k |
 
   Scenario: Each live demo says at a glance what kind of project it is
     When I open "/en/"

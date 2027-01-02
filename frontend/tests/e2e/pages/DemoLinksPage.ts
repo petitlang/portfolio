@@ -21,6 +21,11 @@ export class DemoLinksPage {
     });
   }
 
+  /** The link of a card that opens the demo itself, not its project page. */
+  openLink(title: string): Locator {
+    return this.demoCard(title).getByRole("link", { name: title });
+  }
+
   /** The header of a project page: title, demo and source links. */
   get projectHeader(): Locator {
     return this.page.getByRole("main").locator("article > header");
