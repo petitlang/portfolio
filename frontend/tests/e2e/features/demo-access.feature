@@ -60,4 +60,3 @@ Feature: A demo open to everyone asks the visitor for nothing
       | /fr/ops/ | CampusMart   | Ouvrir CampusMart  |
       | /en/ops/ | CampusMart   | Open CampusMart    |
       | /zh/ops/ | CampusMart   | 打开 CampusMart    |
-      | /en/ops/ | agendax-test | Open agendax-test  |

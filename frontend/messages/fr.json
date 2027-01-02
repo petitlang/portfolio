@@ -37,7 +37,7 @@
     "copied": "Copié",
     "languages": "Langues",
     "liveTitle": "En ligne en ce moment",
-    "liveIntro": "Ces projets tournent sur mon serveur maison et vous pouvez les essayer. L'état en direct de chaque service s'affichera ici.",
+    "liveIntro": "Ces services tournent sur mon serveur maison ; le voyant de chaque carte montre leur état en direct. Vous pouvez les essayer : pour AgendaX, le bouton ouvre un prototype cliquable avec des données fictives.",
     "open": "Ouvrir",
     "linkSoon": "Lien bientôt disponible",
     "details": "Détails du projet",

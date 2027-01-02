@@ -15,7 +15,7 @@ import zh from "../../messages/zh.json";
 /*
  * What visitors see when a demo sits behind a sign-in. No project on the site
  * has one right now, so the end-to-end tests cannot show it: these tests draw
- * the real components with AgendaX's demo put on request.
+ * the real components with a demo put on request.
  */
 const MESSAGES = { fr, en, zh };
 const EMAIL = "someone@example.com";
@@ -111,8 +111,8 @@ describe("a demo behind a sign-in", () => {
     "the ops details mark its link only when it is on request (%s)",
     async (onRequest) => {
       const { nodes } = await getContentSource().getOpsTopology("en");
-      const service = nodes.find((n) => n.id === "agendax");
-      if (!service?.publicUrl) throw new Error("agendax-test has no link");
+      const service = nodes.find((n) => n.id === "campusmart");
+      if (!service?.publicUrl) throw new Error("CampusMart has no link");
       const page = await html(
         "en",
         <ServiceDetails

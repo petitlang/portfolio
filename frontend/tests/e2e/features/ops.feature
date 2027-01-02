@@ -78,10 +78,31 @@ Feature: The ops panel shows how the services fit together
 
   Scenario: A service open to the public can be visited from its details
     When I open "/en/ops/"
-    And I click the service "agendax-test"
-    Then the "Open agendax-test" link in the details panel points to "https://agendax-test.petitlang.fyi"
-    When I click the service "CampusMart"
+    And I click the service "CampusMart"
     Then the "Open CampusMart" link in the details panel points to "https://ctf2.petitlang.fyi"
+
+  # AgendaX's demo is a prototype hosted elsewhere: its test server stays
+  # monitored, but it is no longer a place to send visitors to.
+  Scenario: A service whose project shows its demo elsewhere is watched, not linked
+    When I open "/en/ops/"
+    And I click the service "agendax-test"
+    Then the details panel shows "agendax-test", a "Demo" service
+    And the details panel offers no link
+
+  Scenario Outline: The address of a service that is not linked is not in the page either
+    When I download "<file>"
+    Then the server answers 200
+    And the file mentions "https://ctf2.petitlang.fyi"
+    And the file does not mention "agendax-test.petitlang.fyi"
+
+    Examples:
+      | file              |
+      | /fr/ops/          |
+      | /en/ops/          |
+      | /zh/ops/          |
+      | /fr/ops/index.txt |
+      | /en/ops/index.txt |
+      | /zh/ops/index.txt |
 
   Scenario: Choosing a service type highlights only those services
     When I open "/en/ops/"
