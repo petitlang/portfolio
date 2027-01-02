@@ -51,9 +51,9 @@
       "zh": "餐饮行业的排班与考勤应用"
     },
     "role": {
-      "fr": "Développeur full-stack, principal contributeur",
-      "en": "Full-stack developer, lead contributor",
-      "zh": "全栈开发，主要贡献者"
+      "fr": "Développeur back-end puis full-stack",
+      "en": "Back-end, then full-stack developer",
+      "zh": "先做后端，之后做全栈开发"
     },
     "location": { "fr": "Paris", "en": "Paris", "zh": "巴黎" },
     "start": "2026-05",
