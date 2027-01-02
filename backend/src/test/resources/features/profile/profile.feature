@@ -24,6 +24,18 @@ Feature: The profile is served in the visitor's language
     And the JSON at "$.skills[0].name" is "Embedded"
     And the JSON at "$.profile.photo" is null
 
+  Scenario Outline: At GOGODGO Mouzheng is a co-founder in charge of the hardware
+    When I GET "/api/v1/profile?lang=<lang>"
+    Then the JSON at "$.experiences[1].role" is "<role>"
+    When I GET "/api/v1/projects/gogodgo?lang=<lang>"
+    Then the JSON at "$.role" is "<in detail>"
+
+    Examples:
+      | lang | role | in detail |
+      | fr   | Cofondateur, responsable hardware | Cofondateur, responsable hardware : carte, firmware, IA embarquée, outils de production et liaison avec le logiciel. |
+      | en   | Co-founder and hardware lead | Co-founder and hardware lead: board, firmware, edge AI, production tooling and the interface with the software. |
+      | zh   | 联合创始人，负责硬件 | 联合创始人，负责硬件：电路板、固件、端侧 AI、产线工具，以及和软件对接的部分。 |
+
   Scenario Outline: An unsupported language is refused clearly
     When I GET "/api/v1/profile?lang=<lang>"
     Then the response is a problem with status 400 and title "Bad Request"
