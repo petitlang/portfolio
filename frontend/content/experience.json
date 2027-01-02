@@ -103,14 +103,14 @@
     "end": "2026-01",
     "bullets": [
       {
-        "fr": "Module d'alimentation ESP32-S3 : schéma, PCB (LCEDA), brasage, mesures à l'oscilloscope ; coupure USB / batterie corrigée (ETA6002), 3,3 V stabilisé (buck-boost RT6150).",
-        "en": "ESP32-S3 power module: schematic, PCB layout (LCEDA), soldering, oscilloscope measurements; fixed a power cut on USB / battery switchover (ETA6002) and stabilised 3.3 V with an RT6150 buck-boost.",
-        "zh": "ESP32-S3 电源模块：原理图、PCB 布局（LCEDA）、焊接、示波器测量；解决 USB 与电池切换时的掉电（改用 ETA6002），用 RT6150 升降压稳住 3.3 V。"
+        "fr": "Alimentation 3,3 V : schéma, PCB (LCEDA), brasage, mesures à l'oscilloscope ; coupure USB / batterie corrigée (ETA6002), tension stabilisée (buck-boost RT6150).",
+        "en": "3.3 V power supply: schematic, PCB layout (LCEDA), soldering, oscilloscope measurements; fixed a power cut on USB / battery switchover (ETA6002) and stabilised the output with an RT6150 buck-boost.",
+        "zh": "3.3 V 电源：原理图、PCB 布局（LCEDA）、焊接、示波器测量；解决 USB 与电池切换时的掉电（改用 ETA6002），用 RT6150 升降压稳住输出电压。"
       },
       {
-        "fr": "Driver I²C du capteur BMI160 en mode FIFO (100 Hz, lecture toutes les 0,5 s) pour réduire la charge du MCU. Tuteur : « a dépassé toutes les attentes ».",
-        "en": "BMI160 I²C driver in FIFO mode (100 Hz sampling, read every 0.5 s) to reduce MCU load. Supervisor rating: above all expectations.",
-        "zh": "BMI160 的 I²C 驱动改用 FIFO 模式（100 Hz 采样，每 0.5 秒读取一次），降低 MCU 负载。企业评价：超出所有预期。"
+        "fr": "Driver de l'IMU BMI160, le capteur de mouvement (accéléromètre et gyroscope), en I²C et mode FIFO (100 Hz, lecture toutes les 0,5 s) pour réduire la charge du microcontrôleur. Tuteur : « a dépassé toutes les attentes ».",
+        "en": "Driver for the BMI160 IMU, a motion sensor (accelerometer and gyroscope), over I²C in FIFO mode (100 Hz sampling, read every 0.5 s) to reduce the microcontroller's load. Supervisor rating: above all expectations.",
+        "zh": "BMI160 IMU 的驱动（IMU 是测量运动的传感器，包括加速度计和陀螺仪）：用 I²C 和 FIFO 模式，100 Hz 采样，每 0.5 秒读取一次，降低单片机负载。企业评价：超出所有预期。"
       }
     ]
   },
