@@ -54,6 +54,19 @@ Feature: Projects show what Mouzheng built and how
       | https://github.com/petitlang/portfolio |
     And the page says "Partner project: source code and hardware files are not public."
 
+  # GOGODGO has a public website but no demo to try: the button must not promise one.
+  Scenario Outline: GOGODGO's page opens the product's official website
+    When I open "/<lang>/projects/gogodgo/"
+    Then the "<button>" link points to "https://www.gogodgo.fr"
+    When I click the "<button>" button
+    Then "https://www.gogodgo.fr" opens in a new tab
+
+    Examples:
+      | lang | button           |
+      | fr   | Site officiel    |
+      | en   | Official website |
+      | zh   | 产品官网         |
+
   Scenario: Switching language on a project page keeps the project
     Given I open "/fr/projects/gogodgo/"
     When I switch the language to "English"

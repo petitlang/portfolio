@@ -160,6 +160,31 @@ test("a public demo has no lock and asks for no email", async () => {
   }
 });
 
+test.each<[Locale, string]>([
+  ["fr", "Site officiel"],
+  ["en", "Official website"],
+  ["zh", "产品官网"],
+])(
+  "%s: a case study links its official website, not a demo",
+  async (locale, label) => {
+    const project = await getContentSource().getProject("gogodgo", locale);
+    if (!project?.demoUrl) throw new Error("GOGODGO has no website to open");
+    const page = await html(
+      locale,
+      <ProjectDetail
+        project={project}
+        journal={[]}
+        locale={locale}
+        contactEmail={EMAIL}
+      />,
+    );
+    const site = link(page, project.demoUrl);
+    expect(site).toContain(label);
+    expect(site).not.toContain(MESSAGES[locale].projects.openDemo);
+    expect(site).toContain('target="_blank"');
+  },
+);
+
 describe("a demo on another website opens in a new tab, one on this site does not", () => {
   test.each([
     ["agendax", true],
