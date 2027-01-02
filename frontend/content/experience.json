@@ -51,18 +51,18 @@
       "zh": "餐饮行业的排班与考勤应用"
     },
     "role": {
-      "fr": "Développeur full-stack, principal contributeur",
-      "en": "Full-stack developer, lead contributor",
-      "zh": "全栈开发，主要贡献者"
+      "fr": "Développeur back-end puis full-stack",
+      "en": "Back-end, then full-stack developer",
+      "zh": "先做后端，之后做全栈开发"
     },
     "location": { "fr": "Paris", "en": "Paris", "zh": "巴黎" },
     "start": "2026-05",
     "end": null,
     "bullets": [
       {
-        "fr": "Application web et mobile en production chez un client multi-établissements : Vue 3, Spring Boot, PostgreSQL, Redis, Docker.",
-        "en": "Web and mobile app in production for a multi-site client: Vue 3, Spring Boot, PostgreSQL, Redis, Docker.",
-        "zh": "Web 和移动端应用，已在一家多门店客户处上线：Vue 3、Spring Boot、PostgreSQL、Redis、Docker。"
+        "fr": "Application web et mobile en phase pilote chez un client multi-établissements : Vue 3, Spring Boot, PostgreSQL, Redis, Docker.",
+        "en": "Web and mobile app in pilot with a multi-site client: Vue 3, Spring Boot, PostgreSQL, Redis, Docker.",
+        "zh": "Web 和移动端应用，正在一家多门店客户处试运行：Vue 3、Spring Boot、PostgreSQL、Redis、Docker。"
       },
       {
         "fr": "Plannings générés sous contraintes (postes, disponibilités, compétences) et règles du droit du travail (forfait, 35 h).",
