@@ -33,9 +33,9 @@
     "demoAccess": "public",
     "opsNodeId": null,
     "role": {
-      "fr": "Responsable technique embarqué : hardware, firmware, IA embarquée et outils de production.",
-      "en": "Embedded technical lead: hardware, firmware, edge AI and production tooling.",
-      "zh": "嵌入式技术负责人：硬件、固件、端侧 AI 和产线工具。"
+      "fr": "Cofondateur, responsable hardware : carte, firmware, IA embarquée, outils de production et liaison avec le logiciel.",
+      "en": "Co-founder and hardware lead: board, firmware, edge AI, production tooling and the interface with the software.",
+      "zh": "联合创始人，负责硬件：电路板、固件、端侧 AI、产线工具，以及和软件对接的部分。"
     },
     "context": {
       "fr": "Projet de start-up mené avec une marque partenaire. Le code et les schémas sont confidentiels : cette page présente l'architecture et les résultats.",

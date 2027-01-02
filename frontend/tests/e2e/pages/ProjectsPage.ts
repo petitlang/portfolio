@@ -27,6 +27,10 @@ export class ProjectsPage {
     return this.card(title).getByTestId("categories").getByRole("listitem");
   }
 
+  logo(title: string): Locator {
+    return this.card(title).getByTestId("project-logo");
+  }
+
   get filter(): Locator {
     return this.page.getByRole("combobox");
   }

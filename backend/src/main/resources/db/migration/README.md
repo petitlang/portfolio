@@ -4,8 +4,8 @@
 and `V6`–`V14` since their own deploys: production has applied them, so never
 edit them (Flyway would refuse to start). A migration freezes as soon as it is deployed.
 
-- every schema change is a new migration, numbered after the last one (`V15` is
-  taken, the next is `V16`): Flyway refuses a new one below the highest applied;
+- every schema change is a new migration, numbered after the last one (`V15` and
+  `V16` are taken, the next is `V17`): Flyway refuses a new one below the highest applied;
 - content changes go in a new migration or through `/admin`: content now lives
   in the database, so `V2__seed_content.sql` is no longer regenerated from
   `frontend/content/*.json` and CI no longer runs the seed `--check`;

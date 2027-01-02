@@ -73,3 +73,17 @@ Feature: Projects show what Mouzheng built and how
     And the page language is "en"
     And the main heading is "Page not found"
     And the site navigation offers "Projects"
+
+  # Said on 2027-01-02: co-founder, in charge of the hardware, and also of the
+  # parts that talk to the software.
+  Scenario Outline: GOGODGO says Mouzheng is a co-founder in charge of the hardware
+    When I open "/<lang>/"
+    Then the page says "<role>"
+    When I open "/<lang>/projects/gogodgo/"
+    Then the page says "<in detail>"
+
+    Examples:
+      | lang | role | in detail |
+      | fr | Cofondateur, responsable hardware | Cofondateur, responsable hardware : carte, firmware, IA embarquée, outils de production et liaison avec le logiciel. |
+      | en | Co-founder and hardware lead | Co-founder and hardware lead: board, firmware, edge AI, production tooling and the interface with the software. |
+      | zh | 联合创始人，负责硬件 | 联合创始人，负责硬件：电路板、固件、端侧 AI、产线工具，以及和软件对接的部分。 |

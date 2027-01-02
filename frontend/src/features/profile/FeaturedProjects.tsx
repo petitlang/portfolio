@@ -1,11 +1,12 @@
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { JournalTeaser } from "@/features/journal/journal";
-import { ProjectCard } from "@/features/projects/ProjectCard";
+import { MainProjectCard } from "@/features/projects/MainProjectCard";
 import { Link } from "@/i18n/navigation";
 import type { Locale, ProjectSummary } from "@/lib/content/types";
-import { SectionHeading } from "./SectionHeading";
+import { Wires } from "./Wires";
 
+/** The main projects, wired to the introduction right above them. */
 export async function FeaturedProjects({
   projects,
   journals,
@@ -20,36 +21,33 @@ export async function FeaturedProjects({
   const tp = await getTranslations({ locale, namespace: "projects" });
   return (
     <section aria-labelledby="featured-title">
-      <SectionHeading
-        id="featured-title"
-        icon={Sparkles}
-        aside={
-          <Link
-            href="/projects"
-            className="group inline-flex shrink-0 items-center gap-1.5 text-[0.95rem] text-accent-ink no-underline hover:text-accent"
-          >
-            {t("allProjects")}
-            <ArrowRight
-              aria-hidden
-              className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
-            />
-          </Link>
-        }
-      >
+      <h2 id="featured-title" className="sr-only">
         {t("featured")}
-      </SectionHeading>
-      <ul className="mt-6 grid gap-5 md:grid-cols-3">
+      </h2>
+      <Wires />
+      <ul className="grid gap-4 max-lg:mt-7 lg:grid-cols-3 lg:gap-5">
         {projects.map((project) => (
-          <li key={project.slug}>
-            <ProjectCard
+          <li key={project.slug} className="main-project">
+            <MainProjectCard
               project={project}
               liveDemoLabel={tp("liveDemo")}
               journal={journals[project.slug]}
-              headingLevel={3}
             />
           </li>
         ))}
       </ul>
+      <p className="mt-4 text-right">
+        <Link
+          href="/projects"
+          className="group inline-flex items-center gap-1.5 text-[0.95rem] text-accent-ink no-underline hover:text-accent"
+        >
+          {t("allProjects")}
+          <ArrowRight
+            aria-hidden
+            className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+          />
+        </Link>
+      </p>
     </section>
   );
 }

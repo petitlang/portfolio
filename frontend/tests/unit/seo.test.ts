@@ -31,7 +31,7 @@ describe("personJsonLd", () => {
     expect(ld["@context"]).toBe("https://schema.org");
     expect(ld["@type"]).toBe("Person");
     expect(ld.name).toBe("Mouzheng LI");
-    expect(ld.email).toBe("mailto:mouzheng.li@petitlang.fyi");
+    expect(ld.email).toBe("mailto:mouzhengli2002@gmail.com");
     expect(ld.url).toBe("https://petitlang.fyi/fr/");
     expect(ld.sameAs).toEqual([
       "https://www.linkedin.com/in/mouzheng-li",
