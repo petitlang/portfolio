@@ -132,9 +132,9 @@ Feature: Each project tells its story along a timeline
       | <second> |
 
     Examples:
-      | path                                                 | first                                                                            | second                        |
-      | /en/projects/gogodgo/journal/first-field-recordings/ | January 2026: an early recorder on the dog's back, with chalk marks on the ground. | Passing the mark labelled 44. |
-      | /en/projects/gogodgo/journal/shenzhen-suppliers/     | An LED workshop, seen during the visits.                                         | A wire bonder at work.        |
+      | path                                                 | first                                                                              | second                                                                                                                        |
+      | /en/projects/gogodgo/journal/first-field-recordings/ | January 2026: an early recorder on the dog's back, with chalk marks on the ground. | Passing the mark labelled 44.                                                                                                 |
+      | /en/projects/gogodgo/journal/shenzhen-suppliers/     | An LED workshop, seen during the visits.                                           | LED wire bonding, one step of LED packaging: the machine connects each LED chip to its lead frame with very fine metal wires. |
 
   Scenario: The keyboard is enough
     Given I open "/en/projects/petitlang-fyi/"

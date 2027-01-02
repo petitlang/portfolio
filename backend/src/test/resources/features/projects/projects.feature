@@ -50,10 +50,11 @@ Feature: Projects are listed and detailed in the visitor's language
     When I GET "/api/v1/projects/campusmart?lang=en"
     Then the JSON at "$.screenshots" has 0 items
 
-  Scenario: The confidential project links no repository
+  Scenario: The confidential project links its official website, but no repository
     When I GET "/api/v1/projects/gogodgo?lang=fr"
     Then the JSON at "$.confidential" is "true"
     And the JSON at "$.repoUrl" is null
+    And the JSON at "$.demoUrl" is "https://www.gogodgo.fr"
 
   Scenario Outline: An unknown project is a clean 404
     When I GET "/api/v1/projects/<slug>?lang=en"
